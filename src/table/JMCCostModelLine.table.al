@@ -143,10 +143,10 @@ table 53103 "JMC Cost Model Line"
         }
         field(14; "JMC EXWORK Standard"; Decimal)
         {
-            Caption = 'EXWORK Standard', Comment = 'ESP="EXWORK estándar"';
+            Caption = 'EXWORK Structure', Comment = 'ESP="EXWORK estructura"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Specifies industrial cost plus additional management cost, without recipe cost. It does not update the item standard cost.', Comment = 'ESP="Especifica el coste industrial más la gestión adicional, sin incluir el coste de receta. No actualiza el coste estándar del producto."';
+            ToolTip = 'Shows the sum of industrial, full management and personnel costs calculated per row unit, without recipe cost. It does not use Final Manual Cost and does not update the standard cost on the product card.', Comment = 'ESP="Muestra la suma de costes industrial, completo de gestión y de personal calculados por unidad de la línea, sin incluir el coste de receta. No utiliza Coste final manual ni actualiza el coste estándar de la ficha del producto."';
         }
         field(20; "JMC Net Sales Quantity"; Decimal)
         {

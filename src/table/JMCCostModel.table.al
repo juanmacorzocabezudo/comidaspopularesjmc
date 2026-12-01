@@ -1,6 +1,6 @@
 table 53102 "JMC Cost Model"
 {
-    Caption = 'Cost Model', Comment = 'ESP="Modelo de costes"';
+    Caption = 'Structure Calculation', Comment = 'ESP="Cálculo de estructura"';
     DataClassification = CustomerContent;
     LookupPageId = "JMC Cost Model Card";
     DrillDownPageId = "JMC Cost Model Card";
@@ -13,7 +13,7 @@ table 53102 "JMC Cost Model"
             Editable = false;
             NotBlank = true;
         }
-        field(2; "JMC Description"; Text[100])
+        field(2; "JMC Description"; Text[2048])
         {
             Caption = 'Description', Comment = 'ESP="Descripción"';
             ToolTip = 'Specifies the description of the cost model.', Comment = 'ESP="Especifica la descripción del modelo de costes."';

@@ -115,7 +115,7 @@ page 53124 "JMC Cost Model Lines"
                 field("JMC Personnel Cost"; Rec."JMC Personnel Cost")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Shows fixed and direct personnel cost per unit, kept as a separate cost component and included in Total Cost and EXWORK Standard.', Comment = 'ESP="Muestra el coste fijo y directo de personal por unidad, como partida independiente incluida en Total coste y EXWORK estándar."';
+                    ToolTip = 'Shows fixed and direct personnel cost per unit, kept as a separate cost component and included in Total Cost and EXWORK Structure.', Comment = 'ESP="Muestra el coste fijo y directo de personal por unidad, como partida independiente incluida en Total coste y EXWORK estructura."';
                 }
                 field("JMC Personnel Cost Pct."; Rec."JMC Personnel Cost Pct.")
                 {
@@ -125,7 +125,7 @@ page 53124 "JMC Cost Model Lines"
                 field("JMC EXWORK Standard"; Rec."JMC EXWORK Standard")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Shows calculated industrial, full management and personnel costs per row unit, without recipe cost. It does not use Final Manual Cost and does not update the standard cost on the product card.', Comment = 'ESP="Muestra los costes industrial, completo de gestión y de personal calculados por unidad de la línea, sin incluir el coste de receta. No utiliza Coste final manual ni actualiza el coste estándar de la ficha del producto."';
+                    ToolTip = 'Shows the sum of industrial, full management and personnel costs calculated per row unit, without recipe cost. It does not use Final Manual Cost and does not update the standard cost on the product card.', Comment = 'ESP="Muestra la suma de costes industrial, completo de gestión y de personal calculados por unidad de la línea, sin incluir el coste de receta. No utiliza Coste final manual ni actualiza el coste estándar de la ficha del producto."';
                 }
                 field("JMC Net Sales Quantity"; Rec."JMC Net Sales Quantity")
                 {

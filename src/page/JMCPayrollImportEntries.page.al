@@ -13,6 +13,7 @@ page 53157 "JMC Payroll Import Entries"
         {
             repeater(Lines)
             {
+                field(ResourceNo; Rec."JMC Resource No.") { }
                 field(ConceptType; Rec."JMC Concept Type") { }
                 field(GarnishmentAuthority; Rec."JMC Garnishment Authority") { }
                 field(GarnishmentFileNo; Rec."JMC Garnishment File No.") { }

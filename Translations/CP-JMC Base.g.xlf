@@ -418,6 +418,91 @@
           <note from="Developer" annotates="general" priority="2">ESP=" ,Debe,Haber"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll Concept Setup - Field JMC Posting Side - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 142108537 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll History Entry</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Movimiento histórico de nómina"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 2351658292 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Amount</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importe"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 4093578320 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Concept Type</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Tipo concepto"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Concept Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 2043522583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Credit Amount</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importe haber"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Credit Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 1462416314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Debit Amount</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importe debe"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Debit Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 3371300118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Descripción"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 600621242 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>G/L Account No.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Nº cuenta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC G/L Account No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 144979543 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gestoría ID</source>
+          <note from="Developer" annotates="general" priority="2">ESP="ID Gestoría"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Gestoría ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 640997805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Global Dimension 1 Code</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Cód. dimensión global 1"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Global Dimension 1 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 2806852364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Global Dimension 2 Code</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Cód. dimensión global 2"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Global Dimension 2 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 3868656372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Line No.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Nº línea nómina"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Import Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 715175290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import No.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Nº importación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Import No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 3055118999 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry Line No.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Nº línea asiento"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 738853200 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pay Type</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Tipo paga"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Pay Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 3344648716 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting Date</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha registro"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Posting Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 231317795 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource Code</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Código recurso"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Resource No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 142108537 - Field 2649991905 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Column</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Columna origen"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll History Entry - Field JMC Source Column - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 844012748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Import Entry</source>
           <note from="Developer" annotates="general" priority="2">ESP="Propuesta asiento nómina"</note>
@@ -573,6 +658,16 @@
           <note from="Developer" annotates="general" priority="2">ESP="Nº línea"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll Import Entry - Field JMC Line No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 844012748 - Field 231317795 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the internal resource number of the payroll.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica el número interno de recurso de la nómina."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll Import Entry - Field JMC Resource No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 844012748 - Field 231317795 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource Code</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Código recurso"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll Import Entry - Field JMC Resource No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 844012748 - Field 2649991905 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Excel column the amount comes from. It is used to check that the manual split of a column adds up to the Excel amount.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Especifica la columna del Excel de la que viene el importe. Se usa para comprobar que el reparto manual de una columna suma el importe del Excel."</note>
@@ -672,6 +767,16 @@
           <source>First Document No.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Primer nº documento"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll Import Header - Field JMC First Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1934875989 - Field 367980676 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies that payrolls are archived as auxiliary entries without creating a journal or changing G/L balances.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Indica que las nóminas se guardan como movimientos auxiliares sin crear diario ni modificar los saldos contables."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll Import Header - Field JMC Historical - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1934875989 - Field 367980676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Historical Import</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importación histórica"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll Import Header - Field JMC Historical - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1934875989 - Field 3647434820 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies when the Excel file was imported.</source>
@@ -1177,6 +1282,16 @@
           <source>NIF</source>
           <note from="Developer" annotates="general" priority="2">ESP="NIF"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll Import Line - Field JMC VAT Registration No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3829562542 - Field 4103807529 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the VEHÍCULOS amount in the payroll Excel file.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica el importe VEHÍCULOS del Excel de nóminas."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll Import Line - Field JMC Vehicles - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3829562542 - Field 4103807529 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vehicles</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Vehículos"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll Import Line - Field JMC Vehicles - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3829562542 - Field 1551708735 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the employee name as it appears in the Excel file.</source>
@@ -1988,6 +2103,11 @@
           <note from="Developer" annotates="general" priority="2">ESP="Se han registrado %1 linea(s) en registros operativos."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Oper. Rec. Jnl. Mgt - Method RegisterJournalLines - NamedType jmcLinesRegisteredMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 647628184 - NamedType 3956812830" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive the detailed entries of all payrolls in this historical import? No G/L entries or journals will be created. The import will be closed.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="¿Desea consolidar los asientos desglosados de todas las nóminas de esta importación histórica? No se crearán movimientos contables ni diarios. La importación quedará cerrada."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Payroll Import Mgt. - NamedType JMCArchiveHistoryQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 647628184 - NamedType 3727982247" size-unit="char" translate="yes" xml:space="preserve">
           <source>Journal batch %2 of template %1 must be empty before creating the payroll entries.</source>
           <note from="Developer" annotates="general" priority="2">ESP="La sección %2 del libro %1 debe estar vacía antes de crear los asientos de nómina."</note>
@@ -2042,6 +2162,21 @@
           <source>The header row with the columns TRABAJADOR and FECHA COBRO was not found in the Excel file.</source>
           <note from="Developer" annotates="general" priority="2">ESP="No se ha encontrado en el Excel la fila de cabecera con las columnas TRABAJADOR y FECHA COBRO."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Payroll Import Mgt. - NamedType JMCHeaderNotFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 647628184 - NamedType 2552250707" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 auxiliary payroll entries have been archived. G/L balances have not been changed.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Se han consolidado %1 movimientos auxiliares de nómina. No se han modificado los saldos contables."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Payroll Import Mgt. - NamedType JMCHistoryArchivedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 647628184 - NamedType 3668147635" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The payroll totals do not match the TOTAL EMPRESA row. Do you want to archive the history anyway?</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Los totales de las nóminas no coinciden con la fila TOTAL EMPRESA. ¿Desea consolidar el histórico igualmente?"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Payroll Import Mgt. - NamedType JMCHistoryTotalsQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 647628184 - NamedType 4137290115" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There are %1 payrolls with warnings. Do you want to archive the history anyway?</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Hay %1 nóminas con avisos. ¿Desea consolidar el histórico igualmente?"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Payroll Import Mgt. - NamedType JMCHistoryWarningsQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 647628184 - NamedType 2288776251" size-unit="char" translate="yes" xml:space="preserve">
           <source>G/L account %1 does not exist, is blocked, is not a posting account or does not allow direct posting.</source>
@@ -4458,6 +4593,11 @@
           <note from="Developer" annotates="general" priority="2">ESP="Cuentas por concepto de nómina"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Concept Setup - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2958058771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll History Entries</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Movimientos históricos de nóminas"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll History Entries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3208457896 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Import</source>
           <note from="Developer" annotates="general" priority="2">ESP="Importación nóminas"</note>
@@ -4478,6 +4618,16 @@
           <note from="Developer" annotates="general" priority="2">ESP="Totales"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import - Control Totals - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3208457896 - Action 4272006132 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the archived auxiliary entries of this import.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Abre los movimientos auxiliares consolidados de esta importación."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import - Action HistoryEntries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3208457896 - Action 4272006132 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll History Entries</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Movimientos históricos de nóminas"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import - Action HistoryEntries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3208457896 - Action 1164579583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open the general journal with the created payroll entries.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Abre el diario general con los asientos de nómina creados."</note>
@@ -4497,6 +4647,16 @@
           <source>Setup</source>
           <note from="Developer" annotates="general" priority="2">ESP="Configuración"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import - Action Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3208457896 - Action 1010203516 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Save the detailed payroll entries as immutable auxiliary history without posting to the general ledger.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Guarda los asientos desglosados como histórico auxiliar cerrado sin registrar en contabilidad."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import - Action ArchiveHistory - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3208457896 - Action 1010203516 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive Payroll History</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Consolidar histórico de nóminas"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import - Action ArchiveHistory - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3208457896 - Action 2393384927 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create one entry per payroll in the general journal. The lines are not posted.</source>
@@ -4613,6 +4773,16 @@
           <note from="Developer" annotates="general" priority="2">ESP="Importaciones de nóminas"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import List - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3282454426 - Action 4272006132 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the auxiliary payroll history by resource, date and account.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Abre el histórico auxiliar de nóminas por recurso, fecha y cuenta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import List - Action HistoryEntries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3282454426 - Action 4272006132 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll History Entries</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Movimientos históricos de nóminas"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import List - Action HistoryEntries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3282454426 - Action 1514883969 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open the payroll import setup.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Abre la configuración de la importación de nóminas."</note>
@@ -4632,6 +4802,16 @@
           <source>Import Excel</source>
           <note from="Developer" annotates="general" priority="2">ESP="Importar Excel"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import List - Action ImportExcel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3282454426 - Action 1339978449 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import payrolls for auxiliary history without creating G/L entries.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importa nóminas para el histórico auxiliar sin crear movimientos contables."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import List - Action ImportHistory - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3282454426 - Action 1339978449 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import Historical Payrolls</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importar histórico de nóminas"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Payroll Import List - Action ImportHistory - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1439816149 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Import Setup</source>
@@ -6623,6 +6803,76 @@
           <note from="Developer" annotates="general" priority="2">ESP="Confirmar eliminación"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Delete Empty Price Lines - Control ConfirmDeletion - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 1473841173 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import Resource Payroll IDs</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importar ID Gestoría de recursos"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - NamedType 1931926348" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resources updated: %1. Unchanged: %2. Rows without a payroll ID: %3.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Recursos actualizados: %1. Sin cambios: %2. Filas sin ID Gestoría: %3."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - NamedType JMCCompletedMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - NamedType 4106133812" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update the payroll IDs of %1 resources using the Excel file? Existing IDs will be replaced. Empty cells will not clear existing IDs.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="¿Desea actualizar los ID Gestoría de %1 recursos a partir del Excel? Se sustituirán los ID existentes. Las celdas vacías no borrarán los ID existentes."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - NamedType JMCConfirmQst</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - NamedType 1648908650" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource %1 occurs more than once in the Excel file. No resources have been updated.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El recurso %1 aparece más de una vez en el Excel. No se ha actualizado ningún recurso."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - NamedType JMCDuplicateErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - NamedType 984255645" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Excel files (*.xlsx)|*.xlsx</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Ficheros Excel (*.xlsx)|*.xlsx"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - NamedType JMCExcelFilterTxt</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - NamedType 2762028231" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Recurso sheet must contain the resource number and ID Gestoría headers on the same row.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="La hoja Recurso debe contener las cabeceras Nº e ID Gestoría en la misma fila."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - NamedType JMCHeadersErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - NamedType 639598567" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The payroll IDs in Excel row %1 are invalid: %2. Use numeric IDs separated by a semicolon, y or o.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Los ID Gestoría de la fila %1 del Excel no son válidos: %2. Use códigos numéricos separados por punto y coma, y u o."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - NamedType JMCInvalidIDErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - NamedType 3749602649" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource %1 in Excel row %2 does not exist. No resources have been updated.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El recurso %1 de la fila %2 del Excel no existe. No se ha actualizado ningún recurso."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - NamedType JMCMissingResourceErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - NamedType 3226506601" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Preview completed.\Resources to update: %1\Unchanged: %2\Rows without a payroll ID: %3. No data has been changed.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Simulación finalizada.\Recursos para actualizar: %1\Sin cambios: %2\Filas sin ID Gestoría: %3. No se han modificado datos."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - NamedType JMCPreviewMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - NamedType 794781198" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select the resource Excel file</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Seleccione el Excel de recursos"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - NamedType JMCSelectFileTxt</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - NamedType 628046985" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value in Excel row %1 exceeds the maximum length of %2 characters for %3.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El valor de la fila %1 del Excel supera la longitud máxima de %2 caracteres para %3."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - NamedType JMCTooLongErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Opciones"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - Control 2019666466 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether to check the Excel file without updating resources.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica si se comprueba el Excel sin actualizar los recursos."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - Control PreviewOnly - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1473841173 - Control 2019666466 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Preview Only</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Solo simulación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import Resource Gestoria - Control PreviewOnly - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 3070092056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Supplier Incident Details</source>
           <note from="Developer" annotates="general" priority="2">ESP="Datos de la incidencia de proveedor"</note>
@@ -7723,6 +7973,16 @@
           <note from="Developer" annotates="general" priority="2">ESP="ID Gestoría"</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Resource Card - Control JMC Gestoría ID - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1991032552 - Action 393904897 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4265073908">
+          <source>Updates resource payroll IDs from the Recurso sheet of an Excel file.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Actualiza los ID Gestoría de los recursos desde la hoja Recurso de un Excel."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Resource List - Action JMCImportGestoriaIDs - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1991032552 - Action 393904897 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4265073908">
+          <source>Import Payroll IDs</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importar ID Gestoría"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Resource List - Action JMCImportGestoriaIDs - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 373820646 - Control 1100795140 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4145206282">
           <source>Specifies the email address to send credit limit notifications to.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Especifica la dirección de email a la que se enviarán las notificaciones de límite de crédito."</note>
@@ -7987,6 +8247,26 @@
           <source>CP Categories</source>
           <note from="Developer" annotates="general" priority="2">ESP="Categorías CP"</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension JMC G/L Account - Field JMC CP Categories - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 386355096 - Field 231317795 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2825951060">
+          <source>Identifies the resource associated with this accounting expense. Payroll integration supplies this value.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Identifica el recurso asociado a este gasto contable. La integración de nóminas informa este valor."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension JMC G/L Entry - Field JMC Resource No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 386355096 - Field 231317795 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2825951060">
+          <source>Resource Code</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Código recurso"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension JMC G/L Entry - Field JMC Resource No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1045447475 - Field 231317795 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
+          <source>Specifies the internal resource number carried to the G/L entry when the journal is posted.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica el número interno de recurso que se traspasa al movimiento de contabilidad al registrar el diario."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension JMC Gen. Journal Line - Field JMC Resource No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1045447475 - Field 231317795 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
+          <source>Resource Code</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Código recurso"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension JMC Gen. Journal Line - Field JMC Resource No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 741081079 - Field 1698979542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2271228953">
           <source>Related Incident</source>
@@ -8622,6 +8902,11 @@
           <source>Payroll Import Status</source>
           <note from="Developer" annotates="general" priority="2">ESP="Estado importación nóminas"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum JMC Payroll Import Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 392677356 - EnumValue 3304051512 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>History Archived</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Histórico consolidado"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum JMC Payroll Import Status - EnumValue History Archived - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 392677356 - EnumValue 399134067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Journal Created</source>

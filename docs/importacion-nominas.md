@@ -28,6 +28,20 @@ Algunas columnas ya tienen un tratamiento predeterminado, como `C.BRUTO`, `SS.EM
 
 Antes de importar, compruebe que los recursos de Business Central tienen informado **ID Gestoría** en su ficha. Ese código relaciona cada fila del Excel con un recurso. Si no se puede encontrar un único recurso, podrá asignarlo manualmente en la pantalla de importación.
 
+### Actualizar los ID Gestoría desde Excel
+
+En la lista de **Recursos**, ejecute **Importar ID Gestoría**. También puede buscar **Importar ID Gestoría de recursos**.
+
+1. Deje activado **Solo simulación** y seleccione el fichero Excel. El proceso lee la hoja **Recurso**, localiza las cabeceras **Nº** e **ID Gestoría** y relaciona cada fila con el número de recurso, no con el nombre.
+2. Revise el resumen de recursos que cambiarían, recursos sin cambios y filas sin ID. La simulación no escribe datos.
+3. Ejecute otra vez el proceso, desmarque **Solo simulación**, seleccione el fichero y confirme la actualización. Los ID informados sustituyen el valor anterior; las celdas vacías no borran los ID existentes.
+
+Se conservan los ceros iniciales. Los códigos separados por `;`, `y` u `o` se guardan separados por `;`, sin espacios y sin repetir códigos. Por ejemplo, `000176 y 000181` se guarda como `000176;000181`. En este fichero se ha confirmado que `000121 o 000122` debe conservar ambos códigos.
+
+El proceso comprueba todas las filas con ID antes de modificar recursos. Si detecta un recurso inexistente o repetido, un ID no numérico o un valor que supera la longitud del campo, se detiene sin aplicar cambios. Solo actualiza **ID Gestoría**, no crea recursos ni modifica movimientos contables.
+
+La importación normal y la histórica reconocen cualquiera de los ID separados por `;`, comparando códigos completos. Si un mismo ID aparece en varios recursos, no se asigna automáticamente: corrija el dato o seleccione el recurso correcto en la nómina.
+
 ## Crear una importación
 
 1. En **Importaciones de nóminas**, seleccione **Importar Excel**.
@@ -76,6 +90,23 @@ Cuando la importación esté validada y no tenga errores:
 5. Cuando el diario se haya registrado, vuelva a la importación y pulse **Marcar como procesado**.
 
 Una importación en estado **Diario creado** o **Procesado** ya no se puede modificar ni volver a importar.
+
+Cada línea de diario de nómina guarda el **Código recurso** interno de BC. Al registrar el diario, ese código se copia al campo `JMC Resource No.` de los movimientos de contabilidad (campo 53100 de la extensión 53121, igual que en la rama `Modulo_Estructura`). Esto se aplica a los diarios creados con esta versión; no actualiza movimientos ya registrados.
+
+## Importar el histórico sin duplicar la contabilidad
+
+1. En **Importaciones de nóminas**, seleccione **Importar histórico de nóminas** y elija el Excel y su hoja. La cabecera queda identificada como **Importación histórica**; el tipo no se puede cambiar desde la página.
+2. Revise las cuentas, el debe/haber y el mapeo de columnas. La columna **VEHÍCULOS** también se importa: asígnele un concepto o márquela como informativa si no debe generar asiento.
+3. Pulse **Validar**, corrija los errores y revise las propuestas por trabajador. Se exige un recurso válido y un asiento cuadrado por nómina. Las fechas históricas no tienen que estar dentro del período contable abierto y las cuentas auxiliares históricas pueden estar actualmente bloqueadas o no admitir registro directo, porque no se va a contabilizar.
+4. Si cambia el mapeo o la configuración, pulse **Regenerar todos los asientos** y vuelva a validar. En las propuestas históricas se conservan las regularizaciones de signo del Excel: un bruto o una SS empresa negativos invierten el lado habitual configurado. IRPF, retenciones, descuentos, anticipos y deducciones en especie tienen normalmente signo negativo en este formato.
+5. Pulse **Consolidar histórico de nóminas**. Se validan nuevamente las líneas y se copian sus asientos a **Movimientos históricos de nóminas**, con fecha, cuenta, concepto, debe, haber, importe firmado, código interno de recurso, columnas de origen y referencias a la importación y nómina. Los avisos y diferencias de totales requieren confirmación.
+6. La importación queda en **Histórico consolidado**, cerrada para edición y regeneración. Puede consultar sus movimientos desde la cabecera o abrir el histórico completo desde la lista o el buscador.
+
+**El histórico no crea diarios ni inserta, modifica o elimina movimientos de contabilidad.** Crear diario, abrir diario y marcar como procesado no están disponibles para importaciones históricas. Las nóminas ya consolidadas también se tienen en cuenta al detectar duplicados en importaciones posteriores, tanto normales como históricas.
+
+El detalle consolidado está en la tabla `JMC Payroll History Entry` (53158), con índices por recurso/fecha/cuenta y cuenta/fecha/recurso. Su campo `JMC Resource No.` contiene el mismo código interno que los movimientos contables normales. La integración con el cálculo de estructura deberá consumir este detalle en lugar de sumar de nuevo el gasto de nómina ya contabilizado; no se ha modificado el cálculo en esta rama.
+
+El fichero **NOMINAS COMIDAS POPULARES - RN 2015-2026 Diciembre.xlsx** proporcionado contiene 499 nóminas con fechas entre el 02/01/2026 y el 30/11/2026, no todo el período indicado en su nombre. Comparado con **Recursos_Produccion.xlsx**, 440 nóminas tienen coincidencia única, 45 usan ID no presentes en ese Excel y 14 usan ID repetidos (`000299` y `000306`). Estos resultados son una comprobación entre ficheros, no del estado actual de los recursos de BC.
 
 ## Mensajes habituales
 

@@ -46,13 +46,28 @@ codeunit 53150 "JMC Payroll Import Mgt."
         JMCRegenerateAllQst: Label 'The proposed entries of all payrolls in this import will be created again from the Excel amounts and concept setup. All manual changes will be lost. Do you want to continue?', Comment = 'ESP="Se volverán a crear las propuestas de asiento de todas las nóminas de esta importación a partir de los importes del Excel y de la configuración de conceptos. Se perderán todos los cambios manuales. ¿Desea continuar?"';
         JMCNoSpaceErr: Label 'There is no room to insert a new line after this line. Move the line or renumber the entry lines.', Comment = 'ESP="No hay hueco para insertar una línea después de esta. Mueva la línea o renumere las líneas del asiento."';
         JMCIssueSeparatorTok: Label '; ', Locked = true;
+        JMCArchiveHistoryQst: Label 'Archive the detailed entries of all payrolls in this historical import? No G/L entries or journals will be created. The import will be closed.', Comment = 'ESP="¿Desea consolidar los asientos desglosados de todas las nóminas de esta importación histórica? No se crearán movimientos contables ni diarios. La importación quedará cerrada."';
+        JMCHistoryArchivedMsg: Label '%1 auxiliary payroll entries have been archived. G/L balances have not been changed.', Comment = 'ESP="Se han consolidado %1 movimientos auxiliares de nómina. No se han modificado los saldos contables."';
+        JMCHistoryWarningsQst: Label 'There are %1 payrolls with warnings. Do you want to archive the history anyway?', Comment = 'ESP="Hay %1 nóminas con avisos. ¿Desea consolidar el histórico igualmente?"';
+        JMCHistoryTotalsQst: Label 'The payroll totals do not match the TOTAL EMPRESA row. Do you want to archive the history anyway?', Comment = 'ESP="Los totales de las nóminas no coinciden con la fila TOTAL EMPRESA. ¿Desea consolidar el histórico igualmente?"';
 
     procedure CreateAndImport(var jmcPayrollHeader: Record "JMC Payroll Import Header"): Boolean
+    begin
+        exit(CreateAndImportWithMode(jmcPayrollHeader, false));
+    end;
+
+    procedure CreateAndImportHistory(var jmcPayrollHeader: Record "JMC Payroll Import Header"): Boolean
+    begin
+        exit(CreateAndImportWithMode(jmcPayrollHeader, true));
+    end;
+
+    local procedure CreateAndImportWithMode(var jmcPayrollHeader: Record "JMC Payroll Import Header"; jmcHistorical: Boolean): Boolean
     var
         jmcSetup: Record "JMC Payroll Import Setup";
     begin
         jmcSetup.GetSetup();
         jmcPayrollHeader.Init();
+        jmcPayrollHeader."JMC Historical" := jmcHistorical;
         jmcPayrollHeader."JMC Journal Template Name" := jmcSetup."JMC Journal Template Name";
         jmcPayrollHeader."JMC Journal Batch Name" := jmcSetup."JMC Journal Batch Name";
         jmcPayrollHeader.Insert(true);
@@ -114,7 +129,8 @@ codeunit 53150 "JMC Payroll Import Mgt."
         jmcPayrollHeader.Get(jmcPayrollHeader."JMC No.");
         jmcPayrollHeader.TestEditable();
         jmcSetup.GetSetup();
-        EnsureJournalSetup(jmcPayrollHeader, jmcSetup);
+        if not jmcPayrollHeader."JMC Historical" then
+            EnsureJournalSetup(jmcPayrollHeader, jmcSetup);
         InitializeDefaults();
 
         jmcPayrollLine.SetRange("JMC Import No.", jmcPayrollHeader."JMC No.");
@@ -164,6 +180,7 @@ codeunit 53150 "JMC Payroll Import Mgt."
     begin
         jmcPayrollHeader.Get(jmcPayrollHeader."JMC No.");
         jmcPayrollHeader.TestEditable();
+        jmcPayrollHeader.TestField("JMC Historical", false);
         jmcPayrollHeader.CalcFields("JMC No. of Lines", "JMC No. of Errors", "JMC No. of Warnings", "JMC No. of Pending");
         if (jmcPayrollHeader."JMC Status" <> jmcPayrollHeader."JMC Status"::Validated) or (jmcPayrollHeader."JMC No. of Pending" <> 0) then
             Error(JMCValidateFirstErr);
@@ -204,7 +221,7 @@ codeunit 53150 "JMC Payroll Import Mgt."
                 if jmcPayrollEntry.FindSet() then
                     repeat
                         jmcJnlLineNo += 10000;
-                        InsertJournalLine(jmcGenJnlTemplate, jmcGenJnlBatch, jmcPayrollEntry, jmcPayrollLine."JMC Posting Date", jmcDocumentNo, jmcJnlLineNo);
+                        InsertJournalLine(jmcGenJnlTemplate, jmcGenJnlBatch, jmcPayrollEntry, jmcPayrollLine."JMC Posting Date", jmcDocumentNo, jmcJnlLineNo, jmcPayrollLine."JMC Resource No.");
                     until jmcPayrollEntry.Next() = 0;
 
                 jmcPayrollLine."JMC Document No." := jmcDocumentNo;
@@ -249,11 +266,70 @@ codeunit 53150 "JMC Payroll Import Mgt."
     procedure MarkProcessed(var jmcPayrollHeader: Record "JMC Payroll Import Header")
     begin
         jmcPayrollHeader.Get(jmcPayrollHeader."JMC No.");
+        jmcPayrollHeader.TestField("JMC Historical", false);
         jmcPayrollHeader.TestField("JMC Status", jmcPayrollHeader."JMC Status"::"Journal Created");
         if not Confirm(JMCMarkProcessedQst, false, jmcPayrollHeader."JMC No.") then
             exit;
         jmcPayrollHeader."JMC Status" := jmcPayrollHeader."JMC Status"::Processed;
         jmcPayrollHeader.Modify(true);
+    end;
+
+    procedure ArchiveHistory(var jmcPayrollHeader: Record "JMC Payroll Import Header")
+    var
+        jmcPayrollLine: Record "JMC Payroll Import Line";
+        jmcPayrollEntry: Record "JMC Payroll Import Entry";
+        jmcHistory: Record "JMC Payroll History Entry";
+        jmcEntryCount: Integer;
+    begin
+        jmcPayrollHeader.Get(jmcPayrollHeader."JMC No.");
+        jmcPayrollHeader.TestEditable();
+        jmcPayrollHeader.TestField("JMC Historical", true);
+        if not Confirm(JMCArchiveHistoryQst, false) then
+            exit;
+        jmcPayrollHeader.LockTable();
+        jmcPayrollHeader.Get(jmcPayrollHeader."JMC No.");
+        jmcPayrollHeader.TestEditable();
+        ValidateImport(jmcPayrollHeader);
+        jmcPayrollHeader.TestField("JMC Status", jmcPayrollHeader."JMC Status"::Validated);
+        jmcPayrollHeader.CalcFields("JMC No. of Warnings");
+        if jmcPayrollHeader."JMC No. of Warnings" <> 0 then
+            if not Confirm(JMCHistoryWarningsQst, false, jmcPayrollHeader."JMC No. of Warnings") then
+                exit;
+        if jmcPayrollHeader."JMC Totals Mismatch" then
+            if not Confirm(JMCHistoryTotalsQst, false) then
+                exit;
+        jmcPayrollLine.SetRange("JMC Import No.", jmcPayrollHeader."JMC No.");
+        jmcPayrollLine.FindSet();
+        repeat
+            jmcPayrollLine.TestField("JMC Resource No.");
+            jmcPayrollEntry.SetRange("JMC Import No.", jmcPayrollLine."JMC Import No.");
+            jmcPayrollEntry.SetRange("JMC Import Line No.", jmcPayrollLine."JMC Line No.");
+            if jmcPayrollEntry.FindSet() then
+                repeat
+                    jmcHistory.Init();
+                    jmcHistory."JMC Import No." := jmcPayrollLine."JMC Import No.";
+                    jmcHistory."JMC Import Line No." := jmcPayrollLine."JMC Line No.";
+                    jmcHistory."JMC Line No." := jmcPayrollEntry."JMC Line No.";
+                    jmcHistory."JMC Posting Date" := jmcPayrollLine."JMC Posting Date";
+                    jmcHistory."JMC Resource No." := jmcPayrollLine."JMC Resource No.";
+                    jmcHistory."JMC G/L Account No." := jmcPayrollEntry."JMC G/L Account No.";
+                    jmcHistory."JMC Concept Type" := jmcPayrollEntry."JMC Concept Type";
+                    jmcHistory."JMC Description" := jmcPayrollEntry."JMC Description";
+                    jmcHistory."JMC Amount" := jmcPayrollEntry."JMC Amount";
+                    jmcHistory."JMC Debit Amount" := jmcPayrollEntry."JMC Debit Amount";
+                    jmcHistory."JMC Credit Amount" := jmcPayrollEntry."JMC Credit Amount";
+                    jmcHistory."JMC Gestoría ID" := jmcPayrollLine."JMC Gestoría ID";
+                    jmcHistory."JMC Pay Type" := jmcPayrollLine."JMC Pay Type";
+                    jmcHistory."JMC Source Column" := jmcPayrollEntry."JMC Source Column";
+                    jmcHistory."JMC Global Dimension 1 Code" := jmcPayrollEntry."JMC Global Dimension 1 Code";
+                    jmcHistory."JMC Global Dimension 2 Code" := jmcPayrollEntry."JMC Global Dimension 2 Code";
+                    jmcHistory.Insert(true);
+                    jmcEntryCount += 1;
+                until jmcPayrollEntry.Next() = 0;
+        until jmcPayrollLine.Next() = 0;
+        jmcPayrollHeader."JMC Status" := jmcPayrollHeader."JMC Status"::"History Archived";
+        jmcPayrollHeader.Modify(true);
+        Message(JMCHistoryArchivedMsg, jmcEntryCount);
     end;
 
     procedure RegenerateEntries(var jmcPayrollLine: Record "JMC Payroll Import Line")
@@ -319,18 +395,29 @@ codeunit 53150 "JMC Payroll Import Mgt."
     procedure FindResource(jmcGestoriaID: Code[20]; var jmcResourceNo: Code[20]): Integer
     var
         jmcResource: Record Resource;
+        jmcIDs: List of [Text];
+        jmcID: Text;
+        jmcResourceIDs: Text;
         jmcCount: Integer;
     begin
         jmcResourceNo := '';
         if jmcGestoriaID = '' then
             exit(0);
-        jmcResource.SetLoadFields("No.");
-        jmcResource.SetRange("JMC Gestoría ID", jmcGestoriaID);
-        jmcCount := jmcResource.Count();
-        if jmcCount = 1 then begin
-            jmcResource.FindFirst();
-            jmcResourceNo := jmcResource."No.";
-        end;
+        jmcResource.SetLoadFields("No.", "JMC Gestoría ID");
+        jmcResource.SetFilter("JMC Gestoría ID", '<>%1', '');
+        if jmcResource.FindSet() then
+            repeat
+                jmcResourceIDs := jmcResource."JMC Gestoría ID";
+                jmcIDs := jmcResourceIDs.Split(';');
+                foreach jmcID in jmcIDs do
+                    if jmcID.Trim() = jmcGestoriaID then begin
+                        jmcCount += 1;
+                        jmcResourceNo := jmcResource."No.";
+                        break;
+                    end;
+            until jmcResource.Next() = 0;
+        if jmcCount <> 1 then
+            jmcResourceNo := '';
         exit(jmcCount);
     end;
 
@@ -680,31 +767,52 @@ codeunit 53150 "JMC Payroll Import Mgt."
                 exit('PP EXTRA');
             jmcExcelColumn::"Self-Employed SS":
                 exit('SS AUTONOM');
+            jmcExcelColumn::Vehicles:
+                exit('VEHÍCULOS');
         end;
         exit('');
     end;
 
     local procedure GenerateEntries(var jmcPayrollLine: Record "JMC Payroll Import Line")
     var
+        jmcPayrollHeader: Record "JMC Payroll Import Header";
         jmcColumnMapping: Record "JMC Payroll Column Mapping";
         jmcAmount: Decimal;
         jmcEntryLineNo: Integer;
+        jmcReverse: Boolean;
     begin
+        jmcPayrollHeader.Get(jmcPayrollLine."JMC Import No.");
         DeleteEntries(jmcPayrollLine);
         if jmcColumnMapping.FindSet() then
             repeat
                 if not jmcColumnMapping."JMC Informative" and (jmcColumnMapping."JMC Concept Type" <> jmcColumnMapping."JMC Concept Type"::" ") then begin
                     jmcAmount := jmcPayrollLine.GetColumnAmount(jmcColumnMapping."JMC Excel Column");
                     if jmcAmount <> 0 then begin
-                        InsertEntry(jmcPayrollLine, jmcEntryLineNo, jmcColumnMapping."JMC Concept Type", jmcColumnMapping."JMC Excel Column", false, jmcAmount);
+                        jmcReverse := jmcPayrollHeader."JMC Historical" and IsHistoricalReversal(jmcColumnMapping."JMC Excel Column", jmcAmount);
+                        InsertEntry(jmcPayrollLine, jmcEntryLineNo, jmcColumnMapping."JMC Concept Type", jmcColumnMapping."JMC Excel Column", false, jmcAmount, jmcReverse);
                         if jmcColumnMapping."JMC Balancing Concept Type" <> jmcColumnMapping."JMC Balancing Concept Type"::" " then
-                            InsertEntry(jmcPayrollLine, jmcEntryLineNo, jmcColumnMapping."JMC Balancing Concept Type", jmcColumnMapping."JMC Excel Column", true, -jmcAmount);
+                            InsertEntry(jmcPayrollLine, jmcEntryLineNo, jmcColumnMapping."JMC Balancing Concept Type", jmcColumnMapping."JMC Excel Column", true, -jmcAmount, jmcReverse);
                     end;
                 end;
             until jmcColumnMapping.Next() = 0;
     end;
 
-    local procedure InsertEntry(var jmcPayrollLine: Record "JMC Payroll Import Line"; var jmcEntryLineNo: Integer; jmcConceptType: Enum "JMC Payroll Concept Type"; jmcExcelColumn: Enum "JMC Payroll Excel Column"; jmcBalancing: Boolean; jmcAmount: Decimal)
+    local procedure IsHistoricalReversal(jmcExcelColumn: Enum "JMC Payroll Excel Column"; jmcAmount: Decimal): Boolean
+    begin
+        case jmcExcelColumn of
+            jmcExcelColumn::"Employee SS",
+            jmcExcelColumn::IRPF,
+            jmcExcelColumn::Retention,
+            jmcExcelColumn::Discounts,
+            jmcExcelColumn::"Payment in Kind",
+            jmcExcelColumn::Advances,
+            jmcExcelColumn::"Payment in Kind Deduction":
+                exit(jmcAmount > 0);
+        end;
+        exit(jmcAmount < 0);
+    end;
+
+    local procedure InsertEntry(var jmcPayrollLine: Record "JMC Payroll Import Line"; var jmcEntryLineNo: Integer; jmcConceptType: Enum "JMC Payroll Concept Type"; jmcExcelColumn: Enum "JMC Payroll Excel Column"; jmcBalancing: Boolean; jmcAmount: Decimal; jmcReverse: Boolean)
     var
         jmcPayrollEntry: Record "JMC Payroll Import Entry";
     begin
@@ -717,7 +825,10 @@ codeunit 53150 "JMC Payroll Import Mgt."
         jmcPayrollEntry."JMC Balancing" := jmcBalancing;
         jmcPayrollEntry."JMC Concept Type" := jmcConceptType;
         jmcPayrollEntry.ProposeAccountAndDescription();
-        jmcPayrollEntry.Validate("JMC Amount", GetAmountForPostingSide(jmcConceptType, jmcAmount));
+        jmcAmount := GetAmountForPostingSide(jmcConceptType, jmcAmount);
+        if jmcReverse then
+            jmcAmount := -jmcAmount;
+        jmcPayrollEntry.Validate("JMC Amount", jmcAmount);
         jmcPayrollEntry.Insert(false);
     end;
 
@@ -738,6 +849,7 @@ codeunit 53150 "JMC Payroll Import Mgt."
 
     local procedure ValidateLine(var jmcPayrollLine: Record "JMC Payroll Import Line"; var jmcSetup: Record "JMC Payroll Import Setup"; jmcJournalTemplateName: Code[10])
     var
+        jmcPayrollHeader: Record "JMC Payroll Import Header";
         jmcResource: Record Resource;
         jmcColumnMapping: Record "JMC Payroll Column Mapping";
         jmcPayrollEntry: Record "JMC Payroll Import Entry";
@@ -752,6 +864,7 @@ codeunit 53150 "JMC Payroll Import Mgt."
         jmcExpectedAmount: Decimal;
         jmcTolerance: Decimal;
     begin
+        jmcPayrollHeader.Get(jmcPayrollLine."JMC Import No.");
         jmcTolerance := jmcSetup."JMC Balance Tolerance";
 
         if jmcPayrollLine."JMC Resource No." = '' then
@@ -770,8 +883,9 @@ codeunit 53150 "JMC Payroll Import Mgt."
         if jmcPayrollLine."JMC Posting Date" = 0D then
             AddIssue(jmcMessage, jmcHasError, jmcHasWarning, true, JMCNoDateErr)
         else
-            if jmcGenJnlCheckLine.DateNotAllowed(jmcPayrollLine."JMC Posting Date", jmcJournalTemplateName) then
-                AddIssue(jmcMessage, jmcHasError, jmcHasWarning, true, StrSubstNo(JMCDateNotAllowedErr, jmcPayrollLine."JMC Posting Date"));
+            if not jmcPayrollHeader."JMC Historical" then
+                if jmcGenJnlCheckLine.DateNotAllowed(jmcPayrollLine."JMC Posting Date", jmcJournalTemplateName) then
+                    AddIssue(jmcMessage, jmcHasError, jmcHasWarning, true, StrSubstNo(JMCDateNotAllowedErr, jmcPayrollLine."JMC Posting Date"));
 
         foreach jmcOrdinal in Enum::"JMC Payroll Excel Column".Ordinals() do begin
             jmcExcelColumn := Enum::"JMC Payroll Excel Column".FromInteger(jmcOrdinal);
@@ -808,7 +922,7 @@ codeunit 53150 "JMC Payroll Import Mgt."
             jmcPayrollEntry.SetFilter("JMC G/L Account No.", '<>%1', '');
             if jmcPayrollEntry.FindSet() then
                 repeat
-                    if not IsValidAccount(jmcPayrollEntry."JMC G/L Account No.") then
+                    if not IsValidAccount(jmcPayrollEntry."JMC G/L Account No.", jmcPayrollHeader."JMC Historical") then
                         AddIssue(jmcMessage, jmcHasError, jmcHasWarning, true, StrSubstNo(JMCInvalidAccountErr, jmcPayrollEntry."JMC G/L Account No."));
                 until jmcPayrollEntry.Next() = 0;
 
@@ -847,12 +961,14 @@ codeunit 53150 "JMC Payroll Import Mgt."
         jmcMessage += jmcIssue;
     end;
 
-    local procedure IsValidAccount(jmcAccountNo: Code[20]): Boolean
+    local procedure IsValidAccount(jmcAccountNo: Code[20]; jmcHistorical: Boolean): Boolean
     var
         jmcGLAccount: Record "G/L Account";
     begin
         if not jmcGLAccount.Get(jmcAccountNo) then
             exit(false);
+        if jmcHistorical then
+            exit(jmcGLAccount."Account Type" = jmcGLAccount."Account Type"::Posting);
         exit((jmcGLAccount."Account Type" = jmcGLAccount."Account Type"::Posting) and not jmcGLAccount.Blocked and jmcGLAccount."Direct Posting");
     end;
 
@@ -893,7 +1009,7 @@ codeunit 53150 "JMC Payroll Import Mgt."
                         exit(true);
                 end else
                     if jmcOtherHeader.Get(jmcOtherLine."JMC Import No.") then
-                        if jmcOtherHeader."JMC Status" in [jmcOtherHeader."JMC Status"::"Journal Created", jmcOtherHeader."JMC Status"::Processed] then
+                        if jmcOtherHeader."JMC Status" in [jmcOtherHeader."JMC Status"::"Journal Created", jmcOtherHeader."JMC Status"::Processed, jmcOtherHeader."JMC Status"::"History Archived"] then
                             exit(true);
             until jmcOtherLine.Next() = 0;
         exit(false);
@@ -911,7 +1027,7 @@ codeunit 53150 "JMC Payroll Import Mgt."
             (Abs(jmcPayrollHeader."JMC Excel Total Net Pay" - jmcPayrollHeader."JMC Total Net Pay") > jmcTolerance);
     end;
 
-    local procedure InsertJournalLine(var jmcGenJnlTemplate: Record "Gen. Journal Template"; var jmcGenJnlBatch: Record "Gen. Journal Batch"; var jmcPayrollEntry: Record "JMC Payroll Import Entry"; jmcPostingDate: Date; jmcDocumentNo: Code[20]; jmcLineNo: Integer)
+    local procedure InsertJournalLine(var jmcGenJnlTemplate: Record "Gen. Journal Template"; var jmcGenJnlBatch: Record "Gen. Journal Batch"; var jmcPayrollEntry: Record "JMC Payroll Import Entry"; jmcPostingDate: Date; jmcDocumentNo: Code[20]; jmcLineNo: Integer; jmcResourceNo: Code[20])
     var
         jmcGenJnlLine: Record "Gen. Journal Line";
     begin
@@ -928,9 +1044,16 @@ codeunit 53150 "JMC Payroll Import Mgt."
         jmcGenJnlLine.Validate("Account Type", jmcGenJnlLine."Account Type"::"G/L Account");
         // Validating the account applies its default dimensions.
         jmcGenJnlLine.Validate("Account No.", jmcPayrollEntry."JMC G/L Account No.");
+        jmcGenJnlLine.Validate("JMC Resource No.", jmcResourceNo);
         jmcGenJnlLine.Description := jmcPayrollEntry."JMC Description";
         jmcGenJnlLine.Validate(Amount, jmcPayrollEntry."JMC Amount");
         jmcGenJnlLine.Insert(true);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"G/L Entry", 'OnAfterCopyGLEntryFromGenJnlLine', '', false, false)]
+    local procedure CopyPayrollResourceToGLEntry(var GLEntry: Record "G/L Entry"; var GenJournalLine: Record "Gen. Journal Line")
+    begin
+        GLEntry."JMC Resource No." := GenJournalLine."JMC Resource No.";
     end;
 
     local procedure UpdateDateRange(var jmcPayrollHeader: Record "JMC Payroll Import Header")

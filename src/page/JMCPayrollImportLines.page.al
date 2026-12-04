@@ -49,6 +49,7 @@ page 53156 "JMC Payroll Import Lines"
                 field(PaymentInKindDeduction; Rec."JMC Payment in Kind Deduction") { }
                 field(ExtraPay; Rec."JMC Extra Pay") { }
                 field(SelfEmployedSS; Rec."JMC Self-Employed SS") { }
+                field(Vehicles; Rec."JMC Vehicles") { }
                 field(TotalDebit; Rec."JMC Total Debit") { }
                 field(TotalCredit; Rec."JMC Total Credit") { }
                 field(EntryBalance; Rec."JMC Entry Balance")

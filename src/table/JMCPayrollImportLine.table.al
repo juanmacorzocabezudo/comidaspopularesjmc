@@ -203,6 +203,12 @@ table 53155 "JMC Payroll Import Line"
             ToolTip = 'Specifies the SS AUTONOM amount of the Excel file.', Comment = 'ESP="Especifica el importe SS AUTONOM del Excel."';
             AutoFormatType = 1;
         }
+        field(39; "JMC Vehicles"; Decimal)
+        {
+            Caption = 'Vehicles', Comment = 'ESP="Vehículos"';
+            ToolTip = 'Specifies the VEHÍCULOS amount in the payroll Excel file.', Comment = 'ESP="Especifica el importe VEHÍCULOS del Excel de nóminas."';
+            AutoFormatType = 1;
+        }
         field(50; "JMC Validation Status"; Enum "JMC Payroll Validation Status")
         {
             Caption = 'Validation Status', Comment = 'ESP="Estado validación"';
@@ -324,6 +330,8 @@ table 53155 "JMC Payroll Import Line"
                 exit("JMC Extra Pay");
             jmcExcelColumn::"Self-Employed SS":
                 exit("JMC Self-Employed SS");
+            jmcExcelColumn::Vehicles:
+                exit("JMC Vehicles");
         end;
         exit(0);
     end;
@@ -369,6 +377,8 @@ table 53155 "JMC Payroll Import Line"
                 "JMC Extra Pay" := jmcAmount;
             jmcExcelColumn::"Self-Employed SS":
                 "JMC Self-Employed SS" := jmcAmount;
+            jmcExcelColumn::Vehicles:
+                "JMC Vehicles" := jmcAmount;
         end;
     end;
 

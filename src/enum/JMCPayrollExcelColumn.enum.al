@@ -83,4 +83,8 @@ enum 53154 "JMC Payroll Excel Column"
     {
         Caption = 'SS AUTONOM', Locked = true;
     }
+    value(20; Vehicles)
+    {
+        Caption = 'VEHÍCULOS', Locked = true;
+    }
 }

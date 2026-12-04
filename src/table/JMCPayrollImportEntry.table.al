@@ -5,6 +5,14 @@ table 53156 "JMC Payroll Import Entry"
 
     fields
     {
+        field(17; "JMC Resource No."; Code[20])
+        {
+            Caption = 'Resource Code', Comment = 'ESP="Código recurso"';
+            ToolTip = 'Specifies the internal resource number of the payroll.', Comment = 'ESP="Especifica el número interno de recurso de la nómina."';
+            FieldClass = FlowField;
+            CalcFormula = lookup("JMC Payroll Import Line"."JMC Resource No." where("JMC Import No." = field("JMC Import No."), "JMC Line No." = field("JMC Import Line No.")));
+            Editable = false;
+        }
         field(1; "JMC Import No."; Integer)
         {
             Caption = 'Import No.', Comment = 'ESP="Nº importación"';

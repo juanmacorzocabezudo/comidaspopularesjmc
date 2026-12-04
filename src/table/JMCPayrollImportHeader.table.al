@@ -7,6 +7,12 @@ table 53154 "JMC Payroll Import Header"
 
     fields
     {
+        field(24; "JMC Historical"; Boolean)
+        {
+            Caption = 'Historical Import', Comment = 'ESP="Importación histórica"';
+            ToolTip = 'Specifies that payrolls are archived as auxiliary entries without creating a journal or changing G/L balances.', Comment = 'ESP="Indica que las nóminas se guardan como movimientos auxiliares sin crear diario ni modificar los saldos contables."';
+            Editable = false;
+        }
         field(1; "JMC No."; Integer)
         {
             Caption = 'No.', Comment = 'ESP="Nº"';
@@ -190,7 +196,7 @@ table 53154 "JMC Payroll Import Header"
 
     procedure IsEditable(): Boolean
     begin
-        exit(not ("JMC Status" in ["JMC Status"::"Journal Created", "JMC Status"::Processed]));
+        exit(not ("JMC Status" in ["JMC Status"::"Journal Created", "JMC Status"::Processed, "JMC Status"::"History Archived"]));
     end;
 
     procedure TestEditable()

@@ -19,4 +19,8 @@ enum 53152 "JMC Payroll Import Status"
     {
         Caption = 'Processed', Comment = 'ESP="Procesado"';
     }
+    value(4; "History Archived")
+    {
+        Caption = 'History Archived', Comment = 'ESP="Histórico consolidado"';
+    }
 }

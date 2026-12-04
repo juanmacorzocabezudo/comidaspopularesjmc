@@ -17,6 +17,7 @@ page 53155 "JMC Payroll Import"
 
                 field(No; Rec."JMC No.") { }
                 field(Description; Rec."JMC Description") { }
+                field(Historical; Rec."JMC Historical") { }
                 field(Status; Rec."JMC Status")
                 {
                     StyleExpr = StatusStyle;
@@ -84,6 +85,23 @@ page 53155 "JMC Payroll Import"
     {
         area(Processing)
         {
+            action(ArchiveHistory)
+            {
+                Caption = 'Archive Payroll History', Comment = 'ESP="Consolidar histórico de nóminas"';
+                ToolTip = 'Save the detailed payroll entries as immutable auxiliary history without posting to the general ledger.', Comment = 'ESP="Guarda los asientos desglosados como histórico auxiliar cerrado sin registrar en contabilidad."';
+                Image = Archive;
+                Enabled = PageEditable and Rec."JMC Historical";
+                Visible = Rec."JMC Historical";
+
+                trigger OnAction()
+                var
+                    jmcPayrollImportMgt: Codeunit "JMC Payroll Import Mgt.";
+                begin
+                    CurrPage.SaveRecord();
+                    jmcPayrollImportMgt.ArchiveHistory(Rec);
+                    CurrPage.Update(false);
+                end;
+            }
             action(ImportExcel)
             {
                 Caption = 'Import Excel', Comment = 'ESP="Importar Excel"';
@@ -137,7 +155,7 @@ page 53155 "JMC Payroll Import"
                 Caption = 'Create Journal', Comment = 'ESP="Crear diario"';
                 ToolTip = 'Create one entry per payroll in the general journal. The lines are not posted.', Comment = 'ESP="Crea un asiento por nómina en el diario general. Las líneas no se registran."';
                 Image = GeneralLedger;
-                Enabled = PageEditable;
+                Enabled = PageEditable and not Rec."JMC Historical";
 
                 trigger OnAction()
                 var
@@ -153,6 +171,7 @@ page 53155 "JMC Payroll Import"
                 Caption = 'Mark as Processed', Comment = 'ESP="Marcar como procesado"';
                 ToolTip = 'Mark the payroll import as processed once the journal has been posted.', Comment = 'ESP="Marca la importación de nóminas como procesada una vez registrado el diario."';
                 Image = Completed;
+                Enabled = not Rec."JMC Historical";
 
                 trigger OnAction()
                 var
@@ -187,11 +206,20 @@ page 53155 "JMC Payroll Import"
         }
         area(Navigation)
         {
+            action(HistoryEntries)
+            {
+                Caption = 'Payroll History Entries', Comment = 'ESP="Movimientos históricos de nóminas"';
+                ToolTip = 'Open the archived auxiliary entries of this import.', Comment = 'ESP="Abre los movimientos auxiliares consolidados de esta importación."';
+                Image = LedgerEntries;
+                RunObject = page "JMC Payroll History Entries";
+                RunPageLink = "JMC Import No." = field("JMC No.");
+            }
             action(OpenJournal)
             {
                 Caption = 'Open Journal', Comment = 'ESP="Abrir diario"';
                 ToolTip = 'Open the general journal with the created payroll entries.', Comment = 'ESP="Abre el diario general con los asientos de nómina creados."';
                 Image = Journal;
+                Enabled = not Rec."JMC Historical";
 
                 trigger OnAction()
                 var
@@ -217,6 +245,7 @@ page 53155 "JMC Payroll Import"
                 actionref(ImportExcel_Promoted; ImportExcel) { }
                 actionref(ValidateImport_Promoted; ValidateImport) { }
                 actionref(RegenerateAllEntries_Promoted; RegenerateAllEntries) { }
+                actionref(ArchiveHistory_Promoted; ArchiveHistory) { }
                 actionref(CreateJournal_Promoted; CreateJournal) { }
                 actionref(OpenJournal_Promoted; OpenJournal) { }
                 actionref(MarkProcessed_Promoted; MarkProcessed) { }
@@ -227,6 +256,7 @@ page 53155 "JMC Payroll Import"
 
                 actionref(ShowIssues_Promoted; ShowIssues) { }
                 actionref(ShowAll_Promoted; ShowAll) { }
+                actionref(HistoryEntries_Promoted; HistoryEntries) { }
             }
         }
     }
@@ -248,7 +278,7 @@ page 53155 "JMC Payroll Import"
         case Rec."JMC Status" of
             Rec."JMC Status"::Validated:
                 StatusStyle := 'Favorable';
-            Rec."JMC Status"::"Journal Created", Rec."JMC Status"::Processed:
+            Rec."JMC Status"::"Journal Created", Rec."JMC Status"::Processed, Rec."JMC Status"::"History Archived":
                 StatusStyle := 'Strong';
             else
                 StatusStyle := 'Standard';

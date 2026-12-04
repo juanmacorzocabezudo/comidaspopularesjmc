@@ -1,0 +1,24 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^git status --short && git branch --list '\\*structura\\*' && git ls-tree -r --name-only Calculo_Estructura -- src/tableext src/codeunit src/pageext \\| grep -Ei 'Ledger\\|Journal\\|Structur\\|Resource\\|Payroll'$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^git branch -a && git ls-tree -r --name-only Modulo_Estructura -- src/tableext src/codeunit src/pageext \\| grep -Ei 'Ledger\\|Journal\\|Structur\\|Resource\\|Payroll'$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^git show Modulo_Estructura:src/tableext/JMCGLEntry\\.tableextension\\.al && git grep -n -E 'JMC Resource No\\\\\\.\\|Payroll\\|History\\|Hist' Modulo_Estructura -- src/codeunit/JMCStructureRecipeCosts\\.codeunit\\.al && git ls-tree -r --name-only Modulo_Estructura -- src/tableext \\| grep -Ei 'GLEntry\\|Journal'$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^git show Modulo_Estructura:src/tableext/JMCGLEntry\\.tableextension\\.al \\| diff - src/tableext/JMCGLEntry\\.tableextension\\.al && git diff --check && git ls-remote --heads origin '\\*structura\\*'$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^git diff --check && git ls-remote --heads origin '\\*structura\\*'$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

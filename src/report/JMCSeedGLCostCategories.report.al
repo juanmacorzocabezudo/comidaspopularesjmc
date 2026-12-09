@@ -1,4 +1,4 @@
-report 53110 "JMC Seed G/L Cost Categories"
+report 53114 "JMC Seed G/L Cost Categories"
 {
     Caption = 'Test G/L Cost Categorization', Comment = 'ESP="Categorizar costes contables (pruebas)"';
     UsageCategory = Tasks;

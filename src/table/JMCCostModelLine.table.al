@@ -64,7 +64,7 @@ table 53103 "JMC Cost Model Line"
             Caption = 'Recipe BOM Cost', Comment = 'ESP="Coste receta LM"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Specifies recipe cost per selected unit saved by Calculate All Costs. It is kept for reference and is not part of the structure totals.', Comment = 'ESP="Especifica el coste de receta por unidad seleccionada guardado al calcular todos los costes. Se conserva como referencia y no forma parte de los totales de estructura."';
+            ToolTip = 'Shows the recipe EXWORK standard per line unit saved by Calculate All Costs. It is used to convert recipe C01 percentages to amounts and is not part of the structure totals.', Comment = 'ESP="Muestra el EXWORK estándar de la receta por unidad de línea guardado al calcular todos los costes. Se usa para convertir los porcentajes C01 de receta a importes y no forma parte de los totales de estructura."';
 
             trigger OnValidate()
             begin
@@ -76,7 +76,7 @@ table 53103 "JMC Cost Model Line"
             Caption = 'Cost Type', Comment = 'ESP="Tipo coste"';
             Editable = false;
             InitValue = Amount;
-            ToolTip = 'Shows the cost type of structure cost C01 in the recipe: Amount in euros or Percentage of the recipe cost. It is read from the recipe when the model is calculated and cannot be edited here. For Percentage, Total Cost, Final Manual Cost and Cost Difference are expressed as percentages.', Comment = 'ESP="Muestra el tipo de coste del coste de estructura C01 de la receta: Importe en euros o Porcentaje sobre el coste de receta. Se lee de la receta al calcular el modelo y no se puede editar aquí. Con Porcentaje, Total coste, Coste final manual y Diferencia de coste se expresan en porcentaje."';
+            ToolTip = 'Shows the cost type used by the model. Calculated product costs are always amounts in euros; recipe percentages are converted using the saved recipe cost.', Comment = 'ESP="Muestra el tipo de coste utilizado por el modelo. Los costes calculados por producto siempre son importes en euros; los porcentajes de la receta se convierten usando el coste de receta guardado."';
         }
         field(9; "JMC Priority Level"; Integer)
         {
@@ -150,10 +150,10 @@ table 53103 "JMC Cost Model Line"
         }
         field(20; "JMC Net Sales Quantity"; Decimal)
         {
-            Caption = 'Calculated Net Sales Quantity', Comment = 'ESP="Cantidad neta de venta calculada"';
+            Caption = 'Calculated Net Sales Quantity', Comment = 'ESP="Cantidad de venta calculada"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Shows net sales across all presentations in the product base unit. Returns subtract and uninvoiced shipments are included.', Comment = 'ESP="Muestra las ventas netas de todas las presentaciones en la unidad base del producto. Las devoluciones restan y se incluyen envíos sin facturar."';
+            ToolTip = 'Shows net sales across all presentations in the product base unit. Returns subtract and uninvoiced shipments are included.', Comment = 'ESP="Muestra las ventas de todas las presentaciones en la unidad base del producto. Las devoluciones restan y se incluyen envíos sin facturar."';
         }
         field(21; "JMC Applied Priority Factor"; Decimal)
         {
@@ -187,17 +187,17 @@ table 53103 "JMC Cost Model Line"
         }
         field(26; "JMC Net Sales Base Qty."; Decimal)
         {
-            Caption = 'Net Sales Quantity (Base)', Comment = 'ESP="Cantidad neta de venta (base)"';
+            Caption = 'Net Sales Quantity (Base)', Comment = 'ESP="Cantidad de venta (base)"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Shows net sales across all presentations in the product base unit. This is the same quantity as Calculated Net Sales Quantity.', Comment = 'ESP="Muestra las ventas netas de todas las presentaciones en la unidad base del producto. Es la misma cantidad que Cantidad neta de venta calculada."';
+            ToolTip = 'Shows net sales across all presentations in the product base unit. This is the same quantity as Calculated Net Sales Quantity.', Comment = 'ESP="Muestra las ventas de todas las presentaciones en la unidad base del producto. Es la misma cantidad que Cantidad de venta calculada."';
         }
         field(28; "JMC Total Cost"; Decimal)
         {
             Caption = 'Total Cost', Comment = 'ESP="Total coste"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Specifies calculated industrial cost plus full management cost, excluding recipe cost. For the Amount type it is in euros per line unit; for the Percentage type it is the sum of the industrial and management percentages of the recipe cost.', Comment = 'ESP="Especifica el coste industrial más el coste completo de gestión calculados, sin incluir la receta. Con el tipo Importe está en euros por unidad de la línea; con el tipo Porcentaje es la suma de los porcentajes industrial y de gestión sobre el coste de receta."';
+            ToolTip = 'Specifies calculated industrial, full management and personnel costs, excluding recipe cost, in euros per line unit.', Comment = 'ESP="Especifica los costes industrial, completo de gestión y de personal calculados, sin incluir la receta, en euros por unidad de la línea."';
         }
         field(30; "JMC Final Cost"; Decimal)
         {
@@ -216,7 +216,7 @@ table 53103 "JMC Cost Model Line"
             Caption = 'Cost Difference', Comment = 'ESP="Diferencia de coste"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Shows Final Manual Cost minus Total Cost. A negative value means the manual cost is lower than the calculated cost. It is in euros per line unit for the Amount type and in percentage points for the Percentage type. After changing theoretical production quantity, the last difference remains until costs are recalculated.', Comment = 'ESP="Muestra Coste final manual menos Total coste. Un valor negativo indica que el coste manual es menor que el coste calculado. Está en euros por unidad de la línea con el tipo Importe y en puntos porcentuales con el tipo Porcentaje. Al cambiar la cantidad teórica de fabricación se conserva la última diferencia hasta recalcular los costes."';
+            ToolTip = 'Shows Final Manual Cost minus Total Cost in euros per line unit. A negative value means the manual cost is lower than the calculated cost. After changing theoretical production quantity, the last difference remains until costs are recalculated.', Comment = 'ESP="Muestra Coste final manual menos Total coste en euros por unidad de la línea. Un valor negativo indica que el coste manual es menor que el coste calculado. Al cambiar la cantidad teórica de fabricación se conserva la última diferencia hasta recalcular los costes."';
         }
         field(31; "JMC Manual Totals Ready"; Boolean)
         {
@@ -232,7 +232,7 @@ table 53103 "JMC Cost Model Line"
         {
             Caption = 'Actual Production Quantity', Comment = 'ESP="Cantidad real fabricación"';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0 : 5;
+            DecimalPlaces = 2 : 2;
             Editable = false;
         }
         field(35; "JMC Theoretical Production Qty."; Decimal)
@@ -240,7 +240,7 @@ table 53103 "JMC Cost Model Line"
             Caption = 'Theoretical Production Quantity', Comment = 'ESP="Cantidad teórica fabricación"';
             ToolTip = 'Specifies the production quantity used when recalculating costs, in the unit of this line. Zero excludes the line from allocation.', Comment = 'ESP="Especifica la cantidad de fabricación utilizada al recalcular costes, en la unidad de esta línea. El cero excluye la línea del reparto."';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0 : 5;
+            DecimalPlaces = 2 : 2;
             MinValue = 0;
 
             trigger OnValidate()
@@ -292,6 +292,36 @@ table 53103 "JMC Cost Model Line"
             DecimalPlaces = 2 : 2;
             Editable = false;
             ToolTip = 'Shows the total fixed and direct personnel amount allocated to this product and unit for the whole period.', Comment = 'ESP="Muestra el importe total de personal fijo y directo asignado a este producto y unidad para todo el periodo."';
+        }
+        field(42; "JMC Business Line"; Code[20])
+        {
+            Caption = 'LINEA Dimension Value', Comment = 'ESP="Valor dimensión LINEA"';
+            DataClassification = CustomerContent;
+            Editable = false;
+            ToolTip = 'Stores the LINEA default dimension value from the item card when all costs are calculated.', Comment = 'ESP="Guarda el valor de la dimensión predeterminada LINEA de la ficha del producto al calcular todos los costes."';
+        }
+        field(43; "JMC Actual Production Cost Base"; Decimal)
+        {
+            Caption = 'Net Actual Output Cost Base', Comment = 'ESP="Base de coste real de salida"';
+            DataClassification = CustomerContent;
+            DecimalPlaces = 2 : 2;
+            Editable = false;
+            ToolTip = 'Stores this item''s actual assembly output cost less the cost consumed by later assembly orders in the period. It prevents intermediate products from being counted twice.', Comment = 'ESP="Guarda el coste real de salida de ensamblado de este producto menos el coste consumido por pedidos de ensamblado posteriores del periodo. Evita contar dos veces los productos intermedios."';
+        }
+        field(44; "JMC Direct Assembly Personnel"; Decimal)
+        {
+            Caption = 'Direct Assembly Personnel Amount', Comment = 'ESP="Importe directo de personal de ensamblado"';
+            DataClassification = CustomerContent;
+            DecimalPlaces = 2 : 2;
+            Editable = false;
+            ToolTip = 'Stores non-fixed resource cost from posted assembly orders for this output item.', Comment = 'ESP="Guarda el coste de recursos no fijos de los pedidos de ensamblado registrados para este producto de salida."';
+        }
+        field(45; "JMC Recipe C01 Cost Type"; Enum "JMC Cost Value Type")
+        {
+            Caption = 'Recipe C01 Cost Type Snapshot', Comment = 'ESP="Tipo de coste C01 de receta guardado"';
+            DataClassification = CustomerContent;
+            Editable = false;
+            ToolTip = 'Stores the recipe C01 cost type used by the calculation. It is updated when the calculated amount is applied to the recipe.', Comment = 'ESP="Guarda el tipo de coste C01 de receta utilizado en el cálculo. Se actualiza al aplicar el importe calculado a la receta."';
         }
     }
 
@@ -359,7 +389,9 @@ table 53103 "JMC Cost Model Line"
         jmcRecipeCostRequiredErr: Label 'Enter a nonzero recipe cost before entering industrial, management or personnel amounts, so their percentages can be calculated.', Comment = 'ESP="Introduzca un coste de receta distinto de cero antes de introducir importes industriales, de gestión o de personal para poder calcular sus porcentajes."';
     begin
         if "JMC Recipe BOM Cost" = 0 then begin
-            if ("JMC Industrial Cost" <> 0) or ("JMC Management Cost" <> 0) or ("JMC Personnel Cost" <> 0) then
+            if ("JMC Industrial Cost" <> 0) or ("JMC Management Cost" <> 0) or
+                (("JMC Personnel Cost" <> 0) and ("JMC Direct Assembly Personnel" = 0))
+            then
                 Error(jmcRecipeCostRequiredErr);
             "JMC Industrial Cost Pct." := 0;
             "JMC Management Cost Pct." := 0;
@@ -379,8 +411,7 @@ table 53103 "JMC Cost Model Line"
 
     procedure RecalculateCostDifference()
     begin
-        if "JMC Manual Totals Ready" and "JMC Structure Totals Ready" then
-            "JMC Cost Difference" := "JMC Final Cost" - "JMC Total Cost";
+        "JMC Cost Difference" := "JMC Final Cost" - "JMC Total Cost";
     end;
 
     procedure ResetFinalTotals()
@@ -388,10 +419,6 @@ table 53103 "JMC Cost Model Line"
         RecalculateCosts();
         "JMC Manual Totals Ready" := "JMC Allocation Eligible" and ("JMC Calculation Issue" = '');
         "JMC Structure Totals Ready" := "JMC Manual Totals Ready";
-        if "JMC Manual Totals Ready" then
-            RecalculateCosts()
-        else
-            "JMC Cost Difference" := 0;
     end;
 
     local procedure RequireLineRecalculation()
@@ -400,7 +427,7 @@ table 53103 "JMC Cost Model Line"
     begin
         "JMC Manual Totals Ready" := false;
         "JMC Structure Totals Ready" := false;
-        "JMC Cost Difference" := 0;
+        RecalculateCostDifference();
         "JMC Allocation Eligible" := false;
         "JMC Calculation Issue" := jmcChangedLbl;
         "JMC Production Inputs Ready" := false;

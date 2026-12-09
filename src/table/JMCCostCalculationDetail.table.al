@@ -22,8 +22,8 @@ table 53105 "JMC Cost Calculation Detail"
         {
             Caption = 'Breakdown Level', Comment = 'ESP="Nivel del desglose"';
             ToolTip = 'Identifies what this row explains: an accounting, production or resource movement, a business cost, a unit group, a product allocation or money left unallocated. These are different steps, not amounts to add together.', Comment = 'ESP="Indica qué explica esta fila: un movimiento contable, de producción o de recursos, el coste de un negocio, un grupo de unidades, el reparto a un producto o dinero pendiente. Son pasos distintos, no importes que deban sumarse entre sí."';
-            OptionMembers = Formula,Accounting,Production,Allocation,Pending,"Unit Group","Business Fund",Resource,"Resource Fund","Resource Allocation","Resource Pending";
-            OptionCaption = 'Formula,Accounting,Production,Allocation,Pending,Unit Group,Business Cost,Resource,Personnel Cost,Resource Allocation,Resource Pending', Comment = 'ESP="Fórmula,Contabilidad,Producción,Reparto,Pendiente,Grupo de unidad,Coste del negocio,Recurso,Coste de personal,Reparto de recursos,Recursos pendientes"';
+            OptionMembers = Formula,Accounting,Production,Allocation,Pending,"Unit Group","Business Fund",Resource,"Resource Fund","Resource Allocation","Resource Pending",Cronus;
+            OptionCaption = 'Formula,Accounting,Production,Allocation,Pending,Unit Group,Business Cost,Resource,Personnel Cost,Resource Allocation,Resource Pending,Cronus', Comment = 'ESP="Fórmula,Contabilidad,Producción,Reparto,Pendiente,Grupo de unidad,Coste del negocio,Recurso,Coste de personal,Reparto de recursos,Recursos pendientes,Cronus"';
         }
         field(5; "JMC Source Entry No."; Integer)
         {
@@ -163,7 +163,7 @@ table 53105 "JMC Cost Calculation Detail"
         }
         field(31; "JMC Base Quantity"; Decimal)
         {
-            Caption = 'Net Base Quantity', Comment = 'ESP="Cantidad base neta"';
+            Caption = 'Net Base Quantity', Comment = 'ESP="Cantidad base"';
             ToolTip = 'Shows the production quantity used for the allocation converted to the product base unit.', Comment = 'ESP="Muestra la cantidad de fabricación utilizada para el reparto convertida a la unidad base del producto."';
             DecimalPlaces = 2 : 2;
         }
@@ -193,6 +193,11 @@ table 53105 "JMC Cost Calculation Detail"
         field(36; "JMC Source Table ID"; Integer)
         {
             Caption = 'Source Table ID', Comment = 'ESP="ID tabla de origen"';
+        }
+        field(37; "JMC Effective Date"; Date)
+        {
+            Caption = 'Calculation Date', Comment = 'ESP="Fecha para el cálculo"';
+            ToolTip = 'Shows the date used to select this source for the saved calculation. Catering assemblies use the earliest invoice service date for their event, or the event date if no service date is available. The posting date remains unchanged.', Comment = 'ESP="Muestra la fecha utilizada para seleccionar este origen en el cálculo guardado. Los ensamblados de Catering usan la primera fecha de servicio de factura del evento o la fecha del evento si no hay fecha de servicio. La fecha de registro no cambia."';
         }
     }
 

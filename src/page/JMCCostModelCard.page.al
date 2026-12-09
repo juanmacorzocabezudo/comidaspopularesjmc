@@ -52,7 +52,7 @@ page 53109 "JMC Cost Model Card"
                             field("JMC Catering Production Cost"; Rec."JMC Catering Production Cost")
                             {
                                 ApplicationArea = All;
-                                ToolTip = 'Actual production cost obtained from assemblies of final products posted in the selected period, with LINEA = CATERING.', Comment = 'ESP="Coste real de la produccion, obtenida de los ensamblados, productos finales registrados en el periodo marcado, con LINEA= CATERING."';
+                                ToolTip = 'Net actual assembly output cost base in the selected period for items whose default LINEA dimension is CATERING. Intermediate output consumed by a later assembly is counted in that later output, not again as an independent base.', Comment = 'ESP="Base de coste real de las salidas de ensamblado del periodo para productos cuya dimensión predeterminada LINEA es CATERING. La salida intermedia consumida por un ensamblado posterior se cuenta en esa salida posterior, no otra vez como base independiente."';
                                 DrillDown = true;
 
                                 trigger OnDrillDown()
@@ -63,7 +63,7 @@ page 53109 "JMC Cost Model Card"
                             field("JMC Industry Production Cost"; Rec."JMC Industry Production Cost")
                             {
                                 ApplicationArea = All;
-                                ToolTip = 'Shows the actual production cost of final products posted in the period under LINEA = ALIMENTACION. It includes cost adjustments available when calculated. It is used to split expenses and is not another expense to add.', Comment = 'ESP="Muestra el coste real de producción de los productos finales registrados en el periodo con LINEA = ALIMENTACION. Incluye los ajustes disponibles al calcular. Sirve para repartir los gastos y no es otro gasto que deba sumar."';
+                                ToolTip = 'Shows the net actual assembly output cost base in the period for items whose default LINEA dimension is ALIMENTACION. Intermediate output consumed by a later assembly is counted in that later output, not again as an independent base.', Comment = 'ESP="Muestra la base de coste real de las salidas de ensamblado del periodo para productos cuya dimensión predeterminada LINEA es ALIMENTACION. La salida intermedia consumida por un ensamblado posterior se cuenta en esa salida posterior, no otra vez como base independiente."';
                                 DrillDown = true;
 
                                 trigger OnDrillDown()
@@ -80,7 +80,7 @@ page 53109 "JMC Cost Model Card"
                         field("JMC Catering Allocation"; Rec."JMC Catering Allocation")
                         {
                             ApplicationArea = All;
-                            ToolTip = 'Shows the structure expenses assigned to Catering using its production percentage. The calculation distributes this amount among eligible CA, MP and MA products.', Comment = 'ESP="Muestra los gastos de estructura asignados a Catering según su porcentaje de producción. El cálculo reparte este importe entre los productos CA, MP y MA aptos."';
+                            ToolTip = 'Shows the structure expenses assigned to Catering using its share of net actual assembly output cost. The calculation distributes this amount among eligible products whose item card LINEA dimension is CATERING, weighted by their net actual output cost.', Comment = 'ESP="Muestra los gastos de estructura asignados a Catering según su proporción del coste real de salida de ensamblado. El cálculo reparte este importe entre los productos aptos cuya dimensión LINEA en la ficha sea CATERING, ponderados por su coste real de salida."';
                             DrillDown = true;
 
                             trigger OnDrillDown()
@@ -91,7 +91,7 @@ page 53109 "JMC Cost Model Card"
                         field("JMC Industry Allocation"; Rec."JMC Industry Allocation")
                         {
                             ApplicationArea = All;
-                            ToolTip = 'Shows the structure expenses assigned to Alimentacion after the Catering share. The calculation distributes this amount among eligible PT, PI, PR and SER products.', Comment = 'ESP="Muestra los gastos de estructura asignados a Alimentación tras descontar la parte de Catering. El cálculo reparte este importe entre los productos PT, PI, PR y SER aptos."';
+                            ToolTip = 'Shows the structure expenses assigned to Alimentacion using its share of net actual assembly output cost. The calculation distributes this amount among eligible products whose item card LINEA dimension is ALIMENTACION, weighted by their net actual output cost.', Comment = 'ESP="Muestra los gastos de estructura asignados a Alimentación según su proporción del coste real de salida de ensamblado. El cálculo reparte este importe entre los productos aptos cuya dimensión LINEA en la ficha sea ALIMENTACION, ponderados por su coste real de salida."';
                             DrillDown = true;
 
                             trigger OnDrillDown()
@@ -139,7 +139,7 @@ page 53109 "JMC Cost Model Card"
                         {
                             Caption = 'Total Fixed Indirect Personnel Cost (Structure)', Comment = 'ESP="TOTAL Coste Indirecto FIJO Personal (estructura)"';
                             ApplicationArea = All;
-                            ToolTip = 'Shows net accounting expenses associated with fixed resources, excluding closing entries and balance sheet accounts. Select the amount to review its sources.', Comment = 'ESP="Muestra los gastos contables netos asociados a recursos fijos, sin movimientos de cierre ni cuentas de balance. Pulse el importe para consultar sus orígenes."';
+                            ToolTip = 'Shows accounting expenses associated with fixed resources, excluding closing entries and balance sheet accounts, less the configured annual deductions in full, with a minimum of zero. Select the amount to review its sources.', Comment = 'ESP="Muestra los gastos contables asociados a recursos fijos, sin movimientos de cierre ni cuentas de balance, menos los descuentos anuales configurados íntegros, con un mínimo de cero. Pulse el importe para consultar sus orígenes."';
                             DrillDown = true;
 
                             trigger OnDrillDown()
@@ -255,7 +255,7 @@ page 53109 "JMC Cost Model Card"
                         field("JMC Account Filter"; Rec."JMC Account Filter")
                         {
                             ApplicationArea = All;
-                            ToolTip = 'Shows which account numbers were considered for expenses. Blank means no account number restriction. Only accounts configured as fixed industrial or management expenses are included. This filter does not restrict sales or production.', Comment = 'ESP="Muestra qué números de cuenta se tuvieron en cuenta para los gastos. Si está vacío no se limita el número de cuenta. Solo se incluyen las cuentas configuradas como gastos fijos industriales o de gestión. Este filtro no limita las ventas ni la producción."';
+                            ToolTip = 'Shows the mandatory G/L account group used by the calculation. Accounting entries from other account groups are not considered.', Comment = 'ESP="Muestra el grupo obligatorio de cuentas contables que utiliza el cálculo. No se tienen en cuenta movimientos de otros grupos de cuentas."';
                         }
                     }
                     group(JMCFixedCostAllocation)
@@ -265,7 +265,7 @@ page 53109 "JMC Cost Model Card"
                         field("JMC Fixed Industrial Fund"; Rec."JMC Fixed Industrial Fund")
                         {
                             ApplicationArea = All;
-                            ToolTip = 'Shows the net amount of fixed industrial expenses selected from accounting for the period. Credit entries reduce this amount. It is part of total structure cost. Select the amount to see the included entries.', Comment = 'ESP="Muestra el importe neto de los gastos industriales fijos seleccionados de contabilidad para el periodo. Los abonos reducen este importe. Forma parte del gasto de estructura total. Pulse el importe para ver los movimientos incluidos."';
+                            ToolTip = 'Shows the net amount of fixed industrial expenses selected from accounting for the period. Credit entries reduce this amount. It is part of total structure cost. Select the amount to see the included entries.', Comment = 'ESP="Muestra el importe de los gastos industriales fijos seleccionados de contabilidad para el periodo. Los abonos reducen este importe. Forma parte del gasto de estructura total. Pulse el importe para ver los movimientos incluidos."';
                             DrillDown = true;
 
                             trigger OnDrillDown()
@@ -282,7 +282,7 @@ page 53109 "JMC Cost Model Card"
                         field("JMC Fixed Management Fund"; Rec."JMC Fixed Management Fund")
                         {
                             ApplicationArea = All;
-                            ToolTip = 'Shows the net amount of fixed management expenses selected from accounting for the period. Credit entries reduce this amount. It is part of total structure cost. Select the amount to see the included entries.', Comment = 'ESP="Muestra el importe neto de los gastos de gestión fijos seleccionados de contabilidad para el periodo. Los abonos reducen este importe. Forma parte del gasto de estructura total. Pulse el importe para ver los movimientos incluidos."';
+                            ToolTip = 'Shows the net amount of fixed management expenses selected from accounting for the period. Credit entries reduce this amount. It is part of total structure cost. Select the amount to see the included entries.', Comment = 'ESP="Muestra el importe de los gastos de gestión fijos seleccionados de contabilidad para el periodo. Los abonos reducen este importe. Forma parte del gasto de estructura total. Pulse el importe para ver los movimientos incluidos."';
                             DrillDown = true;
 
                             trigger OnDrillDown()
@@ -372,6 +372,24 @@ page 53109 "JMC Cost Model Card"
                     jmcDistributionPage.RunModal();
                 end;
             }
+            action(JMCPersonnelDeductions)
+            {
+                Caption = 'Fixed Personnel Deductions', Comment = 'ESP="Descuentos de personal fijo"';
+                ToolTip = 'Configure annual amounts deducted in full from this model''s fixed personnel cost. Calculate all costs after changes.', Comment = 'ESP="Configure importes anuales que se descuentan íntegramente del coste fijo de personal de este modelo. Calcule todos los costes después de modificarlos."';
+                ApplicationArea = All;
+                Image = Setup;
+
+                trigger OnAction()
+                var
+                    jmcDeductions: Page "JMC Personnel Deductions";
+                begin
+                    CurrPage.SaveRecord();
+                    jmcDeductions.SetModel(Rec."JMC Code");
+                    jmcDeductions.RunModal();
+                    Rec.Get(Rec."JMC Code");
+                    CurrPage.Update(false);
+                end;
+            }
             action(SimulateStructureCost)
             {
                 Caption = 'Simulate Structure Cost', Comment = 'ESP="Simular coste de estructura"';
@@ -396,6 +414,9 @@ page 53109 "JMC Cost Model Card"
             {
             }
             actionref(ResourceCostDistributionPromoted; ResourceCostDistribution)
+            {
+            }
+            actionref(JMCPersonnelDeductionsPromoted; JMCPersonnelDeductions)
             {
             }
             actionref(SimulateStructureCostPromoted; SimulateStructureCost)

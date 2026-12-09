@@ -110,7 +110,7 @@
         </trans-unit>
         <trans-unit id="Table 822719801 - Field 2080833486 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Net Base Quantity</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Cantidad base neta"</note>
+          <note from="Developer" annotates="general" priority="2">ESP="Cantidad base"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Calculation Detail - Field JMC Base Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 822719801 - Field 350728542 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -169,8 +169,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Calculation Detail - Field JMC Detail Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 822719801 - Field 1635896127 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Formula,Accounting,Production,Allocation,Pending,Unit Group,Business Cost,Resource,Personnel Cost,Resource Allocation,Resource Pending</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Fórmula,Contabilidad,Producción,Reparto,Pendiente,Grupo de unidad,Coste del negocio,Recurso,Coste de personal,Reparto de recursos,Recursos pendientes"</note>
+          <source>Formula,Accounting,Production,Allocation,Pending,Unit Group,Business Cost,Resource,Personnel Cost,Resource Allocation,Resource Pending,Cronus</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Fórmula,Contabilidad,Producción,Reparto,Pendiente,Grupo de unidad,Coste del negocio,Recurso,Coste de personal,Reparto de recursos,Recursos pendientes,Cronus"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Calculation Detail - Field JMC Detail Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 822719801 - Field 521954016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -182,6 +182,16 @@
           <source>Document No.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Nº documento"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Calculation Detail - Field JMC Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 822719801 - Field 412531239 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the date used to select this source for the saved calculation. Catering assemblies use the earliest invoice service date for their event, or the event date if no service date is available. The posting date remains unchanged.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra la fecha utilizada para seleccionar este origen en el cálculo guardado. Los ensamblados de Catering usan la primera fecha de servicio de factura del evento o la fecha del evento si no hay fecha de servicio. La fecha de registro no cambia."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Calculation Detail - Field JMC Effective Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 822719801 - Field 412531239 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculation Date</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha para el cálculo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Calculation Detail - Field JMC Effective Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 822719801 - Field 93412081 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Breakdown Ending Date</source>
@@ -423,6 +433,11 @@
           <note from="Developer" annotates="general" priority="2">ESP="No se puede cambiar el código de un modelo de costes que tiene detalle de cálculo guardado."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Method OnRename - NamedType jmcRenameWithDetailErr</note>
         </trans-unit>
+        <trans-unit id="Table 4267268924 - Method 804474859 - NamedType 3489420073" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot rename a cost model that has personnel deductions.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="No se puede cambiar el código de un modelo de costes que tiene descuentos de personal."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Method OnRename - NamedType jmcRenameWithDeductionsErr</note>
+        </trans-unit>
         <trans-unit id="Table 4267268924 - Method 3233705860 - NamedType 2141819953" size-unit="char" translate="yes" xml:space="preserve">
           <source>Personnel percentages are calculated from structure percentages and cannot be changed manually.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Los porcentajes de personal se calculan a partir de los porcentajes de estructura y no pueden cambiarse manualmente."</note>
@@ -464,8 +479,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Catering Direct Personnel - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4267268924 - Field 2232789039 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the net actual cost of final assembly outputs in the period with LINEA = CATERING, including cost adjustments available when calculated.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Especifica el coste real neto de las salidas de ensamblado finales del periodo con LINEA = CATERING, incluidos los ajustes de coste disponibles al calcular."</note>
+          <source>Specifies the net actual cost base of assembly outputs in the period with the item card LINEA dimension = CATERING. Costs consumed by later assembly orders in the period are counted in those later outputs, not again as intermediate output.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica la base de coste real de las salidas de ensamblado del periodo con dimensión LINEA = CATERING en la ficha del producto. Los costes consumidos por pedidos de ensamblado posteriores del periodo se cuentan en esas salidas posteriores, no otra vez como salida intermedia."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Catering Production Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4267268924 - Field 2232789039 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -529,8 +544,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Fixed Management Fund - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4267268924 - Field 4042435045 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows net accounting expenses linked to fixed resources during the calculation period.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos contables netos vinculados a recursos fijos durante el periodo del cálculo."</note>
+          <source>Shows accounting expenses linked to fixed resources during the calculation period, less the configured annual deductions in full, with a minimum of zero.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos contables vinculados a recursos fijos durante el periodo del cálculo, menos los descuentos anuales configurados íntegros, con un mínimo de cero."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Fixed Resource Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4267268924 - Field 4042435045 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -554,8 +569,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Industry Direct Personnel - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4267268924 - Field 1662116010 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the net actual cost of final assembly outputs in the period with LINEA = ALIMENTACION, including cost adjustments available when calculated.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Especifica el coste real neto de las salidas de ensamblado finales del periodo con LINEA = ALIMENTACION, incluidos los ajustes de coste disponibles al calcular."</note>
+          <source>Specifies the net actual cost base of assembly outputs in the period with the item card LINEA dimension = ALIMENTACION. Costs consumed by later assembly orders in the period are counted in those later outputs, not again as intermediate output.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica la base de coste real de las salidas de ensamblado del periodo con dimensión LINEA = ALIMENTACION en la ficha del producto. Los costes consumidos por pedidos de ensamblado posteriores del periodo se cuentan en esas salidas posteriores, no otra vez como salida intermedia."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Industry Production Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4267268924 - Field 1662116010 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -629,8 +644,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Starting Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4267268924 - Field 1639142500 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the net fixed structure cost read from configured G/L accounts for the calculation period. Variable costs are excluded.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Especifica el coste fijo neto de estructura obtenido de las cuentas contables configuradas para el periodo del cálculo. Se excluyen los costes variables."</note>
+          <source>Specifies fixed structure costs from configured G/L accounts and eligible Cronus expenses for the calculation period. Variable costs are excluded.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica el coste fijo de estructura de las cuentas contables configuradas y los gastos de Cronus aptos para el periodo del cálculo. Se excluyen los costes variables."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Total Structure Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 4267268924 - Field 1639142500 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -667,6 +682,16 @@
           <source>Calculate this model again before editing, simulating or applying final totals for this line. The line must be eligible and have no calculation issue.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Calcule de nuevo este modelo antes de editar, simular o aplicar los totales finales de esta línea. Debe ser apta y no tener incidencias."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Method TestManualTotals - NamedType jmcRecalculateErr</note>
+        </trans-unit>
+        <trans-unit id="Table 175839514 - Field 3312015041 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stores this item's actual assembly output cost less the cost consumed by later assembly orders in the period. It prevents intermediate products from being counted twice.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Guarda el coste real de salida de ensamblado de este producto menos el coste consumido por pedidos de ensamblado posteriores del periodo. Evita contar dos veces los productos intermedios."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Actual Production Cost Base - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 175839514 - Field 3312015041 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Net Actual Output Cost Base</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Base de coste real de salida"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Actual Production Cost Base - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 3610847597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Actual Production Quantity</source>
@@ -718,6 +743,16 @@
           <note from="Developer" annotates="general" priority="2">ESP="Importe de personal asignado"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Assigned Personnel Cost - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 175839514 - Field 2020166536 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stores the LINEA default dimension value from the item card when all costs are calculated.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Guarda el valor de la dimensión predeterminada LINEA de la ficha del producto al calcular todos los costes."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Business Line - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 175839514 - Field 2020166536 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>LINEA Dimension Value</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Valor dimensión LINEA"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Business Line - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 175839514 - Field 1880327288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Explains why no allocation was calculated. Zero structure amounts on a line with an issue are not a valid zero cost.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Explica por qué no se ha calculado el reparto. Los importes de estructura a cero en una línea con incidencia no representan un coste cero válido."</note>
@@ -729,8 +764,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Calculation Issue - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 3589282524 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows Final Manual Cost minus Total Cost. A negative value means the manual cost is lower than the calculated cost. It is in euros per line unit for the Amount type and in percentage points for the Percentage type. After changing theoretical production quantity, the last difference remains until costs are recalculated.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra Coste final manual menos Total coste. Un valor negativo indica que el coste manual es menor que el coste calculado. Está en euros por unidad de la línea con el tipo Importe y en puntos porcentuales con el tipo Porcentaje. Al cambiar la cantidad teórica de fabricación se conserva la última diferencia hasta recalcular los costes."</note>
+          <source>Shows Final Manual Cost minus Total Cost in euros per line unit. A negative value means the manual cost is lower than the calculated cost. After changing theoretical production quantity, the last difference remains until costs are recalculated.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra Coste final manual menos Total coste en euros por unidad de la línea. Un valor negativo indica que el coste manual es menor que el coste calculado. Al cambiar la cantidad teórica de fabricación se conserva la última diferencia hasta recalcular los costes."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Cost Difference - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 3589282524 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -739,14 +774,24 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Cost Difference - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 4025560776 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the cost type of structure cost C01 in the recipe: Amount in euros or Percentage of the recipe cost. It is read from the recipe when the model is calculated and cannot be edited here. For Percentage, Total Cost, Final Manual Cost and Cost Difference are expressed as percentages.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra el tipo de coste del coste de estructura C01 de la receta: Importe en euros o Porcentaje sobre el coste de receta. Se lee de la receta al calcular el modelo y no se puede editar aquí. Con Porcentaje, Total coste, Coste final manual y Diferencia de coste se expresan en porcentaje."</note>
+          <source>Shows the cost type used by the model. Calculated product costs are always amounts in euros; recipe percentages are converted using the saved recipe cost.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el tipo de coste utilizado por el modelo. Los costes calculados por producto siempre son importes en euros; los porcentajes de la receta se convierten usando el coste de receta guardado."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Cost Value Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 4025560776 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cost Type</source>
           <note from="Developer" annotates="general" priority="2">ESP="Tipo coste"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Cost Value Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 175839514 - Field 1229032727 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stores non-fixed resource cost from posted assembly orders for this output item.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Guarda el coste de recursos no fijos de los pedidos de ensamblado registrados para este producto de salida."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Direct Assembly Personnel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 175839514 - Field 1229032727 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Direct Assembly Personnel Amount</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importe directo de personal de ensamblado"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Direct Assembly Personnel - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 1748119917 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows the sum of industrial, full management and personnel costs calculated per row unit, without recipe cost. It does not use Final Manual Cost and does not update the standard cost on the product card.</source>
@@ -845,22 +890,22 @@
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 933479880 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows net sales across all presentations in the product base unit. This is the same quantity as Calculated Net Sales Quantity.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra las ventas netas de todas las presentaciones en la unidad base del producto. Es la misma cantidad que Cantidad neta de venta calculada."</note>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra las ventas de todas las presentaciones en la unidad base del producto. Es la misma cantidad que Cantidad de venta calculada."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Net Sales Base Qty. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 933479880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Net Sales Quantity (Base)</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Cantidad neta de venta (base)"</note>
+          <note from="Developer" annotates="general" priority="2">ESP="Cantidad de venta (base)"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Net Sales Base Qty. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 2916614756 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows net sales across all presentations in the product base unit. Returns subtract and uninvoiced shipments are included.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra las ventas netas de todas las presentaciones en la unidad base del producto. Las devoluciones restan y se incluyen envíos sin facturar."</note>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra las ventas de todas las presentaciones en la unidad base del producto. Las devoluciones restan y se incluyen envíos sin facturar."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Net Sales Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 2916614756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculated Net Sales Quantity</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Cantidad neta de venta calculada"</note>
+          <note from="Developer" annotates="general" priority="2">ESP="Cantidad de venta calculada"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Net Sales Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 132509327 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -904,14 +949,24 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Production Unit Factor - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 969878873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies recipe cost per selected unit saved by Calculate All Costs. It is kept for reference and is not part of the structure totals.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Especifica el coste de receta por unidad seleccionada guardado al calcular todos los costes. Se conserva como referencia y no forma parte de los totales de estructura."</note>
+          <source>Shows the recipe EXWORK standard per line unit saved by Calculate All Costs. It is used to convert recipe C01 percentages to amounts and is not part of the structure totals.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el EXWORK estándar de la receta por unidad de línea guardado al calcular todos los costes. Se usa para convertir los porcentajes C01 de receta a importes y no forma parte de los totales de estructura."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Recipe BOM Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 969878873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Recipe BOM Cost</source>
           <note from="Developer" annotates="general" priority="2">ESP="Coste receta LM"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Recipe BOM Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 175839514 - Field 1867974007 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Stores the recipe C01 cost type used by the calculation. It is updated when the calculated amount is applied to the recipe.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Guarda el tipo de coste C01 de receta utilizado en el cálculo. Se actualiza al aplicar el importe calculado a la receta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Recipe C01 Cost Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 175839514 - Field 1867974007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recipe C01 Cost Type Snapshot</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Tipo de coste C01 de receta guardado"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Recipe C01 Cost Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 2773529659 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Calculation Issue</source>
@@ -934,8 +989,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Theoretical Production Qty. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 959360631 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies calculated industrial cost plus full management cost, excluding recipe cost. For the Amount type it is in euros per line unit; for the Percentage type it is the sum of the industrial and management percentages of the recipe cost.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Especifica el coste industrial más el coste completo de gestión calculados, sin incluir la receta. Con el tipo Importe está en euros por unidad de la línea; con el tipo Porcentaje es la suma de los porcentajes industrial y de gestión sobre el coste de receta."</note>
+          <source>Specifies calculated industrial, full management and personnel costs, excluding recipe cost, in euros per line unit.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica los costes industrial, completo de gestión y de personal calculados, sin incluir la receta, en euros por unidad de la línea."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model Line - Field JMC Total Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Field 959360631 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -2343,6 +2398,41 @@
           <note from="Developer" annotates="general" priority="2">ESP="Clave primaria"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Payroll Import Setup - Field JMC Primary Key - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3069270691 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Personnel Deductions</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Descuentos de personal fijo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Personnel Deduction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3069270691 - Field 2449479747 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the amount deducted in full from fixed personnel cost, regardless of the calculation period.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica el importe que se descuenta íntegramente del coste fijo de personal, con independencia del periodo del cálculo."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Personnel Deduction - Field JMC Annual Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3069270691 - Field 2449479747 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Annual Deduction</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Descuento anual"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Personnel Deduction - Field JMC Annual Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3069270691 - Field 434181370 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Model Code</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Código modelo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Personnel Deduction - Field JMC Model Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3069270691 - Field 2662219907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource Name</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Nombre recurso"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Personnel Deduction - Field JMC Resource Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3069270691 - Field 231317795 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the fixed personnel resource associated with the deduction.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica el recurso de personal fijo asociado al descuento."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Personnel Deduction - Field JMC Resource No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3069270691 - Field 231317795 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource No.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Nº recurso"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Personnel Deduction - Field JMC Resource No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3654729090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Order Method</source>
           <note from="Developer" annotates="general" priority="2">ESP="Forma pedido"</note>
@@ -2998,6 +3088,16 @@
           <note from="Developer" annotates="general" priority="2">ESP="El negocio no tiene base positiva apta para repartir."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Calculation Detail - Method AddPending - NamedType jmcNoBaseLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 822719801 - Method 755877089 - NamedType 4012253524" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assembly consumption: %1</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Consumo de ensamblado: %1"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Calculation Detail - Method AddProductionOffset - NamedType jmcDescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 822719801 - Method 2232350089 - NamedType 522647131" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Adjustment of negative net production cost to zero</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Ajuste a cero del coste de producción negativo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Calculation Detail - Method AddProductionZeroAdjustment - NamedType jmcAdjustmentLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 822719801 - Method 3695013640 - NamedType 1259221798" size-unit="char" translate="yes" xml:space="preserve">
           <source>The business has no positive eligible production quantity for personnel cost.</source>
           <note from="Developer" annotates="general" priority="2">ESP="El negocio no tiene una cantidad de fabricación positiva apta para repartir el coste de personal."</note>
@@ -3008,9 +3108,19 @@
           <note from="Developer" annotates="general" priority="2">ESP="El desglose no concilia con el modelo calculado. El cálculo no se ha guardado."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Calculation Detail - Method Save - NamedType jmcMismatchErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1341866227 - Method 862198161 - NamedType 3242982825" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Direct assembly personnel for item %1 cannot be assigned because its production quantity is not positive.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="No se puede asignar el personal directo de ensamblado del producto %1 porque su cantidad de fabricación no es positiva."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method AllocateResourceCosts - NamedType jmcDirectQuantityErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1341866227 - Method 1101051165 - NamedType 2466489169" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The business index must be 1 for CATERING or 2 for ALIMENTACION.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El índice de negocio debe ser 1 para CATERING o 2 para ALIMENTACION."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method BusinessCode - NamedType jmcBusinessErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1341866227 - Method 980909052 - NamedType 2466489169" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item %1 is not identified as CA, MP or MA (Catering), or PT, PI, PR or SER (Industry). Review the model scope; no business is assigned by default.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="El producto %1 no se identifica como CA, MP o MA (Catering), ni PT, PI, PR o SER (Alimentación). Revise los productos del modelo; no se asigna un negocio por defecto."</note>
+          <source>LINEA value %1 is not CATERING or ALIMENTACION.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El valor de LINEA %1 no es CATERING ni ALIMENTACION."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method BusinessIndex - NamedType jmcBusinessErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1341866227 - Method 1592581304 - NamedType 394188713" size-unit="char" translate="yes" xml:space="preserve">
@@ -3019,8 +3129,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method Calculate - NamedType jmcInvalidDatesErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1341866227 - Method 129846437 - NamedType 230997546" size-unit="char" translate="yes" xml:space="preserve">
-          <source>There are no unblocked items to include in the cost model.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="No hay productos no bloqueados para incluir en el modelo de costes."</note>
+          <source>There are no products with assembly output in the selected period to include in the cost model.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="No hay productos con salida de ensamblado en el periodo seleccionado para incluir en el modelo de costes."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method LoadLines - NamedType jmcNoItemsErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1341866227 - Method 3754197545 - NamedType 535974289" size-unit="char" translate="yes" xml:space="preserve">
@@ -3043,6 +3153,11 @@
           <note from="Developer" annotates="general" priority="2">ESP="Revise las cantidades y la unidad de medida del producto."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method PrepareLine - NamedType jmcUnitIssueLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1341866227 - Method 2832122603 - NamedType 3192053270" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted assembly %1 has non-fixed resource cost but its output item %2 has no assembly output in the selected period.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El pedido de ensamblado registrado %1 tiene coste de recursos no fijos, pero su producto de salida %2 no tiene una salida de ensamblado en el periodo seleccionado."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadAssemblyPersonnelHeader - NamedType jmcMissingOutputErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1341866227 - Method 323097924 - NamedType 2765435902" size-unit="char" translate="yes" xml:space="preserve">
           <source>Account %1 has only one cost category filled in. Complete both fields or clear both before calculating.</source>
           <note from="Developer" annotates="general" priority="2">ESP="La cuenta %1 solo tiene una categoría de coste informada. Complete ambos campos o vacíe ambos antes de calcular."</note>
@@ -3058,34 +3173,59 @@
           <note from="Developer" annotates="general" priority="2">ESP="El importe del tipo de coste %1 y clasificación %2 es negativo (%3). Revise cuentas, signos y periodo; los abonos no se convierten en gastos."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadFunds - NamedType jmcNegativeErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1341866227 - Method 323097924 - NamedType 809447875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cronus entry %1 uses account %2 without a cost classification. Classify the account before calculating.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El movimiento de Cronus %1 utiliza la cuenta %2 sin clasificación de coste. Clasifique la cuenta antes de calcular."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadFunds - NamedType jmcCronusClassificationErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1341866227 - Method 323097924 - NamedType 1462090408" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cronus expense %1 has a positive amount. Correct the movement before calculating.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El gasto de Cronus %1 tiene un importe positivo. Corrija el movimiento antes de calcular."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadFunds - NamedType jmcCronusSignErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1341866227 - Method 1377985972 - NamedType 611807091" size-unit="char" translate="yes" xml:space="preserve">
           <source>Net personnel cost is negative for %1 (%2). Review the source expenses and period.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="El coste neto de personal es negativo para %1 (%2). Revise los gastos de origen y el periodo."</note>
+          <note from="Developer" annotates="general" priority="2">ESP="El coste de personal es negativo para %1 (%2). Revise los gastos de origen y el periodo."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadPersonnelCosts - NamedType jmcNegativeCostErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1341866227 - Method 1100418251 - NamedType 853845032" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Excluded: production movement has no LINEA value.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Excluido: el movimiento de producción no tiene valor LINEA."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadProductionCosts - NamedType jmcMissingLineLbl</note>
+        <trans-unit id="Codeunit 1341866227 - Method 1377985972 - NamedType 905474835" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Annual fixed personnel deduction</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Descuento anual de personal fijo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadPersonnelCosts - NamedType jmcDeductionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1341866227 - Method 1100418251 - NamedType 80272465" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Excluded: actual production cost is zero.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Excluido: el coste real de producción es cero."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadProductionCosts - NamedType jmcZeroCostLbl</note>
+        <trans-unit id="Codeunit 1341866227 - Method 1377985972 - NamedType 4033363365" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed personnel deduction limited to available cost</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Descuento de personal fijo limitado al coste disponible"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadPersonnelCosts - NamedType jmcLimitLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1341866227 - Method 1100418251 - NamedType 375780530" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Catering assembly has no existing event with status Realizado and was excluded.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El ensamblado de Catering no tiene un evento existente en estado REALIZADO y se ha excluido."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadProductionCosts - NamedType jmcMissingEventLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1341866227 - Method 1100418251 - NamedType 1047526336" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No assembly output entries were found in this period.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="No se han encontrado movimientos de salida de ensamblado en este periodo."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadProductionCosts - NamedType jmcNoOutputsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1341866227 - Method 1100418251 - NamedType 1545827941" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item %1 must have a default LINEA dimension of CATERING or ALIMENTACION on its item card.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El producto %1 debe tener en su ficha la dimensión predeterminada LINEA con valor CATERING o ALIMENTACION."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadProductionCosts - NamedType jmcMissingLineErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1341866227 - Method 1100418251 - NamedType 1906070057" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Assembly output entry %1 (item %2) has LINEA value %3, not CATERING or ALIMENTACION.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="El movimiento de salida de ensamblado %1 (producto %2) tiene el valor LINEA %3, distinto de CATERING o ALIMENTACION."</note>
+          <source>Item %1 has default LINEA value %2, not CATERING or ALIMENTACION.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El producto %1 tiene el valor predeterminado LINEA %2, distinto de CATERING o ALIMENTACION."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadProductionCosts - NamedType jmcUnknownBusinessErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1341866227 - Method 1100418251 - NamedType 1470891171" size-unit="char" translate="yes" xml:space="preserve">
           <source>Net actual production cost for LINEA = %1 is negative (%2). Review assembly output reversals and cost adjustments for the period.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="El coste real neto de producción para LINEA = %1 es negativo (%2). Revise las reversiones de salidas de ensamblado y los ajustes de coste del periodo."</note>
+          <note from="Developer" annotates="general" priority="2">ESP="El coste real de producción para LINEA = %1 es negativo (%2). Revise las reversiones de salidas de ensamblado y los ajustes de coste del periodo."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadProductionCosts - NamedType jmcNegativeProductionErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1341866227 - Method 1100418251 - NamedType 1235648189" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No positive net actual production cost was found for final assembly outputs (CA/PT) in this period. Business percentages cannot be calculated.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="No se ha encontrado coste real neto de producción positivo de salidas de ensamblado finales (CA/PT) en este periodo. No pueden calcularse los porcentajes por negocio."</note>
+          <source>No positive net actual assembly output cost was found in this period. Business percentages cannot be calculated.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="No se ha encontrado coste real positivo de salidas de ensamblado en este periodo. No pueden calcularse los porcentajes por negocio."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Cost Model Calculation - Method ReadProductionCosts - NamedType jmcNoProductionErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1341866227 - Method 1483634731 - NamedType 3460514931" size-unit="char" translate="yes" xml:space="preserve">
@@ -3217,81 +3357,6 @@
           <source>%1 line(s) have been registered in analysis entries.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Se han registrado %1 linea(s) en registros operativos."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Oper. Rec. Jnl. Mgt - Method RegisterJournalLines - NamedType jmcLinesRegisteredMsg</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 2251486593 - NamedType 371863452" size-unit="char" translate="yes" xml:space="preserve">
-          <source>C01 for item %1 applies to all costs. Disable that option in the recipe before applying an expense based only on recipe cost.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="C01 del producto %1 se aplica a todos los costes. Desactive esa opción en la receta antes de aplicar un gasto basado solo en el coste de receta."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyLineIfChanged - NamedType jmcAllCostsErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 2251486593 - NamedType 3882118197" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Recipe cost for item %1 has changed. Recalculate the model before applying final totals based on its saved recipe cost.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="El coste de receta del producto %1 ha cambiado. Recalcule el modelo antes de aplicar totales finales basados en su coste de receta guardado."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyLineIfChanged - NamedType jmcRecipeChangedErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 2251486593 - NamedType 323023181" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The cost type of C01 for item %1 is different from the type of the model line. Calculate the model again before applying the final cost. The recipe has not been changed.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="El tipo de coste de C01 del producto %1 es distinto del de la línea del modelo. Calcule de nuevo el modelo antes de aplicar el coste final. No se ha cambiado la receta."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyLineIfChanged - NamedType jmcTypeChangedErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 2251486593 - NamedType 2700139070" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The saved unit conversion is missing. Calculate all costs again before applying the final cost.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Falta la conversión de unidad guardada. Calcule todos los costes de nuevo antes de aplicar el coste final."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyLineIfChanged - NamedType jmcUnitFactorErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 3023837622 - NamedType 1758860998" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calculate all costs again before applying the model. Each product must have one line in its current base unit.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Calcule todos los costes de nuevo antes de aplicar el modelo. Cada producto debe tener una línea en su unidad base actual."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyModelForBusinessWithItems - NamedType jmcRecalculateErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 3023837622 - NamedType 1872445863" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The model has no product lines to apply for the selected scope.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="El modelo no tiene líneas de producto que aplicar para el ámbito seleccionado."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyModelForBusinessWithItems - NamedType jmcNoLinesErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 3023837622 - NamedType 2466489169" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The selected business is not supported.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="El negocio seleccionado no es compatible."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyModelForBusinessWithItems - NamedType jmcBusinessErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 558969011 - NamedType 323023181" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The C01 cost type for item %1 differs from the history entry. The recipe has not been changed.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="El tipo de coste C01 del producto %1 es distinto del movimiento histórico. No se ha cambiado la receta."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method FixHistoryEntry - NamedType jmcTypeChangedErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 558969011 - NamedType 371863452" size-unit="char" translate="yes" xml:space="preserve">
-          <source>C01 for item %1 applies to all costs. Disable that option in the recipe before applying the historical value.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="C01 del producto %1 se aplica a todos los costes. Desactive esa opción en la receta antes de aplicar el valor histórico."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method FixHistoryEntry - NamedType jmcAllCostsErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 558969011 - NamedType 1556011119" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The base unit of item %1 has changed since this historical value was applied. The recipe has not been changed.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="La unidad base del producto %1 ha cambiado desde que se aplicó este valor histórico. No se ha cambiado la receta."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method FixHistoryEntry - NamedType jmcUnitChangedErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 4185399871 - NamedType 2466489169" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The selected business is not supported.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="El negocio seleccionado no es compatible."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method GetBusinessItemFilter - NamedType jmcBusinessErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 1665861916 - NamedType 529588542" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Applied structure costs: %1</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Costes de estructura aplicados: %1"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method OnRun - NamedType jmcSubjectLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 1665861916 - NamedType 1714469610" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The structure cost C01 was changed for the following products:</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Se ha modificado el coste de estructura C01 de los siguientes productos:"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method OnRun - NamedType jmcBodyLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 1665861916 - NamedType 4043549628" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No notification email recipients were provided.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="No se han indicado destinatarios para la notificación por email."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method OnRun - NamedType jmcNoRecipientsErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4211364099 - Method 1665861916 - NamedType 3391733231" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Business Central could not confirm that the email was sent. Check the email configuration and outbox.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Business Central no ha podido confirmar el envío del email. Revise la configuración de correo y la bandeja de salida."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method OnRun - NamedType jmcSendErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 647628184 - NamedType 3956812830" size-unit="char" translate="yes" xml:space="preserve">
           <source>Archive the detailed entries of all payrolls in this historical import? No G/L entries or journals will be created. The import will be closed.</source>
@@ -3508,6 +3573,81 @@
           <note from="Developer" annotates="general" priority="2">ESP="Hay %1 nóminas con avisos. ¿Desea crear el diario igualmente?"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Payroll Import Mgt. - NamedType JMCWarningsQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 2251486593 - NamedType 371863452" size-unit="char" translate="yes" xml:space="preserve">
+          <source>C01 for item %1 applies to all costs. Disable that option in the recipe before applying an expense based only on recipe cost.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="C01 del producto %1 se aplica a todos los costes. Desactive esa opción en la receta antes de aplicar un gasto basado solo en el coste de receta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyLineIfChanged - NamedType jmcAllCostsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 2251486593 - NamedType 3882118197" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recipe cost for item %1 has changed. Recalculate the model before applying final totals based on its saved recipe cost.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El coste de receta del producto %1 ha cambiado. Recalcule el modelo antes de aplicar totales finales basados en su coste de receta guardado."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyLineIfChanged - NamedType jmcRecipeChangedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 2251486593 - NamedType 323023181" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The C01 cost type for item %1 changed since the model was calculated. Calculate the model again before applying the final cost. The recipe has not been changed.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El tipo de coste C01 del producto %1 ha cambiado desde que se calculó el modelo. Calcule de nuevo el modelo antes de aplicar el coste final. No se ha cambiado la receta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyLineIfChanged - NamedType jmcTypeChangedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 2251486593 - NamedType 2700139070" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The saved unit conversion is missing. Calculate all costs again before applying the final cost.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Falta la conversión de unidad guardada. Calcule todos los costes de nuevo antes de aplicar el coste final."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyLineIfChanged - NamedType jmcUnitFactorErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 3023837622 - NamedType 1758860998" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate all costs again before applying the model. Each product must have one line in its current base unit.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Calcule todos los costes de nuevo antes de aplicar el modelo. Cada producto debe tener una línea en su unidad base actual."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyModelForBusinessWithItems - NamedType jmcRecalculateErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 3023837622 - NamedType 1872445863" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The model has no product lines to apply for the selected scope.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El modelo no tiene líneas de producto que aplicar para el ámbito seleccionado."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyModelForBusinessWithItems - NamedType jmcNoLinesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 3023837622 - NamedType 2466489169" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The selected business is not supported.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El negocio seleccionado no es compatible."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method ApplyModelForBusinessWithItems - NamedType jmcBusinessErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 558969011 - NamedType 323023181" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The C01 cost type for item %1 differs from the history entry. The recipe has not been changed.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El tipo de coste C01 del producto %1 es distinto del movimiento histórico. No se ha cambiado la receta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method FixHistoryEntry - NamedType jmcTypeChangedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 558969011 - NamedType 371863452" size-unit="char" translate="yes" xml:space="preserve">
+          <source>C01 for item %1 applies to all costs. Disable that option in the recipe before applying the historical value.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="C01 del producto %1 se aplica a todos los costes. Desactive esa opción en la receta antes de aplicar el valor histórico."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method FixHistoryEntry - NamedType jmcAllCostsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 558969011 - NamedType 1556011119" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The base unit of item %1 has changed since this historical value was applied. The recipe has not been changed.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="La unidad base del producto %1 ha cambiado desde que se aplicó este valor histórico. No se ha cambiado la receta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method FixHistoryEntry - NamedType jmcUnitChangedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 4185399871 - NamedType 2466489169" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The selected business is not supported.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El negocio seleccionado no es compatible."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method GetBusinessItemFilter - NamedType jmcBusinessErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 1665861916 - NamedType 529588542" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Applied structure costs: %1</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Costes de estructura aplicados: %1"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method OnRun - NamedType jmcSubjectLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 1665861916 - NamedType 1714469610" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The structure cost C01 was changed for the following products:</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Se ha modificado el coste de estructura C01 de los siguientes productos:"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method OnRun - NamedType jmcBodyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 1665861916 - NamedType 4043549628" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No notification email recipients were provided.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="No se han indicado destinatarios para la notificación por email."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method OnRun - NamedType jmcNoRecipientsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4211364099 - Method 1665861916 - NamedType 3391733231" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Business Central could not confirm that the email was sent. Check the email configuration and outbox.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Business Central no ha podido confirmar el envío del email. Revise la configuración de correo y la bandeja de salida."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit JMC Structure Recipe Costs - Method OnRun - NamedType jmcSendErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 983041636 - NamedType 646235782" size-unit="char" translate="yes" xml:space="preserve">
           <source>Select products from the same vendor to create a supplier incident.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Seleccione productos del mismo proveedor para crear una incidencia."</note>
@@ -3654,18 +3794,18 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Calculation Detail - Method SetExplanation - NamedType jmcTotalFormulaLbl</note>
         </trans-unit>
         <trans-unit id="Page 822719801 - Method 2021832699 - NamedType 3674222698" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Adds the fixed industrial and management costs. The rows below show the G/L entries that make up this total.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Suma los costes fijos industrial y de gestión. Las filas de abajo muestran los movimientos contables que forman este total."</note>
+          <source>Adds the fixed industrial and management costs. The rows below distinguish G/L entries from Cronus expenses. Cronus expenses have a negative original amount and a positive contribution.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Suma los costes fijos industrial y de gestión. Las filas de abajo distinguen los movimientos contables de los gastos de Cronus. Los gastos de Cronus tienen importe original negativo y aportación positiva."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Calculation Detail - Method SetExplanation - NamedType jmcTotalGuideLbl</note>
         </trans-unit>
         <trans-unit id="Page 822719801 - Method 2021832699 - NamedType 105698165" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Adds the amounts posted to the fixed industrial accounts selected for the period. Negative entries reduce the total. The rows below show those entries.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Suma los importes de las cuentas industriales fijas seleccionadas para el periodo. Los movimientos negativos restan. Debajo puede consultar esos movimientos."</note>
+          <source>Adds fixed industrial G/L entries and eligible Cronus expenses for the period. The rows below distinguish their sources; Cronus expenses contribute with the opposite sign to their original amount.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Suma los movimientos contables industriales fijos y los gastos de Cronus aptos del periodo. Las filas de abajo distinguen sus orígenes; los gastos de Cronus aportan con signo contrario a su importe original."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Calculation Detail - Method SetExplanation - NamedType jmcIndustrialGuideLbl</note>
         </trans-unit>
         <trans-unit id="Page 822719801 - Method 2021832699 - NamedType 3508463633" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Adds the amounts posted to the fixed management accounts selected for the period. Negative entries reduce the total. The rows below show those entries.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Suma los importes de las cuentas de gestión fijas seleccionadas para el periodo. Los movimientos negativos restan. Debajo puede consultar esos movimientos."</note>
+          <source>Adds fixed management G/L entries and eligible Cronus expenses for the period. The rows below distinguish their sources; Cronus expenses contribute with the opposite sign to their original amount.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Suma los movimientos contables de gestión fijos y los gastos de Cronus aptos del periodo. Las filas de abajo distinguen sus orígenes; los gastos de Cronus aportan con signo contrario a su importe original."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Calculation Detail - Method SetExplanation - NamedType jmcManagementGuideLbl</note>
         </trans-unit>
         <trans-unit id="Page 822719801 - Method 2021832699 - NamedType 62106689" size-unit="char" translate="yes" xml:space="preserve">
@@ -3699,8 +3839,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Calculation Detail - Method SetExplanation - NamedType jmcSalesPendingGuideLbl</note>
         </trans-unit>
         <trans-unit id="Page 822719801 - Method 2021832699 - NamedType 31878767" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Adds net accounting expenses associated with fixed resources. Closing entries and balance sheet accounts are excluded. The rows below show the included accounting entries.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Suma los gastos contables netos asociados a recursos fijos. Se excluyen los movimientos de cierre y las cuentas de balance. Debajo aparecen los movimientos contables incluidos."</note>
+          <source>Adds accounting expenses associated with fixed resources, then subtracts the configured annual deductions in full, with a minimum result of zero. Closing entries and balance sheet accounts are excluded. The rows below show the entries and deductions.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Suma los gastos contables asociados a recursos fijos y descuenta íntegramente los importes anuales configurados, con un resultado mínimo de cero. Se excluyen los movimientos de cierre y las cuentas de balance. Debajo aparecen los movimientos y descuentos."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Calculation Detail - Method SetExplanation - NamedType jmcResourceCostGuideLbl</note>
         </trans-unit>
         <trans-unit id="Page 822719801 - Method 2021832699 - NamedType 3452056353" size-unit="char" translate="yes" xml:space="preserve">
@@ -3759,8 +3899,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Calculation Detail - Control JMCSummaryExplanation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 822719801 - Control 1406064007 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the account numbers selected when calculating. If blank, no account-number restriction was applied, but only configured fixed industrial and management accounts were included.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra los números de cuenta seleccionados al calcular. Si está vacío, no se limitó por número de cuenta, pero solo se incluyeron las cuentas fijas industriales y de gestión configuradas."</note>
+          <source>Shows the mandatory G/L account group used by the calculation. Accounting entries from other account groups are not considered.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el grupo obligatorio de cuentas contables que utiliza el cálculo. No se tienen en cuenta movimientos de otros grupos de cuentas."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Calculation Detail - Control JMCAccountFilter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 822719801 - Control 1406064007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -3779,8 +3919,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Calculation Detail - Control JMCCalculatedAt - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 822719801 - Control 3729709577 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the last day of the selected period, including that day. Movements after this date were not used.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Es el último día del periodo seleccionado, incluido ese día. No se utilizaron movimientos posteriores a esta fecha."</note>
+          <source>Shows the last day of the selected period, including that day. Catering assemblies may have a later posting date when their service date or event date falls within the period.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Es el último día del periodo seleccionado, incluido ese día. Los ensamblados de Catering pueden tener una fecha de registro posterior si su fecha de servicio o del evento está dentro del periodo."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Calculation Detail - Control JMCEndingDate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 822719801 - Control 3729709577 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -3919,8 +4059,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCalculationParameters - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 1517079439 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows which account numbers were considered for expenses. Blank means no account number restriction. Only accounts configured as fixed industrial or management expenses are included. This filter does not restrict sales or production.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra qué números de cuenta se tuvieron en cuenta para los gastos. Si está vacío no se limita el número de cuenta. Solo se incluyen las cuentas configuradas como gastos fijos industriales o de gestión. Este filtro no limita las ventas ni la producción."</note>
+          <source>Shows the mandatory G/L account group used by the calculation. Accounting entries from other account groups are not considered.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el grupo obligatorio de cuentas contables que utiliza el cálculo. No se tienen en cuenta movimientos de otros grupos de cuentas."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Account Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 93412081 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -3950,12 +4090,12 @@
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 380415704 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows the net amount of fixed industrial expenses selected from accounting for the period. Credit entries reduce this amount. It is part of total structure cost. Select the amount to see the included entries.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra el importe neto de los gastos industriales fijos seleccionados de contabilidad para el periodo. Los abonos reducen este importe. Forma parte del gasto de estructura total. Pulse el importe para ver los movimientos incluidos."</note>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el importe de los gastos industriales fijos seleccionados de contabilidad para el periodo. Los abonos reducen este importe. Forma parte del gasto de estructura total. Pulse el importe para ver los movimientos incluidos."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Fixed Industrial Fund - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 351415612 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows the net amount of fixed management expenses selected from accounting for the period. Credit entries reduce this amount. It is part of total structure cost. Select the amount to see the included entries.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra el importe neto de los gastos de gestión fijos seleccionados de contabilidad para el periodo. Los abonos reducen este importe. Forma parte del gasto de estructura total. Pulse el importe para ver los movimientos incluidos."</note>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el importe de los gastos de gestión fijos seleccionados de contabilidad para el periodo. Los abonos reducen este importe. Forma parte del gasto de estructura total. Pulse el importe para ver los movimientos incluidos."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Fixed Management Fund - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 3554293216 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -4004,8 +4144,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Resource Pct. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 4042435045 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows net accounting expenses associated with fixed resources, excluding closing entries and balance sheet accounts. Select the amount to review its sources.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos contables netos asociados a recursos fijos, sin movimientos de cierre ni cuentas de balance. Pulse el importe para consultar sus orígenes."</note>
+          <source>Shows accounting expenses associated with fixed resources, excluding closing entries and balance sheet accounts, less the configured annual deductions in full, with a minimum of zero. Select the amount to review its sources.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos contables asociados a recursos fijos, sin movimientos de cierre ni cuentas de balance, menos los descuentos anuales configurados íntegros, con un mínimo de cero. Pulse el importe para consultar sus orígenes."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Fixed Resource Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 4042435045 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -4059,8 +4199,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control Allocation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 2025634367 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the structure expenses assigned to Catering using its production percentage. The calculation distributes this amount among eligible CA, MP and MA products.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos de estructura asignados a Catering según su porcentaje de producción. El cálculo reparte este importe entre los productos CA, MP y MA aptos."</note>
+          <source>Shows the structure expenses assigned to Catering using its share of net actual assembly output cost. The calculation distributes this amount among eligible products whose item card LINEA dimension is CATERING, weighted by their net actual output cost.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos de estructura asignados a Catering según su proporción del coste real de salida de ensamblado. El cálculo reparte este importe entre los productos aptos cuya dimensión LINEA en la ficha sea CATERING, ponderados por su coste real de salida."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Allocation - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 1234531651 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -4069,8 +4209,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Structure Pct. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 135606738 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the structure expenses assigned to Alimentacion after the Catering share. The calculation distributes this amount among eligible PT, PI, PR and SER products.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos de estructura asignados a Alimentación tras descontar la parte de Catering. El cálculo reparte este importe entre los productos PT, PI, PR y SER aptos."</note>
+          <source>Shows the structure expenses assigned to Alimentacion using its share of net actual assembly output cost. The calculation distributes this amount among eligible products whose item card LINEA dimension is ALIMENTACION, weighted by their net actual output cost.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos de estructura asignados a Alimentación según su proporción del coste real de salida de ensamblado. El cálculo reparte este importe entre los productos aptos cuya dimensión LINEA en la ficha sea ALIMENTACION, ponderados por su coste real de salida."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Allocation - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 2460935446 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -4089,13 +4229,13 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCAssemblyExpenses - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 2232789039 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Actual production cost obtained from assemblies of final products posted in the selected period, with LINEA = CATERING.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Coste real de la produccion, obtenida de los ensamblados, productos finales registrados en el periodo marcado, con LINEA= CATERING."</note>
+          <source>Net actual assembly output cost base in the selected period for items whose default LINEA dimension is CATERING. Intermediate output consumed by a later assembly is counted in that later output, not again as an independent base.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Base de coste real de las salidas de ensamblado del periodo para productos cuya dimensión predeterminada LINEA es CATERING. La salida intermedia consumida por un ensamblado posterior se cuenta en esa salida posterior, no otra vez como base independiente."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Production Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 1662116010 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the actual production cost of final products posted in the period under LINEA = ALIMENTACION. It includes cost adjustments available when calculated. It is used to split expenses and is not another expense to add.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra el coste real de producción de los productos finales registrados en el periodo con LINEA = ALIMENTACION. Incluye los ajustes disponibles al calcular. Sirve para repartir los gastos y no es otro gasto que deba sumar."</note>
+          <source>Shows the net actual assembly output cost base in the period for items whose default LINEA dimension is ALIMENTACION. Intermediate output consumed by a later assembly is counted in that later output, not again as an independent base.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra la base de coste real de las salidas de ensamblado del periodo para productos cuya dimensión predeterminada LINEA es ALIMENTACION. La salida intermedia consumida por un ensamblado posterior se cuenta en esa salida posterior, no otra vez como base independiente."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Production Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Action 937455063 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -4107,6 +4247,16 @@
           <source>Calculate All Costs</source>
           <note from="Developer" annotates="general" priority="2">ESP="Calcular todos los costes"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Action CalculateAllCosts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Action 3678311022 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Configure annual amounts deducted in full from this model's fixed personnel cost. Calculate all costs after changes.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Configure importes anuales que se descuentan íntegramente del coste fijo de personal de este modelo. Calcule todos los costes después de modificarlos."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Action JMCPersonnelDeductions - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Action 3678311022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Personnel Deductions</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Descuentos de personal fijo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Action JMCPersonnelDeductions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Action 3616989181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows the structure percentages used automatically to split fixed accounting personnel cost between Industry and Catering.</source>
@@ -4134,8 +4284,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Method 3242235742 - NamedType 1237182984" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Apply the final manual cost of all eligible %1 products in this model to C01 in their recipes? Lines with calculation issues will be skipped. The existing cost type is preserved.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="¿Aplicar el coste final manual de todos los productos %1 aptos de este modelo a C01 en sus recetas? Se omitirán las líneas con incidencias de cálculo. Se conservará el tipo de coste existente."</note>
+          <source>Apply the final structure cost of all eligible %1 products in this model to C01 in their recipes? Percentage values will be converted to euro amounts and C01 will be set to Amount. Lines with calculation issues will be skipped.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="¿Aplicar el coste final de estructura de todos los productos %1 aptos de este modelo a C01 en sus recetas? Los porcentajes se convertirán a importes en euros y C01 se establecerá como Importe. Se omitirán las líneas con incidencias de cálculo."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Method ApplyCostToBusiness - NamedType jmcConfirmLbl</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Method 3242235742 - NamedType 4015044429" size-unit="char" translate="yes" xml:space="preserve">
@@ -4155,7 +4305,7 @@
         </trans-unit>
         <trans-unit id="Page 2573794215 - Control 3610847597 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows net production in the period in the product base unit.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra la fabricación neta del periodo en la unidad base del producto."</note>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra la fabricación del periodo en la unidad base del producto."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Actual Production Qty. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Control 2195524267 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -4189,14 +4339,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Cost Difference - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Control 4025560776 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows whether structure cost C01 in the recipe is an Amount in euros or a Percentage of the recipe cost. It is read from the recipe when the model is calculated. With Percentage, Total Cost, Final Manual Cost and Cost Difference are percentages.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra si el coste de estructura C01 de la receta es un Importe en euros o un Porcentaje sobre el coste de receta. Se lee de la receta al calcular el modelo. Con Porcentaje, Total coste, Coste final manual y Diferencia de coste son porcentajes."</note>
+          <source>Shows the cost type used by the model. Calculated product costs are always amounts in euros; recipe percentages are converted using the saved recipe cost.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el tipo de coste utilizado por el modelo. Los costes calculados por producto siempre son importes en euros; los porcentajes de la receta se convierten usando el coste de receta guardado."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Cost Value Type - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2573794215 - Control 1748119917 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the sum of industrial, full management and personnel costs calculated per row unit, without recipe cost. It does not use Final Manual Cost and does not update the standard cost on the product card.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra la suma de costes industrial, completo de gestión y de personal calculados por unidad de la línea, sin incluir el coste de receta. No utiliza Coste final manual ni actualiza el coste estándar de la ficha del producto."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC EXWORK Standard - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Control 815121829 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows the manual structure cost. Calculate All Costs reads C01 from the recipe; Recalculate Costs keeps the manual value. Use the CA or PT apply action to update the recipe.</source>
@@ -4233,15 +4378,15 @@
           <note from="Developer" annotates="general" priority="2">ESP="Muestra el coste de gestión como porcentaje del coste de receta para la misma unidad. Por ejemplo un diez por ciento significa que el coste de gestión es la décima parte del coste de receta. Es solo una comparación y no otro coste que deba sumar."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Management Cost Pct. - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2573794215 - Control 933479880 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows net sales across all presentations in the product base unit. This is the same quantity as Net Sales Quantity, not an additional quantity.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra las ventas netas de todas las presentaciones en la unidad base del producto. Es la misma cantidad que Cantidad neta de venta, no una cantidad adicional."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Net Sales Base Qty. - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 2573794215 - Control 2916614756 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows net sales in the product base unit during the period, including all sales units and uninvoiced shipments.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra las ventas netas del periodo en la unidad base del producto, incluidas todas las unidades de venta y los envíos pendientes de facturar."</note>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra las ventas del periodo en la unidad base del producto, incluidas todas las unidades de venta y los envíos pendientes de facturar."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Net Sales Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2573794215 - Control 2916614756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Quantity</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Cantidad de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Net Sales Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Control 132509327 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows fixed and direct personnel cost per unit, kept as a separate cost component and included in Total Cost and EXWORK Structure.</source>
@@ -4254,8 +4399,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Personnel Cost Pct. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Control 969878873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the recipe cost read when the model was calculated and expressed per row unit. It is hidden by default and is not part of the structure totals.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra el coste de receta leído al calcular el modelo y expresado por unidad de la línea. Está oculto de forma predeterminada y no forma parte de los totales de estructura."</note>
+          <source>Shows the recipe EXWORK standard read when the model was calculated and expressed per row unit. It is used to convert recipe C01 percentages to amounts. It is hidden by default and is not part of the structure totals.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el EXWORK estándar de la receta leído al calcular el modelo y expresado por unidad de la línea. Se usa para convertir los porcentajes C01 de receta a importes. Está oculto de forma predeterminada y no forma parte de los totales de estructura."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Recipe BOM Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Control 1549703337 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -4264,8 +4409,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Theoretical Production Qty. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Control 959360631 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the calculated industrial, full management and personnel costs, without recipe cost. It is in euros per row unit for the Amount type and the sum of their percentages for the Percentage type. Compare it with Final Manual Cost.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra los costes industrial, completo de gestión y de personal, sin coste de receta. Está en euros por unidad de la línea con el tipo Importe y es la suma de sus porcentajes con el tipo Porcentaje. Compárelo con Coste final manual."</note>
+          <source>Shows the calculated industrial, full management and personnel costs, without recipe cost, in euros per row unit. Compare it with Final Manual Cost.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los costes industrial, completo de gestión y de personal, sin coste de receta, en euros por unidad de la línea. Compárelo con Coste final manual."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Total Cost - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Control 1292481930 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -4274,23 +4419,23 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Control JMC Unit of Measure Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Action 3647680342 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Applies the manual structure cost of eligible CA, MP and MA products to C01 in recipe version 0. Unchanged values are not recorded in the history; ineligible lines are skipped.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Aplica el coste manual de estructura de los productos CA, MP y MA aptos al C01 de la versión 0 de receta. Los valores sin cambios no se guardan en el histórico; se omiten las líneas no aptas."</note>
+          <source>Applies the final structure cost of eligible CATERING products to C01 in recipe version 0. Percentage values are converted to euro amounts and the C01 type is set to Amount. Unchanged values are not recorded in the history; ineligible lines are skipped.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Aplica el coste final de estructura al C01 de la versión 0 de receta de los productos aptos de CATERING. Los porcentajes se convierten a importes en euros y el tipo de C01 se establece como Importe. Los valores sin cambios no se guardan en el histórico; se omiten las líneas no aptas."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Action JMCApplyCACostToRecipe - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Action 3647680342 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Apply Final Cost to CA Recipes</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Aplicar coste final a recetas CA"</note>
+          <source>Apply Final Cost to Catering Recipes</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Aplicar coste final a recetas de Catering"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Action JMCApplyCACostToRecipe - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Action 1706521128 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Applies the manual structure cost of eligible PT, PI, PR and SER products to C01 in recipe version 0. Unchanged values are not recorded in the history; ineligible lines are skipped.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Aplica el coste manual de estructura de los productos PT, PI, PR y SER aptos al C01 de la versión 0 de receta. Los valores sin cambios no se guardan en el histórico; se omiten las líneas no aptas."</note>
+          <source>Applies the final structure cost of eligible ALIMENTACION products to C01 in recipe version 0. Percentage values are converted to euro amounts and the C01 type is set to Amount. Unchanged values are not recorded in the history; ineligible lines are skipped.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Aplica el coste final de estructura al C01 de la versión 0 de receta de los productos aptos de ALIMENTACION. Los porcentajes se convierten a importes en euros y el tipo de C01 se establece como Importe. Los valores sin cambios no se guardan en el histórico; se omiten las líneas no aptas."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Action JMCApplyPTCostToRecipe - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Action 1706521128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Apply Final Cost to PT Recipes</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Aplicar coste final a recetas PT"</note>
+          <source>Apply Final Cost to Industry Recipes</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Aplicar coste final a recetas de Alimentación"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Lines - Action JMCApplyPTCostToRecipe - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2573794215 - Action 4274797889 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -7188,6 +7333,11 @@
           <note from="Developer" annotates="general" priority="2">ESP="Valor Margen"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Personal Evento API - Control valorMargen - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2918627374 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Personnel Deductions</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Descuentos de personal fijo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Personnel Deductions - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3413657455 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Order Methods</source>
           <note from="Developer" annotates="general" priority="2">ESP="Formas pedido"</note>
@@ -8959,18 +9109,23 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - NamedType 2010319390" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Selected dates and account number filter; fixed accounts classified as industrial or management. Variable and wholly unclassified accounts are excluded; incomplete fixed/blank-type classifications cause an error. Closing entries are excluded. Signed amounts are retained; negative cost amounts or no configured entries cause an error.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Fechas y filtro de cuentas indicados; cuentas fijas clasificadas como industrial o gestión. Se excluyen variables y cuentas sin ambas categorías; las clasificaciones incompletas de tipo fijo o vacío dan error. Se excluyen asientos de cierre. Se respetan los signos; importes de coste negativos o ausencia de movimientos configurados dan error."</note>
+          <source>Only G/L accounts whose number starts with 6 are considered. Within that group, fixed accounts classified as industrial or management are included. Variable and wholly unclassified accounts are excluded; incomplete fixed/blank-type classifications cause an error. The selected dates apply. Closing entries are excluded. Signed amounts are retained; negative cost amounts or no configured entries cause an error.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Solo se tienen en cuenta las cuentas contables cuyo número empieza por 6. Dentro de ese grupo se incluyen las cuentas fijas clasificadas como industrial o gestión. Se excluyen las variables y las cuentas sin ambas categorías; las clasificaciones incompletas de tipo fijo o vacío dan error. Se aplican las fechas seleccionadas. Se excluyen asientos de cierre. Se respetan los signos; los importes de coste negativos o la ausencia de movimientos configurados dan error."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - NamedType JMCAccountingRulesLbl</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - NamedType 2967940869" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Net assembly production is expressed in each product base unit. Costs are grouped by business and base unit, distributed between groups by production recipe value, and within each group by production quantity. Amounts are rounded separately to 0.01.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="La fabricación neta de ensamblado se expresa en la unidad base de cada producto. Los costes se agrupan por negocio y unidad base, se reparten entre grupos por valor de receta de la fabricación y dentro del grupo por cantidad fabricada. Los importes se redondean por separado a 0,01."</note>
+          <source>Industrial and management funds are assigned by business share of the net actual assembly output cost base, then allocated to eligible products in proportion to each item's net actual output cost. A negative net cost for an item is treated as zero. Fixed and event personnel use eligible production quantities; non-fixed assembly personnel is assigned directly to its output product. Amounts are rounded separately to 0.01.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Los fondos industriales y de gestión se asignan según la proporción del coste real de las salidas de ensamblado de cada negocio y después se reparten entre productos aptos según el coste real de salida de cada uno. Si el coste de un producto es negativo, se considera cero. El personal fijo y de eventos usa las cantidades de fabricación aptas; el personal no fijo de ensamblado se asigna directamente a su producto de salida. Los importes se redondean por separado a 0,01."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - NamedType JMCAllocationRulesLbl</note>
         </trans-unit>
+        <trans-unit id="Report 4104558529 - NamedType 1862988399" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cronus expenses are additional to accounting: only fixed expenses in the selected period, with an account starting with 6 and LINEA CATERING or ALIMENTACION, are included. The account must have an industrial or management cost classification. Expenses are added to the general fund and distributed using production percentages, including expenses linked to resources.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Los gastos de Cronus son adicionales a la contabilidad: solo se incluyen los gastos fijos del periodo seleccionado con cuenta que empieza por 6 y LINEA CATERING o ALIMENTACION. La cuenta debe tener clasificación de coste industrial o de gestión. Los gastos se suman al fondo general y se reparten según los porcentajes de producción, incluidos los vinculados a recursos."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - NamedType JMCCronusRulesLbl</note>
+        </trans-unit>
         <trans-unit id="Report 4104558529 - NamedType 3886436101" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimension LINEA: CATERING or ALIMENTACION on the production movement. Missing/blank LINEA is ignored; any other nonblank value with nonzero final output cost causes an error. Business net costs must be nonnegative and their total positive.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Dimensión LINEA: CATERING o ALIMENTACION en el movimiento de producción. Se ignora LINEA ausente o vacía; otro valor no vacío con coste final distinto de cero da error. Los costes netos por negocio deben ser no negativos y su suma positiva."</note>
+          <source>Dimension LINEA is read from the item card default dimension. CATERING and ALIMENTACION are valid values; a missing/blank value or any other value on an item with nonzero output cost causes an error. Business net costs must be nonnegative and their total positive.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="La dimensión LINEA se lee de la dimensión predeterminada en la ficha del producto. CATERING y ALIMENTACION son valores válidos; si un producto con coste de salida distinto de cero no tiene LINEA o tiene otro valor, se produce un error. Los costes por negocio deben ser no negativos y su suma positiva."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - NamedType JMCDimensionRulesLbl</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - NamedType 980494938" size-unit="char" translate="yes" xml:space="preserve">
@@ -8979,13 +9134,13 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - NamedType JMCEligibilityRulesLbl</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - NamedType 4097303004" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Ledger Entry: Assembly Output, selected posting dates, item number CA* or PT*, nonzero actual cost. PI intermediates are excluded. Includes reversals and available cost adjustments, even later adjustments; currently blocked items are not excluded from historical production.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Movimiento producto: Salida de ensamblado, fechas de registro indicadas, producto CA* o PT*, coste real distinto de cero. Se excluyen intermedios PI. Incluye reversiones y ajustes de coste disponibles, incluso posteriores; no se excluyen productos actualmente bloqueados de la producción histórica."</note>
+          <source>Assembly outputs use the item card default LINEA dimension. Alimentacion uses the posting date; Catering uses the earliest service date on posted invoices for the assembly event, or the event date if no invoice service date exists. Only Catering assemblies linked to an existing event with status Realizado are included. Catering output can be included even if posted after the selected period; available cost adjustments are included. Recalculate all costs after late posting or changes to service dates or event status. Intermediate consumption is deducted when its consuming assembly is included in the period.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Las salidas de ensamblado usan la dimensión predeterminada LINEA de la ficha del producto. Alimentación usa la fecha de registro; Catering utiliza la primera fecha de servicio de las facturas registradas del evento del ensamblado o la fecha del evento si no hay fecha de servicio en facturas. Solo se incluyen ensamblados de Catering vinculados a un evento existente en estado REALIZADO. Las salidas de Catering pueden incluirse aunque se registren después del periodo seleccionado; se incluyen los ajustes de coste disponibles. Calcule todos los costes de nuevo tras registros tardíos o cambios en fechas de servicio o estado del evento. El consumo intermedio se descuenta cuando el ensamblado que lo consume está incluido en el periodo."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - NamedType JMCProductionRulesLbl</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - NamedType 3358488236" size-unit="char" translate="yes" xml:space="preserve">
-          <source>All currently unblocked items, with one row per item in its base unit. Eligible CA, MP and MA products receive the Catering allocation; eligible PT, PI, PR and SER products receive the Industry allocation.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Todos los productos actualmente no bloqueados, con una línea por producto en su unidad base. Los productos CA, MP y MA aptos reciben el reparto de Catering; los PT, PI, PR y SER aptos reciben el de Alimentación."</note>
+          <source>Items with assembly output in the selected period, with one row per item in its base unit. Each item is assigned to Catering or Industry using its default LINEA dimension, not its item number prefix. Blocked items with period output are included.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Productos con salidas de ensamblado en el periodo indicado, con una línea por producto en su unidad base. Cada producto se asigna a Catering o Alimentación según su dimensión predeterminada LINEA, no por el prefijo del número. Se incluyen productos bloqueados con salidas en el periodo."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - NamedType JMCProductRulesLbl</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - NamedType 2602232861" size-unit="char" translate="yes" xml:space="preserve">
@@ -8994,8 +9149,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - NamedType JMCRecipeRulesLbl</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - NamedType 414612395" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Fixed personnel: net income-statement G/L entries linked to fixed resources, within the dates and account filter, excluding closing entries. Split uses structure percentages. Non-fixed resources: all posted assembly lines and outstanding order quantities are assigned to Industry by posting date; eligible event assignments are assigned to Catering using the event date and saved quantity times unit cost, excluding quotes, rejected and cancelled events. Personnel is allocated over eligible base production quantities and included separately in Total Cost and EXWORK.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Personal fijo: movimientos contables netos de cuentas de resultados vinculados a recursos fijos, según fechas y filtro de cuentas, sin cierres. Se reparte con los porcentajes de estructura. Recursos no fijos: todas las líneas de ensamblado registradas y cantidades pendientes de pedidos se asignan a Alimentación por fecha de registro; las asignaciones a eventos válidos se asignan a Catering por fecha del evento y cantidad por coste unitario guardados, sin presupuestos, rechazados ni anulados. El personal se reparte sobre fabricación apta en unidad base y se incluye por separado en Total coste y EXWORK."</note>
+          <source>Fixed personnel: net income-statement G/L entries linked to fixed resources, within the selected dates and only for accounts whose number starts with 6, excluding closing entries. The configured annual deductions are subtracted in full, with a minimum result of zero. Split uses structure percentages. Non-fixed assembly personnel from posted assembly orders is assigned directly to the output product using the same period selection as the assembly output. Only events with status Realizado contribute event personnel costs, grouped under Catering using the event date and saved quantity times unit cost. Fixed and event personnel are allocated over eligible production quantities and included separately in Total Cost and EXWORK.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Personal fijo: movimientos contables de cuentas de resultados vinculados a recursos fijos, dentro de las fechas seleccionadas y solo para cuentas cuyo número empieza por 6, sin cierres. Se descuentan íntegramente los importes anuales configurados, con un resultado mínimo de cero. Se reparte con los porcentajes de estructura. El personal no fijo de pedidos de ensamblado registrados se asigna directamente al producto de salida usando la misma selección de periodo que la salida de ensamblado. Solo los eventos en estado REALIZADO aportan costes de personal de eventos, agrupados en Catering según la fecha del evento y la cantidad por coste unitario guardados. El personal fijo y de eventos se reparte sobre cantidades de fabricación aptas y se incluye por separado en Total coste y EXWORK."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - NamedType JMCResourceRulesLbl</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - NamedType 2933883501" size-unit="char" translate="yes" xml:space="preserve">
@@ -9004,8 +9159,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - NamedType JMCSalesRulesLbl</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - NamedType 1031269974" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Current company. The account filter affects accounting costs only, not production or sales. No additional location, customer, cost center, dimension or invoiced-only filter. No automatic direct-cost deductions or semivariable split; restrict accounts appropriately. Only model results are replaced.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Empresa actual. El filtro de cuentas solo afecta a costes contables, no a producción ni ventas. Sin filtros adicionales de almacén, cliente, centro de coste, dimensiones o solo facturados. Sin deducciones automáticas de costes directos ni separación semivariable; limite las cuentas adecuadamente. Solo se sustituyen resultados del modelo."</note>
+          <source>Current company. Accounting entries are restricted to G/L accounts whose number starts with 6. The selected dates apply. No additional location, customer, cost center, dimension or invoiced-only filter. No automatic direct-cost deductions or semivariable split. Only model results are replaced.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Empresa actual. Los movimientos contables se limitan a cuentas cuyo número empieza por 6. Se aplican las fechas seleccionadas. Sin filtros adicionales de almacén, cliente, centro de coste, dimensiones o solo facturados. Sin deducciones automáticas de costes directos ni separación semivariable. Solo se sustituyen resultados del modelo."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - NamedType JMCUnrestrictedScopeLbl</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - Method 2736589801 - NamedType 2214847084" size-unit="char" translate="yes" xml:space="preserve">
@@ -9032,6 +9187,11 @@
           <source>Allocation Grouping Rules</source>
           <note from="Developer" annotates="general" priority="2">ESP="Reglas de agrupación del reparto"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - Control JMCAllocationRules - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 4104558529 - Control 455788001 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cronus Selection</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Selección de Cronus"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - Control JMCCronusRules - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - Control 357599619 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Production Business Dimension</source>
@@ -9078,19 +9238,9 @@
           <note from="Developer" annotates="general" priority="2">ESP="Cálculo solo para revisión en el modelo"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - Control Options - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 4104558529 - Control 2894914891 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the account number filter; only configured fixed-cost accounts contribute to structure. Variable accounts are excluded. Test categorization includes fictitious balance and income accounts. Select only suitable accounts; mixed-cost deductions are not implemented.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Especifica el filtro de números de cuenta; solo aportan estructura las cuentas configuradas de coste fijo. Se excluyen las variables. La categorización de pruebas incluye cuentas ficticias de balance e ingresos. Seleccione solo las adecuadas; no se implementan deducciones de costes mixtos."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - Control AccountFilter - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Report 4104558529 - Control 2894914891 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>G/L Account Filter</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Filtro de cuentas contables"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - Control AccountFilter - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Report 4104558529 - Control 3592094765 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the last posting date. Accounting closing entries are excluded.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Especifica la última fecha de registro. Se excluyen los asientos contables de cierre."</note>
+          <source>Specifies the last date of the calculation period. Catering assemblies use the service date or event date; other sources use their applicable posting or event date. Accounting closing entries are excluded.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica la última fecha del periodo de cálculo. Los ensamblados de Catering usan la fecha de servicio o del evento; los demás orígenes usan la fecha de registro o del evento que corresponda. Se excluyen los asientos contables de cierre."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - Control EndingDate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - Control 3592094765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -9099,8 +9249,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - Control EndingDate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - Control 543275552 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the first posting date for ledger entries and net sale quantities. Recipe costs are read from the current recipe, not historical costs.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Especifica la primera fecha de registro de movimientos y cantidades netas de venta. Los costes de receta se leen de la receta actual, no de costes históricos."</note>
+          <source>Specifies the first date of the calculation period. Accounting, sales and Alimentacion assemblies use posting dates; Catering assemblies use the service date or event date. Recipe costs are current, not historical.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica la primera fecha del periodo de cálculo. Contabilidad, ventas y ensamblados de Alimentación usan la fecha de registro; los ensamblados de Catering usan la fecha de servicio o del evento. Los costes de receta son actuales, no históricos."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Calculate Model Costs - Control StartingDate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 4104558529 - Control 543275552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -9177,6 +9327,96 @@
           <source>Confirm Deletion</source>
           <note from="Developer" annotates="general" priority="2">ESP="Confirmar eliminación"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Delete Empty Price Lines - Control ConfirmDeletion - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import G/L Account Cost Categories</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importar tipo y clasificación de costes contables"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 1888012373" size-unit="char" translate="yes" xml:space="preserve">
+          <source>G/L account %1 from Excel row %2 does not exist. No accounts have been updated.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="La cuenta contable %1 de la fila %2 del Excel no existe. No se ha actualizado ninguna cuenta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCAccountNotFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 273625601" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The account number in Excel row %1 exceeds the maximum length of %2 characters. No accounts have been updated.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El número de cuenta de la fila %1 del Excel supera la longitud máxima de %2 caracteres. No se ha actualizado ninguna cuenta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCAccountNoTooLongErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 1931926348" size-unit="char" translate="yes" xml:space="preserve">
+          <source>G/L accounts updated: %1. Unchanged: %2. Rows without cost data: %3.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Cuentas contables actualizadas: %1. Sin cambios: %2. Filas sin datos de coste: %3."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCCompletedMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 4106133812" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update %1 G/L accounts from the Cuenta sheet? Nonblank Excel values will replace the current values. Blank cells will leave the corresponding field unchanged.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="¿Desea actualizar %1 cuentas contables desde la hoja Cuenta? Los valores no vacíos del Excel sustituirán los actuales. Las celdas vacías dejarán sin cambios el campo correspondiente."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCConfirmQst</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 2147371881" size-unit="char" translate="yes" xml:space="preserve">
+          <source>G/L account %1 occurs more than once with cost data in the Excel file. No accounts have been updated.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="La cuenta contable %1 aparece más de una vez con datos de coste en el Excel. No se ha actualizado ninguna cuenta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCDuplicateAccountErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 2097876771" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Excel files (*.xlsx)|*.xlsx</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Archivos Excel (*.xlsx)|*.xlsx"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCExcelFilterLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 2762028231" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Cuenta sheet must contain the Nº, Tipo coste and Clasificación del coste columns on the same row.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="La hoja Cuenta debe contener las columnas Nº, Tipo coste y Clasificación del coste en la misma fila."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCHeadersErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 1564040825" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The report reads the Tipo coste and Clasificación del coste columns from the Cuenta sheet. Only nonblank values are imported. Blank cells preserve the current value. The report validates all rows before making changes.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El informe lee las columnas Tipo coste y Clasificación del coste de la hoja Cuenta. Solo importa valores no vacíos. Las celdas vacías conservan el valor actual. El informe valida todas las filas antes de realizar cambios."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCImportInformationLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 3085436402" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The cost classification "%1" in Excel row %2 is not recognized. Use Coste industrial de fabricación or Coste completo de gestión. No accounts have been updated.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="La clasificación del coste "%1" de la fila %2 del Excel no se reconoce. Use Coste industrial de fabricación o Coste completo de gestión. No se ha actualizado ninguna cuenta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCInvalidClassificationErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 2342230749" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The cost type "%1" in Excel row %2 is not recognized. Use Fijo or Variable. No accounts have been updated.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="El tipo de coste "%1" de la fila %2 del Excel no se reconoce. Use Fijo o Variable. No se ha actualizado ninguna cuenta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCInvalidCostTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 3226506601" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Preview completed.\Accounts to update: %1\Unchanged: %2\Rows without cost data: %3. No data has been changed.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Simulación finalizada.\Cuentas que se actualizarían: %1\Sin cambios: %2\Filas sin datos de coste: %3. No se han modificado datos."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCPreviewMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 3749031946" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Excel row %1 has cost data but no account number. No accounts have been updated.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="La fila %1 del Excel tiene datos de coste, pero no tiene número de cuenta. No se ha actualizado ninguna cuenta."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCRowMissingAccountErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - NamedType 2895605588" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select the G/L account Excel file</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Seleccione el Excel del plan de cuentas"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - NamedType JMCSelectFileLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - Control 419426744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Information</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Información"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - Control Information - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Opciones"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - Control 3856731494 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Checks the Cuenta sheet and reports how many G/L accounts would change without updating them.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Comprueba la hoja Cuenta e indica cuántas cuentas contables cambiarían, sin actualizarlas."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - Control JMCPreviewOnly - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1433547340 - Control 3856731494 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Preview Only</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Solo simulación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Import G/L Cost Categories - Control JMCPreviewOnly - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1473841173 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Resource Payroll IDs</source>
@@ -9462,6 +9702,41 @@
           <source>Confirm Test Categorization</source>
           <note from="Developer" annotates="general" priority="2">ESP="Confirmar categorización de pruebas"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Seed G/L Cost Categories - Control JMCConfirmClassification - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1679095826 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fill Item LINEA (Test)</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Completar LINEA de productos (pruebas)"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Seed Item Business Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1679095826 - NamedType 1931926348" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test item LINEA update completed. Updated: %1. Preserved: %2. Run Calculate All Costs again.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Actualización de LINEA de productos de pruebas completada. Actualizados: %1. Conservados: %2. Ejecute Calcular todos los costes de nuevo."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Seed Item Business Line - NamedType JMCCompletedMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 1679095826 - NamedType 2055440762" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select Confirm Test Data Update before running this report.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Marque Confirmar actualización de datos de pruebas antes de ejecutar este informe."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Seed Item Business Line - NamedType JMCConfirmationErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1679095826 - NamedType 2283737886" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This test report cannot run in a production environment.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Este informe de pruebas no se puede ejecutar en un entorno de producción."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Seed Item Business Line - NamedType JMCProductionErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1679095826 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Opciones"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Seed Item Business Line - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1679095826 - Control 1794676588 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assigns ALIMENTACION to filtered items whose default LINEA dimension is missing or blank, including blocked items. Existing nonblank values are preserved. Clear item filters to process all items. No documents or ledger entries are changed.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Asigna ALIMENTACION a los productos filtrados cuya dimensión predeterminada LINEA no exista o esté vacía, incluidos los bloqueados. Conserva los valores informados. Quite los filtros para procesar todos los productos. No modifica documentos ni movimientos."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Seed Item Business Line - Control JMCConfirmTestData - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1679095826 - Control 1794676588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Confirm Test Data Update</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Confirmar actualización de datos de pruebas"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Seed Item Business Line - Control JMCConfirmTestData - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1183622643 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Test Resource Cost Categorization</source>
@@ -9889,13 +10164,13 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Company Information - Control JMCCostNotifications - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 4292291777 - Control 2890039827 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
-          <source>Specifies the recipients notified when costs are applied to CA, MP and MA products. Separate addresses with semicolons. Leave blank to disable notifications.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Especifica los destinatarios avisados al aplicar costes a productos CA, MP y MA. Separe las direcciones con punto y coma. Déjelo vacío para no enviar avisos."</note>
+          <source>Specifies the recipients notified when costs are applied to products whose item card default LINEA dimension is CATERING. Separate addresses with semicolons. Leave blank to disable notifications.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica los destinatarios avisados al aplicar costes a productos cuya dimensión predeterminada LINEA en la ficha sea CATERING. Separe las direcciones con punto y coma. Déjelo vacío para no enviar avisos."</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Company Information - Control JMC CA Cost Email - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 4292291777 - Control 3321949257 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
-          <source>Specifies the recipients notified when costs are applied to PT, PI, PR and SER products. Separate addresses with semicolons. Leave blank to disable notifications.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Especifica los destinatarios avisados al aplicar costes a productos PT, PI, PR y SER. Separe las direcciones con punto y coma. Déjelo vacío para no enviar avisos."</note>
+          <source>Specifies the recipients notified when costs are applied to products whose item card default LINEA dimension is ALIMENTACION. Separate addresses with semicolons. Leave blank to disable notifications.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica los destinatarios avisados al aplicar costes a productos cuya dimensión predeterminada LINEA en la ficha sea ALIMENTACION. Separe las direcciones con punto y coma. Déjelo vacío para no enviar avisos."</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Company Information - Control JMC PT Cost Email - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2886856184 - Control 2226395308 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
@@ -10828,16 +11103,6 @@
           <note from="Developer" annotates="general" priority="2">ESP="Código recurso"</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension JMC G/L Entry - Field JMC Resource No. - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 386355096 - Field 231317795 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2825951060">
-          <source>Identifies the resource associated with this accounting expense. Payroll integration supplies this value.</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Identifica el recurso asociado a este gasto contable. La integración de nóminas informa este valor."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension JMC G/L Entry - Field JMC Resource No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 386355096 - Field 231317795 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2825951060">
-          <source>Resource Code</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Código recurso"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension JMC G/L Entry - Field JMC Resource No. - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1045447475 - Field 231317795 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
           <source>Specifies the internal resource number carried to the G/L entry when the journal is posted.</source>
           <note from="Developer" annotates="general" priority="2">ESP="Especifica el número interno de recurso que se traspasa al movimiento de contabilidad al registrar el diario."</note>
@@ -11403,11 +11668,6 @@
           <note from="Developer" annotates="general" priority="2">ESP="Pedido de compra"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum JMC Incident Source Type - EnumValue Purchase Order - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PermissionSet 596915093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>C01 History Synchronization</source>
-          <note from="Developer" annotates="general" priority="2">ESP="Sincronización del histórico C01"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet JMC C01 HISTORY SYNC - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 59596027 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Concept Type</source>
           <note from="Developer" annotates="general" priority="2">ESP="Tipo concepto nómina"</note>
@@ -11562,6 +11822,11 @@
           <source>Warning</source>
           <note from="Developer" annotates="general" priority="2">ESP="Aviso"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum JMC Payroll Validation Status - EnumValue Warning - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 596915093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>C01 History Synchronization</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Sincronización del histórico C01"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet JMC C01 HISTORY SYNC - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 1866728888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>JMC CP Base Management</source>

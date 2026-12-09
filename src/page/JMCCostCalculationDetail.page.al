@@ -38,13 +38,13 @@ page 53128 "JMC Cost Calculation Detail"
                 field(JMCEndingDate; JMCFormula."JMC Ending Date")
                 {
                     Caption = 'Period Ending Date', Comment = 'ESP="Fecha final del periodo"';
-                    ToolTip = 'Shows the last day of the selected period, including that day. Movements after this date were not used.', Comment = 'ESP="Es el último día del periodo seleccionado, incluido ese día. No se utilizaron movimientos posteriores a esta fecha."';
+                    ToolTip = 'Shows the last day of the selected period, including that day. Catering assemblies may have a later posting date when their service date or event date falls within the period.', Comment = 'ESP="Es el último día del periodo seleccionado, incluido ese día. Los ensamblados de Catering pueden tener una fecha de registro posterior si su fecha de servicio o del evento está dentro del periodo."';
                     ApplicationArea = All;
                 }
                 field(JMCAccountFilter; JMCFormula."JMC Account Filter")
                 {
                     Caption = 'Applied Account Filter', Comment = 'ESP="Filtro de cuentas aplicado"';
-                    ToolTip = 'Shows the account numbers selected when calculating. If blank, no account-number restriction was applied, but only configured fixed industrial and management accounts were included.', Comment = 'ESP="Muestra los números de cuenta seleccionados al calcular. Si está vacío, no se limitó por número de cuenta, pero solo se incluyeron las cuentas fijas industriales y de gestión configuradas."';
+                    ToolTip = 'Shows the mandatory G/L account group used by the calculation. Accounting entries from other account groups are not considered.', Comment = 'ESP="Muestra el grupo obligatorio de cuentas contables que utiliza el cálculo. No se tienen en cuenta movimientos de otros grupos de cuentas."';
                     ApplicationArea = All;
                 }
                 field(JMCFormulaText; JMCFormulaText)
@@ -89,9 +89,11 @@ page 53128 "JMC Cost Calculation Detail"
                 field("JMC Detail Type"; Rec."JMC Detail Type") { ApplicationArea = All; }
                 field("JMC Source Entry No."; Rec."JMC Source Entry No.") { ApplicationArea = All; }
                 field("JMC Posting Date"; Rec."JMC Posting Date") { ApplicationArea = All; }
+                field("JMC Effective Date"; Rec."JMC Effective Date") { ApplicationArea = All; }
                 field("JMC Document No."; Rec."JMC Document No.") { ApplicationArea = All; }
                 field("JMC Account No."; Rec."JMC Account No.") { ApplicationArea = All; }
                 field("JMC Resource No."; Rec."JMC Resource No.") { ApplicationArea = All; }
+                field("JMC Business"; Rec."JMC Business") { ApplicationArea = All; }
                 field("JMC Item No."; Rec."JMC Item No.") { ApplicationArea = All; }
                 field("JMC Description"; Rec."JMC Description") { ApplicationArea = All; }
                 field("JMC Classification"; Rec."JMC Classification") { ApplicationArea = All; }
@@ -101,10 +103,6 @@ page 53128 "JMC Cost Calculation Detail"
                 field("JMC Base Recipe Cost"; Rec."JMC Base Recipe Cost") { ApplicationArea = All; Visible = false; }
                 field("JMC Included"; Rec."JMC Included") { ApplicationArea = All; }
                 field("JMC Source Amount"; Rec."JMC Source Amount") { ApplicationArea = All; }
-                field("JMC Formula"; Rec."JMC Formula") { ApplicationArea = All; }
-                field("JMC Operand A"; Rec."JMC Operand A") { ApplicationArea = All; }
-                field("JMC Operand B"; Rec."JMC Operand B") { ApplicationArea = All; }
-                field("JMC Operand C"; Rec."JMC Operand C") { ApplicationArea = All; }
                 field("JMC Result"; Rec."JMC Result") { ApplicationArea = All; }
                 field("JMC Issue"; Rec."JMC Issue") { ApplicationArea = All; }
             }
@@ -146,6 +144,7 @@ page 53128 "JMC Cost Calculation Detail"
                     jmcGLEntry: Record "G/L Entry";
                     jmcItemEntry: Record "Item Ledger Entry";
                     jmcResourceEntry: Record "Res. Ledger Entry";
+                    jmcCronus: Record "JMC Cronus";
                 begin
                     case Rec."JMC Detail Type" of
                         Rec."JMC Detail Type"::Accounting:
@@ -153,6 +152,12 @@ page 53128 "JMC Cost Calculation Detail"
                                 jmcGLEntry.Get(Rec."JMC Source Entry No.");
                                 jmcGLEntry.SetRecFilter();
                                 Page.RunModal(Page::"General Ledger Entries", jmcGLEntry);
+                            end;
+                        Rec."JMC Detail Type"::Cronus:
+                            begin
+                                jmcCronus.Get(Rec."JMC Source Entry No.");
+                                jmcCronus.SetRecFilter();
+                                Page.RunModal(Page::"JMC Cronus", jmcCronus);
                             end;
                         Rec."JMC Detail Type"::Production:
                             begin
@@ -189,7 +194,8 @@ page 53128 "JMC Cost Calculation Detail"
 
     trigger OnAfterGetCurrRecord()
     begin
-        JMCSourceAvailable := Rec."JMC Detail Type" in [Rec."JMC Detail Type"::Accounting, Rec."JMC Detail Type"::Production, Rec."JMC Detail Type"::Resource];
+        JMCSourceAvailable := (Rec."JMC Source Entry No." <> 0) and
+            (Rec."JMC Detail Type" in [Rec."JMC Detail Type"::Accounting, Rec."JMC Detail Type"::Cronus, Rec."JMC Detail Type"::Production, Rec."JMC Detail Type"::Resource]);
     end;
 
     procedure SetSummary(jmcModelCode: Code[20]; jmcFieldNo: Integer)
@@ -283,16 +289,16 @@ page 53128 "JMC Cost Calculation Detail"
         jmcResourceCateringLbl: Label 'Personnel Cost Pending in Catering', Comment = 'ESP="Coste de personal pendiente en Catering"';
         jmcResourceIndustryLbl: Label 'Personnel Cost Pending in Industry', Comment = 'ESP="Coste de personal pendiente en Alimentación"';
         jmcTotalFormulaLbl: Label 'Fixed costs + semivariable costs', Comment = 'ESP="Costes fijos + costes semivariables"';
-        jmcTotalGuideLbl: Label 'Adds the fixed industrial and management costs. The rows below show the G/L entries that make up this total.', Comment = 'ESP="Suma los costes fijos industrial y de gestión. Las filas de abajo muestran los movimientos contables que forman este total."';
-        jmcIndustrialGuideLbl: Label 'Adds the amounts posted to the fixed industrial accounts selected for the period. Negative entries reduce the total. The rows below show those entries.', Comment = 'ESP="Suma los importes de las cuentas industriales fijas seleccionadas para el periodo. Los movimientos negativos restan. Debajo puede consultar esos movimientos."';
-        jmcManagementGuideLbl: Label 'Adds the amounts posted to the fixed management accounts selected for the period. Negative entries reduce the total. The rows below show those entries.', Comment = 'ESP="Suma los importes de las cuentas de gestión fijas seleccionadas para el periodo. Los movimientos negativos restan. Debajo puede consultar esos movimientos."';
+        jmcTotalGuideLbl: Label 'Adds the fixed industrial and management costs. The rows below distinguish G/L entries from Cronus expenses. Cronus expenses have a negative original amount and a positive contribution.', Comment = 'ESP="Suma los costes fijos industrial y de gestión. Las filas de abajo distinguen los movimientos contables de los gastos de Cronus. Los gastos de Cronus tienen importe original negativo y aportación positiva."';
+        jmcIndustrialGuideLbl: Label 'Adds fixed industrial G/L entries and eligible Cronus expenses for the period. The rows below distinguish their sources; Cronus expenses contribute with the opposite sign to their original amount.', Comment = 'ESP="Suma los movimientos contables industriales fijos y los gastos de Cronus aptos del periodo. Las filas de abajo distinguen sus orígenes; los gastos de Cronus aportan con signo contrario a su importe original."';
+        jmcManagementGuideLbl: Label 'Adds fixed management G/L entries and eligible Cronus expenses for the period. The rows below distinguish their sources; Cronus expenses contribute with the opposite sign to their original amount.', Comment = 'ESP="Suma los movimientos contables de gestión fijos y los gastos de Cronus aptos del periodo. Las filas de abajo distinguen sus orígenes; los gastos de Cronus aportan con signo contrario a su importe original."';
         jmcProductionGuideLbl: Label 'Adds the actual production cost for this business. The rows below show the production movements. Only rows marked as included contribute to the result.', Comment = 'ESP="Suma el coste real de producción de este negocio. Debajo aparecen los movimientos de producción. Solo suman las filas marcadas como incluidas."';
         jmcCateringPctGuideLbl: Label 'Shows the share of production cost that belongs to Catering: its cost divided by the combined cost of both businesses, multiplied by 100. Only included production rows are counted.', Comment = 'ESP="Indica qué parte del coste de producción corresponde a Catering: divide su coste entre el de ambos negocios y multiplica por 100. Solo cuentan los movimientos de producción incluidos."';
         jmcIndustryPctGuideLbl: Label 'Shows the percentage left for Industry after subtracting the Catering percentage from 100. The two percentages therefore add up to 100. The rows below show the production used to obtain them.', Comment = 'ESP="Muestra el porcentaje que queda para Alimentación al restar a 100 el porcentaje de Catering. Así, ambos porcentajes suman 100. Debajo se muestra la producción utilizada para obtenerlos."';
         jmcCateringFundGuideLbl: Label 'Multiplies the total structure cost by the Catering percentage to obtain the money available for this business.', Comment = 'ESP="Multiplica el gasto total de estructura por el porcentaje de Catering para obtener el dinero que corresponde a este negocio."';
         jmcIndustryFundGuideLbl: Label 'Subtracts the Catering allocation from the total structure cost. Industry receives the remaining amount.', Comment = 'ESP="Resta al gasto total de estructura el importe de Catering. Alimentación recibe el resto."';
         jmcSalesPendingGuideLbl: Label 'Adds the money still unallocated in Catering and Industry in the calculation against products. Below you can see the pending amounts and the reasons some products could not participate. Excluded product rows explain the reasons; do not add them to the pending amounts.', Comment = 'ESP="Suma el dinero que queda sin repartir en Catering y Alimentación en el cálculo contra productos. Debajo se muestran los importes pendientes y los motivos por los que algunos productos no participan. Las filas de productos excluidos explican el motivo; no se suman al pendiente."';
-        jmcResourceCostGuideLbl: Label 'Adds net accounting expenses associated with fixed resources. Closing entries and balance sheet accounts are excluded. The rows below show the included accounting entries.', Comment = 'ESP="Suma los gastos contables netos asociados a recursos fijos. Se excluyen los movimientos de cierre y las cuentas de balance. Debajo aparecen los movimientos contables incluidos."';
+        jmcResourceCostGuideLbl: Label 'Adds accounting expenses associated with fixed resources, then subtracts the configured annual deductions in full, with a minimum result of zero. Closing entries and balance sheet accounts are excluded. The rows below show the entries and deductions.', Comment = 'ESP="Suma los gastos contables asociados a recursos fijos y descuenta íntegramente los importes anuales configurados, con un resultado mínimo de cero. Se excluyen los movimientos de cierre y las cuentas de balance. Debajo aparecen los movimientos y descuentos."';
         jmcResourceFundGuideLbl: Label 'Adds direct personnel cost to the fixed accounting personnel cost allocated using the structure percentage. The rows below show sources, allocation and pending amounts.', Comment = 'ESP="Suma el coste directo de personal al coste fijo contable de personal repartido según el porcentaje de estructura. Debajo aparecen los orígenes, el reparto y los importes pendientes."';
         jmcDirectPersonnelGuideLbl: Label 'Adds non-fixed resource costs assigned directly by source: posted assembly lines and outstanding assembly order quantities belong to Industry; eligible event assignments belong to Catering.', Comment = 'ESP="Suma los costes de recursos no fijos asignados directamente según su origen: las líneas de ensamblado registradas y las cantidades pendientes de pedidos corresponden a Alimentación; las asignaciones a eventos válidos corresponden a Catering."';
         jmcFixedShareLbl: Label 'Fixed Personnel Share', Comment = 'ESP="Parte de personal fijo"';
@@ -449,14 +455,14 @@ page 53128 "JMC Cost Calculation Detail"
             exit(false);
         case jmcFieldNo of
             10:
-                exit(jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::Accounting);
+                exit(jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::Accounting, jmcDetail."JMC Detail Type"::Cronus]);
             25, 27:
                 begin
                     if jmcFieldNo = 25 then
                         jmcCategory := jmcCategory::"Industrial Manufacturing Cost"
                     else
                         jmcCategory := jmcCategory::"Full Management Cost";
-                    exit((jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::Accounting) and (jmcDetail."JMC Classification" = jmcCategory));
+                    exit((jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::Accounting, jmcDetail."JMC Detail Type"::Cronus]) and (jmcDetail."JMC Classification" = jmcCategory));
                 end;
             11, 12, 35:
                 exit(jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::Production);

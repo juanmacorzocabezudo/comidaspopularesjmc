@@ -24,7 +24,7 @@ codeunit 53108 "JMC Cost Calculation Detail"
     begin
         Initialize(jmcSelectedModelCode);
         jmcSaved.SetRange("JMC Model Code", jmcSelectedModelCode);
-        jmcSaved.SetFilter("JMC Detail Type", '%1|%2|%3', jmcSaved."JMC Detail Type"::Accounting, jmcSaved."JMC Detail Type"::Production, jmcSaved."JMC Detail Type"::Resource);
+        jmcSaved.SetFilter("JMC Detail Type", '%1|%2|%3|%4', jmcSaved."JMC Detail Type"::Accounting, jmcSaved."JMC Detail Type"::Production, jmcSaved."JMC Detail Type"::Resource, jmcSaved."JMC Detail Type"::Cronus);
         if jmcSaved.FindSet() then
             repeat
                 NewDetail();
@@ -33,9 +33,11 @@ codeunit 53108 "JMC Cost Calculation Detail"
                 case jmcSaved."JMC Detail Type" of
                     jmcSaved."JMC Detail Type"::Accounting:
                         JMCAccounting[jmcSaved."JMC Classification".AsInteger()] += jmcSaved."JMC Source Amount";
+                    jmcSaved."JMC Detail Type"::Cronus:
+                        JMCAccounting[jmcSaved."JMC Classification".AsInteger()] += jmcSaved."JMC Result";
                     jmcSaved."JMC Detail Type"::Production:
                         if jmcSaved."JMC Included" then
-                            JMCProduction[BusinessIndex(jmcSaved."JMC Business")] += jmcSaved."JMC Source Amount";
+                            JMCProduction[BusinessIndex(jmcSaved."JMC Business")] += jmcSaved."JMC Result";
                     jmcSaved."JMC Detail Type"::Resource:
                         if jmcSaved."JMC Business" = '' then
                             JMCResourceTotal += jmcSaved."JMC Source Amount"
@@ -73,6 +75,7 @@ codeunit 53108 "JMC Cost Calculation Detail"
         JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Accounting;
         JMCBuffer."JMC Source Entry No." := jmcEntry."Entry No.";
         JMCBuffer."JMC Posting Date" := jmcEntry."Posting Date";
+        JMCBuffer."JMC Effective Date" := jmcEntry."Posting Date";
         JMCBuffer."JMC Document No." := jmcEntry."Document No.";
         JMCBuffer."JMC Account No." := jmcAccount."No.";
         JMCBuffer."JMC Classification" := jmcAccount."JMC Cost Classification";
@@ -85,12 +88,34 @@ codeunit 53108 "JMC Cost Calculation Detail"
         JMCAccounting[jmcAccount."JMC Cost Classification".AsInteger()] += jmcEntry.Amount;
     end;
 
-    procedure AddProduction(jmcEntry: Record "Item Ledger Entry"; jmcBusiness: Code[20]; jmcIncluded: Boolean; jmcIssue: Text)
+    procedure AddCronus(jmcEntry: Record "JMC Cronus"; jmcAccount: Record "G/L Account")
+    begin
+        NewDetail();
+        JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Cronus;
+        JMCBuffer."JMC Source Table ID" := Database::"JMC Cronus";
+        JMCBuffer."JMC Source Entry No." := jmcEntry."JMC Entry No.";
+        JMCBuffer."JMC Posting Date" := jmcEntry."JMC Posting Date";
+        JMCBuffer."JMC Effective Date" := jmcEntry."JMC Posting Date";
+        JMCBuffer."JMC Account No." := jmcAccount."No.";
+        JMCBuffer."JMC Classification" := jmcAccount."JMC Cost Classification";
+        JMCBuffer."JMC Description" := CopyStr(jmcEntry."JMC Concept", 1, MaxStrLen(JMCBuffer."JMC Description"));
+        JMCBuffer."JMC Business" := jmcEntry."JMC Business Line";
+        JMCBuffer."JMC Resource No." := jmcEntry."JMC Resource No.";
+        JMCBuffer."JMC Source Amount" := jmcEntry."JMC Amount";
+        JMCBuffer."JMC Raw Result" := -jmcEntry."JMC Amount";
+        JMCBuffer."JMC Result" := -jmcEntry."JMC Amount";
+        JMCBuffer."JMC Included" := true;
+        JMCBuffer.Insert(false);
+        JMCAccounting[jmcAccount."JMC Cost Classification".AsInteger()] -= jmcEntry."JMC Amount";
+    end;
+
+    procedure AddProduction(jmcEntry: Record "Item Ledger Entry"; jmcBusiness: Code[20]; jmcIncluded: Boolean; jmcIssue: Text; jmcEffectiveDate: Date)
     begin
         NewDetail();
         JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Production;
         JMCBuffer."JMC Source Entry No." := jmcEntry."Entry No.";
         JMCBuffer."JMC Posting Date" := jmcEntry."Posting Date";
+        JMCBuffer."JMC Effective Date" := jmcEffectiveDate;
         JMCBuffer."JMC Document No." := jmcEntry."Document No.";
         JMCBuffer."JMC Item No." := jmcEntry."Item No.";
         JMCBuffer."JMC Unit Code" := jmcEntry."Unit of Measure Code";
@@ -106,6 +131,44 @@ codeunit 53108 "JMC Cost Calculation Detail"
             JMCProduction[BusinessIndex(jmcBusiness)] += jmcEntry."Cost Amount (Actual)";
         end;
         JMCBuffer.Insert(false);
+    end;
+
+    procedure AddProductionOffset(jmcEntry: Record "Item Ledger Entry"; jmcBusiness: Code[20]; jmcAppliedCost: Decimal; jmcAppliedQuantity: Decimal; jmcApplicationRatio: Decimal; jmcEffectiveDate: Date)
+    var
+        jmcDescriptionLbl: Label 'Assembly consumption: %1', Comment = 'ESP="Consumo de ensamblado: %1"';
+    begin
+        NewDetail();
+        JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Production;
+        JMCBuffer."JMC Source Entry No." := jmcEntry."Entry No.";
+        JMCBuffer."JMC Posting Date" := jmcEntry."Posting Date";
+        JMCBuffer."JMC Effective Date" := jmcEffectiveDate;
+        JMCBuffer."JMC Document No." := jmcEntry."Document No.";
+        JMCBuffer."JMC Item No." := jmcEntry."Item No.";
+        JMCBuffer."JMC Unit Code" := jmcEntry."Unit of Measure Code";
+        JMCBuffer."JMC Description" := CopyStr(StrSubstNo(jmcDescriptionLbl, jmcEntry.Description), 1, MaxStrLen(JMCBuffer."JMC Description"));
+        JMCBuffer."JMC Business" := jmcBusiness;
+        JMCBuffer."JMC Source Amount" := jmcEntry."Cost Amount (Actual)";
+        JMCBuffer."JMC Quantity" := -Abs(jmcAppliedQuantity);
+        JMCBuffer."JMC Included" := true;
+        SetCalculation(jmcEntry."Cost Amount (Actual)", jmcApplicationRatio, 0, 'A * B', jmcAppliedCost, jmcAppliedCost);
+        JMCBuffer.Insert(false);
+        JMCProduction[BusinessIndex(jmcBusiness)] += jmcAppliedCost;
+    end;
+
+    procedure AddProductionZeroAdjustment(jmcItemNo: Code[20]; jmcBusiness: Code[20]; jmcNetCost: Decimal)
+    var
+        jmcAdjustmentLbl: Label 'Adjustment of negative net production cost to zero', Comment = 'ESP="Ajuste a cero del coste de producción negativo"';
+    begin
+        NewDetail();
+        JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Production;
+        JMCBuffer."JMC Item No." := jmcItemNo;
+        JMCBuffer."JMC Description" := jmcAdjustmentLbl;
+        JMCBuffer."JMC Business" := jmcBusiness;
+        JMCBuffer."JMC Included" := true;
+        JMCBuffer."JMC Raw Result" := -jmcNetCost;
+        JMCBuffer."JMC Result" := -jmcNetCost;
+        JMCBuffer.Insert(false);
+        JMCProduction[BusinessIndex(jmcBusiness)] -= jmcNetCost;
     end;
 
     procedure AddResource(jmcEntry: Record "Res. Ledger Entry"; jmcResource: Record Resource)
@@ -136,13 +199,14 @@ codeunit 53108 "JMC Cost Calculation Detail"
         JMCBuffer.Insert(false);
     end;
 
-    procedure AddPersonnelSource(jmcTableID: Integer; jmcEntryNo: Integer; jmcDate: Date; jmcDocumentNo: Code[20]; jmcResourceNo: Code[20]; jmcDescription: Text; jmcBusiness: Code[20]; jmcAmount: Decimal; jmcQuantity: Decimal)
+    procedure AddPersonnelSource(jmcTableID: Integer; jmcEntryNo: Integer; jmcDate: Date; jmcDocumentNo: Code[20]; jmcResourceNo: Code[20]; jmcDescription: Text; jmcBusiness: Code[20]; jmcAmount: Decimal; jmcQuantity: Decimal; jmcEffectiveDate: Date)
     begin
         NewDetail();
         JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Resource;
         JMCBuffer."JMC Source Table ID" := jmcTableID;
         JMCBuffer."JMC Source Entry No." := jmcEntryNo;
         JMCBuffer."JMC Posting Date" := jmcDate;
+        JMCBuffer."JMC Effective Date" := jmcEffectiveDate;
         JMCBuffer."JMC Document No." := jmcDocumentNo;
         JMCBuffer."JMC Resource No." := jmcResourceNo;
         JMCBuffer."JMC Description" := CopyStr(jmcDescription, 1, MaxStrLen(JMCBuffer."JMC Description"));
@@ -189,6 +253,23 @@ codeunit 53108 "JMC Cost Calculation Detail"
         JMCResourceAllocated[jmcBusiness] += jmcResult;
     end;
 
+    procedure AddDirectResourceAllocation(jmcLine: Record "JMC Cost Model Line"; jmcBusiness: Integer; jmcAmount: Decimal)
+    begin
+        NewDetail();
+        JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::"Resource Allocation";
+        JMCBuffer."JMC Source Entry No." := jmcLine."JMC Line No.";
+        JMCBuffer."JMC Item No." := jmcLine."JMC Item No.";
+        JMCBuffer."JMC Description" := jmcLine."JMC Item Description";
+        JMCBuffer."JMC Unit Code" := jmcLine."JMC Unit of Measure Code";
+        JMCBuffer."JMC Business" := BusinessCode(jmcBusiness);
+        JMCBuffer."JMC Method" := jmcLine."JMC Allocation Method";
+        JMCBuffer."JMC Quantity" := jmcLine."JMC Theoretical Production Qty.";
+        JMCBuffer."JMC Included" := true;
+        SetCalculation(jmcAmount, 0, 0, 'Direct assignment', jmcAmount, jmcAmount);
+        JMCBuffer.Insert(false);
+        JMCResourceAllocated[jmcBusiness] += jmcAmount;
+    end;
+
     procedure AddResourcePending(jmcBusiness: Integer; jmcAmount: Decimal)
     var
         jmcNoBaseLbl: Label 'The business has no positive eligible production quantity for personnel cost.', Comment = 'ESP="El negocio no tiene una cantidad de fabricación positiva apta para repartir el coste de personal."';
@@ -204,9 +285,8 @@ codeunit 53108 "JMC Cost Calculation Detail"
         JMCResourcePending[jmcBusiness] += jmcAmount;
     end;
 
-    procedure AddAllocation(jmcLine: Record "JMC Cost Model Line"; jmcWeight: Decimal; jmcBase: Decimal; jmcIndustrialFund: Decimal; jmcManagementFund: Decimal; jmcBaseRecipeCost: Decimal)
+    procedure AddAllocation(jmcLine: Record "JMC Cost Model Line"; jmcBusiness: Integer; jmcWeight: Decimal; jmcBase: Decimal; jmcIndustrialFund: Decimal; jmcManagementFund: Decimal; jmcBaseRecipeCost: Decimal)
     var
-        jmcStructureRecipes: Codeunit "JMC Structure Recipe Costs";
         jmcCategory: Integer;
         jmcFunds: array[2] of Decimal;
         jmcAmounts: array[2] of Decimal;
@@ -223,18 +303,13 @@ codeunit 53108 "JMC Cost Calculation Detail"
             JMCBuffer."JMC Description" := jmcLine."JMC Item Description";
             JMCBuffer."JMC Unit Code" := jmcLine."JMC Unit of Measure Code";
             JMCBuffer."JMC Quantity" := jmcLine."JMC Theoretical Production Qty.";
-            JMCBuffer."JMC Base Quantity" := jmcLine."JMC Theoretical Production Qty." * jmcLine."JMC Production Unit Factor";
+            JMCBuffer."JMC Base Quantity" := jmcWeight;
             JMCBuffer."JMC Base Recipe Cost" := jmcBaseRecipeCost;
             JMCBuffer."JMC Method" := jmcLine."JMC Allocation Method";
             JMCBuffer."JMC Classification" := Enum::"JMC Cost Classification".FromInteger(jmcCategory);
             JMCBuffer."JMC Included" := jmcLine."JMC Allocation Eligible";
             JMCBuffer."JMC Issue" := jmcLine."JMC Calculation Issue";
-            case jmcStructureRecipes.GetItemBusiness(jmcLine."JMC Item No.") of
-                1:
-                    JMCBuffer."JMC Business" := 'CATERING';
-                2:
-                    JMCBuffer."JMC Business" := 'ALIMENTACION';
-            end;
+            JMCBuffer."JMC Business" := BusinessCode(jmcBusiness);
             SetCalculation(jmcWeight, jmcBase, jmcFunds[jmcCategory], 'C * A / B', 0, jmcAmounts[jmcCategory]);
             if jmcBase > 0 then begin
                 JMCBuffer."JMC Raw Result" := jmcFunds[jmcCategory] * jmcWeight / jmcBase;
@@ -242,7 +317,7 @@ codeunit 53108 "JMC Cost Calculation Detail"
             end;
             JMCBuffer.Insert(false);
             if jmcLine."JMC Allocation Eligible" then
-                JMCAllocated[BusinessIndex(JMCBuffer."JMC Business"), jmcCategory] += jmcAmounts[jmcCategory];
+                JMCAllocated[jmcBusiness, jmcCategory] += jmcAmounts[jmcCategory];
         end;
     end;
 

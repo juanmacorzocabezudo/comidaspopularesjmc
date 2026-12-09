@@ -23,7 +23,7 @@ table 53102 "JMC Cost Model"
             Caption = 'Total Structure Cost', Comment = 'ESP="Gasto de estructura total"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Specifies the net fixed structure cost read from configured G/L accounts for the calculation period. Variable costs are excluded.', Comment = 'ESP="Especifica el coste fijo neto de estructura obtenido de las cuentas contables configuradas para el periodo del cálculo. Se excluyen los costes variables."';
+            ToolTip = 'Specifies fixed structure costs from configured G/L accounts and eligible Cronus expenses for the calculation period. Variable costs are excluded.', Comment = 'ESP="Especifica el coste fijo de estructura de las cuentas contables configuradas y los gastos de Cronus aptos para el periodo del cálculo. Se excluyen los costes variables."';
 
             trigger OnValidate()
             begin
@@ -157,14 +157,14 @@ table 53102 "JMC Cost Model"
             Caption = 'Catering Production Cost', Comment = 'ESP="Coste de producción Catering"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Specifies the net actual cost of final assembly outputs in the period with LINEA = CATERING, including cost adjustments available when calculated.', Comment = 'ESP="Especifica el coste real neto de las salidas de ensamblado finales del periodo con LINEA = CATERING, incluidos los ajustes de coste disponibles al calcular."';
+            ToolTip = 'Specifies the net actual cost base of assembly outputs in the period with the item card LINEA dimension = CATERING. Costs consumed by later assembly orders in the period are counted in those later outputs, not again as intermediate output.', Comment = 'ESP="Especifica la base de coste real de las salidas de ensamblado del periodo con dimensión LINEA = CATERING en la ficha del producto. Los costes consumidos por pedidos de ensamblado posteriores del periodo se cuentan en esas salidas posteriores, no otra vez como salida intermedia."';
         }
         field(34; "JMC Industry Production Cost"; Decimal)
         {
             Caption = 'Industry Production Cost', Comment = 'ESP="Coste de producción Alimentación"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Specifies the net actual cost of final assembly outputs in the period with LINEA = ALIMENTACION, including cost adjustments available when calculated.', Comment = 'ESP="Especifica el coste real neto de las salidas de ensamblado finales del periodo con LINEA = ALIMENTACION, incluidos los ajustes de coste disponibles al calcular."';
+            ToolTip = 'Specifies the net actual cost base of assembly outputs in the period with the item card LINEA dimension = ALIMENTACION. Costs consumed by later assembly orders in the period are counted in those later outputs, not again as intermediate output.', Comment = 'ESP="Especifica la base de coste real de las salidas de ensamblado del periodo con dimensión LINEA = ALIMENTACION en la ficha del producto. Los costes consumidos por pedidos de ensamblado posteriores del periodo se cuentan en esas salidas posteriores, no otra vez como salida intermedia."';
         }
         field(35; "JMC Production Dimension"; Code[20])
         {
@@ -177,7 +177,7 @@ table 53102 "JMC Cost Model"
             Caption = 'Fixed Resource Personnel Cost', Comment = 'ESP="Coste fijo de personal"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Shows net accounting expenses linked to fixed resources during the calculation period.', Comment = 'ESP="Muestra los gastos contables netos vinculados a recursos fijos durante el periodo del cálculo."';
+            ToolTip = 'Shows accounting expenses linked to fixed resources during the calculation period, less the configured annual deductions in full, with a minimum of zero.', Comment = 'ESP="Muestra los gastos contables vinculados a recursos fijos durante el periodo del cálculo, menos los descuentos anuales configurados íntegros, con un mínimo de cero."';
         }
         field(37; "JMC Industry Resource Pct."; Decimal)
         {
@@ -257,19 +257,24 @@ table 53102 "JMC Cost Model"
     trigger OnDelete()
     var
         jmcCostModelLine: Record "JMC Cost Model Line";
+        jmcDeduction: Record "JMC Personnel Deduction";
         jmcDetail: Codeunit "JMC Cost Calculation Detail";
     begin
         jmcCostModelLine.SetRange("JMC Model Code", "JMC Code");
         jmcCostModelLine.DeleteAll(true);
+        jmcDeduction.SetRange("JMC Model Code", "JMC Code");
+        jmcDeduction.DeleteAll(false);
         jmcDetail.DeleteSaved("JMC Code");
     end;
 
     trigger OnRename()
     var
         jmcCostModelLine: Record "JMC Cost Model Line";
+        jmcDeduction: Record "JMC Personnel Deduction";
         jmcDetail: Record "JMC Cost Calculation Detail";
         jmcRenameWithLinesErr: Label 'You cannot rename a cost model that has lines.', Comment = 'ESP="No se puede cambiar el código de un modelo de costes que tiene líneas."';
         jmcRenameWithDetailErr: Label 'You cannot rename a cost model that has saved calculation detail.', Comment = 'ESP="No se puede cambiar el código de un modelo de costes que tiene detalle de cálculo guardado."';
+        jmcRenameWithDeductionsErr: Label 'You cannot rename a cost model that has personnel deductions.', Comment = 'ESP="No se puede cambiar el código de un modelo de costes que tiene descuentos de personal."';
     begin
         TestField("JMC Code");
         jmcCostModelLine.SetRange("JMC Model Code", xRec."JMC Code");
@@ -278,6 +283,9 @@ table 53102 "JMC Cost Model"
         jmcDetail.SetRange("JMC Model Code", xRec."JMC Code");
         if not jmcDetail.IsEmpty() then
             Error(jmcRenameWithDetailErr);
+        jmcDeduction.SetRange("JMC Model Code", xRec."JMC Code");
+        if not jmcDeduction.IsEmpty() then
+            Error(jmcRenameWithDeductionsErr);
     end;
 
     procedure RecalculateAllocations()

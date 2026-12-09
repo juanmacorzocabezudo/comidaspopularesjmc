@@ -21,8 +21,10 @@ page 53129 "JMC Cost Detail Analysis"
                 field("JMC Detail Type"; Rec."JMC Detail Type") { ApplicationArea = All; }
                 field("JMC Source Entry No."; Rec."JMC Source Entry No.") { ApplicationArea = All; }
                 field("JMC Posting Date"; Rec."JMC Posting Date") { ApplicationArea = All; }
+                field("JMC Effective Date"; Rec."JMC Effective Date") { ApplicationArea = All; }
                 field("JMC Document No."; Rec."JMC Document No.") { ApplicationArea = All; }
                 field("JMC Account No."; Rec."JMC Account No.") { ApplicationArea = All; }
+                field("JMC Business"; Rec."JMC Business") { ApplicationArea = All; }
                 field("JMC Item No."; Rec."JMC Item No.") { ApplicationArea = All; }
                 field("JMC Description"; Rec."JMC Description") { ApplicationArea = All; }
                 field("JMC Classification"; Rec."JMC Classification") { ApplicationArea = All; }
@@ -32,10 +34,6 @@ page 53129 "JMC Cost Detail Analysis"
                 field("JMC Base Recipe Cost"; Rec."JMC Base Recipe Cost") { ApplicationArea = All; Visible = false; }
                 field("JMC Included"; Rec."JMC Included") { ApplicationArea = All; }
                 field("JMC Source Amount"; Rec."JMC Source Amount") { ApplicationArea = All; }
-                field("JMC Formula"; Rec."JMC Formula") { ApplicationArea = All; }
-                field("JMC Operand A"; Rec."JMC Operand A") { ApplicationArea = All; }
-                field("JMC Operand B"; Rec."JMC Operand B") { ApplicationArea = All; }
-                field("JMC Operand C"; Rec."JMC Operand C") { ApplicationArea = All; }
                 field("JMC Result"; Rec."JMC Result") { ApplicationArea = All; }
                 field("JMC Issue"; Rec."JMC Issue") { ApplicationArea = All; }
             }

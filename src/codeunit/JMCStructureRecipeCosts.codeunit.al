@@ -122,9 +122,9 @@ codeunit 53107 "JMC Structure Recipe Costs"
         jmcLine.SetRange("JMC Model Code", jmcModelCode);
         case jmcBusiness of
             jmcBusiness::Catering:
-                jmcLine.SetFilter("JMC Item No.", GetBusinessItemFilter(1));
+                jmcLine.SetRange("JMC Business Line", 'CATERING');
             jmcBusiness::Industry:
-                jmcLine.SetFilter("JMC Item No.", GetBusinessItemFilter(2));
+                jmcLine.SetRange("JMC Business Line", 'ALIMENTACION');
             jmcBusiness::Both:
                 ;
             else
@@ -136,6 +136,7 @@ codeunit 53107 "JMC Structure Recipe Costs"
             jmcItem.Get(jmcLine."JMC Item No.");
             if (jmcLine."JMC Allocation Method" <> jmcLine."JMC Allocation Method"::Sales) or
                (jmcLine."JMC Unit of Measure Code" <> jmcItem."Base Unit of Measure") or
+               (jmcLine."JMC Business Line" = '') or
                jmcItems.ContainsKey(jmcLine."JMC Item No.")
             then
                 Error(jmcRecalculateErr);
@@ -173,7 +174,7 @@ codeunit 53107 "JMC Structure Recipe Costs"
         jmcUnitFactor: Decimal;
         jmcAllCostsErr: Label 'C01 for item %1 applies to all costs. Disable that option in the recipe before applying an expense based only on recipe cost.', Comment = 'ESP="C01 del producto %1 se aplica a todos los costes. Desactive esa opción en la receta antes de aplicar un gasto basado solo en el coste de receta."';
         jmcRecipeChangedErr: Label 'Recipe cost for item %1 has changed. Recalculate the model before applying final totals based on its saved recipe cost.', Comment = 'ESP="El coste de receta del producto %1 ha cambiado. Recalcule el modelo antes de aplicar totales finales basados en su coste de receta guardado."';
-        jmcTypeChangedErr: Label 'The cost type of C01 for item %1 is different from the type of the model line. Calculate the model again before applying the final cost. The recipe has not been changed.', Comment = 'ESP="El tipo de coste de C01 del producto %1 es distinto del de la línea del modelo. Calcule de nuevo el modelo antes de aplicar el coste final. No se ha cambiado la receta."';
+        jmcTypeChangedErr: Label 'The C01 cost type for item %1 changed since the model was calculated. Calculate the model again before applying the final cost. The recipe has not been changed.', Comment = 'ESP="El tipo de coste C01 del producto %1 ha cambiado desde que se calculó el modelo. Calcule de nuevo el modelo antes de aplicar el coste final. No se ha cambiado la receta."';
         jmcUnitFactorErr: Label 'The saved unit conversion is missing. Calculate all costs again before applying the final cost.', Comment = 'ESP="Falta la conversión de unidad guardada. Calcule todos los costes de nuevo antes de aplicar el coste final."';
     begin
         jmcCost.LockTable();
@@ -190,21 +191,18 @@ codeunit 53107 "JMC Structure Recipe Costs"
         jmcItem.Get(jmcLine."JMC Item No.");
         jmcItem.TestField(Blocked, false);
         jmcCost.Get(jmcLine."JMC Item No.", 0, 'C01');
-        if (jmcCost."Type Coste" = jmcCost."Type Coste"::"%") <> (jmcLine."JMC Cost Value Type" = jmcLine."JMC Cost Value Type"::Percentage) then
+        if (jmcCost."Type Coste" = jmcCost."Type Coste"::"%") <> (jmcLine."JMC Recipe C01 Cost Type" = jmcLine."JMC Recipe C01 Cost Type"::Percentage) then
             Error(jmcTypeChangedErr, jmcLine."JMC Item No.");
         if jmcCost."Apply on all cost" then
             Error(jmcAllCostsErr, jmcLine."JMC Item No.");
-        if jmcLine."JMC Cost Value Type" = jmcLine."JMC Cost Value Type"::Percentage then
-            jmcValue := jmcLine."JMC Final Cost"
-        else
-            jmcValue := jmcLine.GetFinalExpenseAmount() / jmcUnitFactor;
-        if jmcCost.Value = jmcValue then
+        jmcValue := jmcLine.GetFinalExpenseAmount() / jmcUnitFactor;
+        if (jmcCost."Type Coste" = jmcCost."Type Coste"::Eur) and (jmcCost.Value = jmcValue) then
             exit(false);
-        if jmcLine."JMC Cost Value Type" = jmcLine."JMC Cost Value Type"::Amount then begin
-            jmcSavedBaseRecipe := jmcLine."JMC Recipe BOM Cost" / jmcUnitFactor;
-            if Abs(jmcAssemblyInfo.CalcItemCosteCalculado(jmcItem, true) - jmcSavedBaseRecipe) > 0.00001 then
-                Error(jmcRecipeChangedErr, jmcItem."No.");
-        end;
+        jmcSavedBaseRecipe := jmcLine."JMC Recipe BOM Cost" / jmcUnitFactor;
+        if Abs(jmcAssemblyInfo.CalcItemCosteCalculado(jmcItem, true) - jmcSavedBaseRecipe) > 0.00001 then
+            Error(jmcRecipeChangedErr, jmcItem."No.");
+        if jmcCost."Type Coste" <> jmcCost."Type Coste"::Eur then
+            jmcCost.Validate("Type Coste", jmcCost."Type Coste"::Eur);
         jmcCost.Validate(Value, jmcValue);
         // Validate the cost, but do not require a change to the recipe status.
         jmcCost.Modify(false);
@@ -224,6 +222,10 @@ codeunit 53107 "JMC Structure Recipe Costs"
         jmcHistory."JMC Fixed At" := jmcHistory."JMC Applied At";
         jmcHistory."JMC Fixed By" := jmcHistory."JMC Applied By";
         jmcHistory.Insert(true);
+        if jmcLine."JMC Recipe C01 Cost Type" <> jmcLine."JMC Recipe C01 Cost Type"::Amount then begin
+            jmcLine."JMC Recipe C01 Cost Type" := jmcLine."JMC Recipe C01 Cost Type"::Amount;
+            jmcLine.Modify(false);
+        end;
         exit(true);
     end;
 

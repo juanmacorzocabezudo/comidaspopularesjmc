@@ -2553,6 +2553,11 @@
           <note from="Developer" annotates="general" priority="2">ESP="Código Evento"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control codigoEvento - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 2159335624 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post Code</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Código Postal"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control codigoPostal - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2664101872 - Control 1798147036 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Comments</source>
           <note from="Developer" annotates="general" priority="2">ESP="Comentario"</note>
@@ -2573,6 +2578,11 @@
           <note from="Developer" annotates="general" priority="2">ESP="E-Mail 2"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control email2 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 2062458700 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer E-Mail</source>
+          <note from="Developer" annotates="general" priority="2">ESP="E-Mail Cliente"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control emailCliente - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2664101872 - Control 4135883780 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status</source>
           <note from="Developer" annotates="general" priority="2">ESP="Estado"</note>
@@ -2582,6 +2592,11 @@
           <source>Status Semaphore</source>
           <note from="Developer" annotates="general" priority="2">ESP="Estado Semáforo"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control estadoSemaforo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 368582339 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creation Date</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha de Alta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control fechaAlta - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2664101872 - Control 173343758 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Event Date</source>
@@ -2608,15 +2623,65 @@
           <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control id - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 3653963279 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deposit Amount</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importe Señal"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control importeSenal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 809704462 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Amount</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importe Total"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control importeTotal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 3198445637 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Amount Including VAT</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Importe Total IVA Incluido"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control importeTotalIvaIncluido - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 551181086 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancellation Reason</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Motivo Anulación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control motivoAnulacion - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2664101872 - Control 3635695883 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contact Person 2</source>
           <note from="Developer" annotates="general" priority="2">ESP="Persona de Contacto 2"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control personaContacto2 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 2302532469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>City</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Población"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control poblacion - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 153199625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>County</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Provincia"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control provincia - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 398611648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deposit Paid</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Señalizado"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control senalizado - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2664101872 - Control 1680898686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Phone 2</source>
           <note from="Developer" annotates="general" priority="2">ESP="Teléfono 2"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control telefono2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 3090487592 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Phone</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Teléfono Cliente"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control telefonoCliente - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 674889674 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Type</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Tipo Cliente"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control tipoCliente - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 1353568843 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event Type</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Tipo Evento"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control tipoEvento - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2664101872 - Control 2438347130 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Adults</source>

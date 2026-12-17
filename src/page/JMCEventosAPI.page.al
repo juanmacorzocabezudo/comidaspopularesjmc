@@ -91,6 +91,58 @@ page 53114 "JMC Eventos API"
                 {
                     Caption = 'Comments', Comment = 'ESP="Comentario"';
                 }
+                field(importeTotal; Rec."Importe Total Evento")
+                {
+                    Caption = 'Total Amount', Comment = 'ESP="Importe Total"';
+                }
+                field(importeTotalIvaIncluido; Rec."Importe Total IVA Incluido")
+                {
+                    Caption = 'Total Amount Including VAT', Comment = 'ESP="Importe Total IVA Incluido"';
+                }
+                field(provincia; Rec.Provincia)
+                {
+                    Caption = 'County', Comment = 'ESP="Provincia"';
+                }
+                field(poblacion; Rec.Poblacion)
+                {
+                    Caption = 'City', Comment = 'ESP="Población"';
+                }
+                field(codigoPostal; Rec."Codigo Postal")
+                {
+                    Caption = 'Post Code', Comment = 'ESP="Código Postal"';
+                }
+                field(tipoEvento; Rec."Tipo Evento")
+                {
+                    Caption = 'Event Type', Comment = 'ESP="Tipo Evento"';
+                }
+                field(motivoAnulacion; Rec."Motivo Anulacion")
+                {
+                    Caption = 'Cancellation Reason', Comment = 'ESP="Motivo Anulación"';
+                }
+                field(tipoCliente; Rec."JMC Customer Type")
+                {
+                    Caption = 'Customer Type', Comment = 'ESP="Tipo Cliente"';
+                }
+                field(emailCliente; Rec."E-Mail")
+                {
+                    Caption = 'Customer E-Mail', Comment = 'ESP="E-Mail Cliente"';
+                }
+                field(telefonoCliente; Rec.Telefono)
+                {
+                    Caption = 'Customer Phone', Comment = 'ESP="Teléfono Cliente"';
+                }
+                field(fechaAlta; Rec.FechaAlta)
+                {
+                    Caption = 'Creation Date', Comment = 'ESP="Fecha de Alta"';
+                }
+                field(senalizado; Rec.Senalizado)
+                {
+                    Caption = 'Deposit Paid', Comment = 'ESP="Señalizado"';
+                }
+                field(importeSenal; Rec."Imp Senal")
+                {
+                    Caption = 'Deposit Amount', Comment = 'ESP="Importe Señal"';
+                }
                 field(fechaHoraUltimaModificacion; Rec.SystemModifiedAt)
                 {
                     Caption = 'Last Modified Date Time', Comment = 'ESP="Fecha/hora última modificación"';

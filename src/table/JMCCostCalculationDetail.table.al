@@ -38,7 +38,7 @@ table 53105 "JMC Cost Calculation Detail"
         field(7; "JMC Document No."; Code[20])
         {
             Caption = 'Document No.', Comment = 'ESP="Nº documento"';
-            ToolTip = 'Shows the document reference copied from the accounting or production movement. Use it to identify the document that produced that movement.', Comment = 'ESP="Es la referencia del documento copiada del movimiento contable o de producción. Permite identificar el documento que generó ese movimiento."';
+            ToolTip = 'Shows the source document. For an intermediate deduction, this is the consuming assembly; the producing assembly is shown separately.', Comment = 'ESP="Muestra el documento de origen. En un descuento de intermedio es el ensamblado consumidor; el ensamblado fabricante se muestra por separado."';
         }
         field(8; "JMC Account No."; Code[20])
         {
@@ -57,8 +57,8 @@ table 53105 "JMC Cost Calculation Detail"
         }
         field(11; "JMC Business"; Code[20])
         {
-            Caption = 'LINEA Dimension', Comment = 'ESP="DIMENSION LINEA"';
-            ToolTip = 'Identifies the business assigned to this row: Catering or Industry. Production uses the LINEA dimension; product allocations use the product code. This is the assignment saved at calculation time.', Comment = 'ESP="Indica el negocio asignado a esta fila: Catering o Alimentación. En producción se utiliza la dimensión LINEA; en los repartos a productos, el código del producto. Es la asignación guardada al calcular."';
+            Caption = 'Business Line', Comment = 'ESP="Línea de negocio"';
+            ToolTip = 'Identifies the business saved for this row when calculated.', Comment = 'ESP="Indica el negocio guardado para esta fila al calcular."';
         }
         field(12; "JMC Classification"; Enum "JMC Cost Classification")
         {
@@ -101,13 +101,13 @@ table 53105 "JMC Cost Calculation Detail"
         {
             Caption = 'Result before Rounding', Comment = 'ESP="Resultado antes de redondeo"';
             ToolTip = 'Shows this row result before rounding or adjusting the final remaining amount. The saved result can differ slightly so that all allocated amounts match the available amount.', Comment = 'ESP="Es el resultado de esta fila antes de redondear o ajustar el importe que queda al final. El resultado guardado puede variar ligeramente para que todo lo repartido coincida con el importe disponible."';
-            DecimalPlaces = 2 : 2;
+            DecimalPlaces = 2 : 5;
         }
         field(20; "JMC Result"; Decimal)
         {
             Caption = 'Result or Contribution', Comment = 'ESP="Resultado o aportación"';
             ToolTip = 'Shows how much this row contributes. In product allocations it is the money assigned to the product. Do not add different levels together, because that would count the same money more than once.', Comment = 'ESP="Muestra cuánto aporta esta fila. En repartos a productos es el dinero asignado al producto. No sume niveles distintos, porque contaría el mismo dinero más de una vez."';
-            DecimalPlaces = 2 : 2;
+            DecimalPlaces = 2 : 5;
         }
         field(21; "JMC Rounding Difference"; Decimal)
         {
@@ -118,7 +118,7 @@ table 53105 "JMC Cost Calculation Detail"
         field(22; "JMC Source Amount"; Decimal)
         {
             Caption = 'Original Amount', Comment = 'ESP="Importe original"';
-            ToolTip = 'Shows the amount copied from the source movement, with its original sign. A production movement can have an original amount but contribute nothing if it was excluded. Check Included and the reason.', Comment = 'ESP="Es el importe copiado del movimiento de origen, con su signo original. Un movimiento de producción puede tener importe y no aportar nada si fue excluido. Consulte Incluido y el motivo."';
+            ToolTip = 'Shows the original source amount. For an intermediate deduction it is the cost of the producing assembly, before applying the quantity proportion.', Comment = 'ESP="Muestra el importe original de la fuente. En un descuento de intermedio es el coste del ensamblado fabricante, antes de aplicar la proporción de cantidad."';
             DecimalPlaces = 2 : 2;
         }
         field(23; "JMC Included"; Boolean)
@@ -134,8 +134,8 @@ table 53105 "JMC Cost Calculation Detail"
         field(25; "JMC Quantity"; Decimal)
         {
             Caption = 'Movement or Sales Quantity', Comment = 'ESP="Cantidad de movimiento o venta"';
-            ToolTip = 'Shows the production movement quantity in the base unit, or the production quantity used for an allocation in its line unit. Do not add different units together.', Comment = 'ESP="Muestra la cantidad del movimiento de producción en unidad base o la cantidad de fabricación utilizada para un reparto en la unidad de la línea. No sume unidades diferentes."';
-            DecimalPlaces = 2 : 2;
+            ToolTip = 'Shows the posted assembly base quantity, the component line quantity in its unit, or the production quantity used for an allocation. Do not add quantities with different units or purposes.', Comment = 'ESP="Muestra la cantidad base del ensamblado registrado, la cantidad de la línea de componente en su unidad o la cantidad de fabricación utilizada para un reparto. No sume cantidades con diferentes unidades o fines."';
+            DecimalPlaces = 0 : 5;
         }
         field(26; "JMC Calculated At"; DateTime)
         {
@@ -163,8 +163,8 @@ table 53105 "JMC Cost Calculation Detail"
         }
         field(31; "JMC Base Quantity"; Decimal)
         {
-            Caption = 'Net Base Quantity', Comment = 'ESP="Cantidad base"';
-            ToolTip = 'Shows the production quantity used for the allocation converted to the product base unit.', Comment = 'ESP="Muestra la cantidad de fabricación utilizada para el reparto convertida a la unidad base del producto."';
+            Caption = 'Allocation Base', Comment = 'ESP="Base de reparto"';
+            ToolTip = 'Shows the saved base used for this allocation. In the current structure allocation it is the product production cost excluding personnel; other allocation methods may use a different base.', Comment = 'ESP="Muestra la base guardada para este reparto. En el reparto actual de estructura es el coste de producción del producto sin personal; otros métodos pueden utilizar otra base."';
             DecimalPlaces = 2 : 2;
         }
         field(32; "JMC Base Recipe Cost"; Decimal)
@@ -198,6 +198,34 @@ table 53105 "JMC Cost Calculation Detail"
         {
             Caption = 'Calculation Date', Comment = 'ESP="Fecha para el cálculo"';
             ToolTip = 'Shows the date used to select this source for the saved calculation. Catering assemblies use the earliest invoice service date for their event, or the event date if no service date is available. The posting date remains unchanged.', Comment = 'ESP="Muestra la fecha utilizada para seleccionar este origen en el cálculo guardado. Los ensamblados de Catering usan la primera fecha de servicio de factura del evento o la fecha del evento si no hay fecha de servicio. La fecha de registro no cambia."';
+        }
+        field(38; "JMC Source Item No."; Code[20])
+        {
+            Caption = 'Source Item No.', Comment = 'ESP="Nº producto de procedencia"';
+            TableRelation = Item."No.";
+            ToolTip = 'Shows the parent item of the posted assembly.', Comment = 'ESP="Muestra el producto principal del ensamblado registrado."';
+        }
+        field(39; "JMC Producer Document No."; Code[20])
+        {
+            Caption = 'Producing Assembly No.', Comment = 'ESP="Nº ensamblado fabricante"';
+            TableRelation = "Posted Assembly Header"."No.";
+            ToolTip = 'Shows the posted assembly whose cost is deducted from the consuming assembly.', Comment = 'ESP="Muestra el ensamblado registrado cuyo coste se descuenta del ensamblado consumidor."';
+        }
+        field(40; "JMC Producer Base Quantity"; Decimal)
+        {
+            Caption = 'Produced Base Quantity', Comment = 'ESP="Cantidad fabricada en unidad base"';
+            DecimalPlaces = 0 : 5;
+            ToolTip = 'Shows the producing assembly quantity in its base unit, used as the denominator of the deduction.', Comment = 'ESP="Muestra la cantidad del ensamblado fabricante en unidad base, utilizada como denominador del descuento."';
+        }
+        field(41; "JMC Application Entry No."; Integer)
+        {
+            Caption = 'Item Application Entry No.', Comment = 'ESP="Nº movimiento aplicación producto"';
+            TableRelation = "Item Application Entry"."Entry No.";
+            ToolTip = 'Identifies the item application used for the deduction.', Comment = 'ESP="Identifica la aplicación de producto utilizada para el descuento."';
+        }
+        field(42; "JMC Source Record ID"; RecordId)
+        {
+            Caption = 'Source Record ID', Comment = 'ESP="ID del registro de origen"';
         }
     }
 

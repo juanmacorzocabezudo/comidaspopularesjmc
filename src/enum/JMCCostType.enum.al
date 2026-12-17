@@ -14,4 +14,8 @@ enum 53112 "JMC Cost Type"
     {
         Caption = 'Variable', Comment = 'ESP="Variable"';
     }
+    value(3; Semivariable)
+    {
+        Caption = 'Semivariable', Comment = 'ESP="Semivariable"';
+    }
 }

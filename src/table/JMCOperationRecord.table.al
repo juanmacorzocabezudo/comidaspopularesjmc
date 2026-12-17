@@ -208,6 +208,7 @@ table 53110 "JMC Cronus"
         }
         field(21; "JMC Cost Type"; Enum "JMC Cost Type")
         {
+            ValuesAllowed = " ", Fixed, Variable;
             Caption = 'Type', Comment = 'ESP="Tipo"';
             DataClassification = CustomerContent;
         }

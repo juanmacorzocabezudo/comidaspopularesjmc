@@ -158,7 +158,7 @@ report 53110 "JMC Import Resource Gestoria"
         exit('');
     end;
 
-    local procedure NormalizeIDs(jmcValue: Text; jmcRow: Integer): Text
+    procedure NormalizeIDs(jmcValue: Text; jmcRow: Integer): Text
     var
         jmcParts: List of [Text];
         jmcSeen: List of [Text];

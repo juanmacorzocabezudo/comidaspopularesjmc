@@ -57,6 +57,68 @@ codeunit 53108 "JMC Cost Calculation Detail"
         exit(jmcSaved.Count());
     end;
 
+    procedure HasAssemblyProductionSources(jmcModelCode: Code[20]): Boolean
+    var
+        jmcSaved: Record "JMC Cost Calculation Detail";
+    begin
+        jmcSaved.SetRange("JMC Model Code", jmcModelCode);
+        jmcSaved.SetRange("JMC Detail Type", jmcSaved."JMC Detail Type"::Production);
+        jmcSaved.SetRange("JMC Source Table ID", Database::"Posted Assembly Line");
+        jmcSaved.SetRange("JMC Source Entry No.", 0);
+        jmcSaved.SetRange("JMC Included", true);
+        exit(not jmcSaved.IsEmpty());
+    end;
+
+    procedure HasMachineProductionSources(jmcModelCode: Code[20]): Boolean
+    var
+        jmcSaved: Record "JMC Cost Calculation Detail";
+    begin
+        jmcSaved.SetRange("JMC Model Code", jmcModelCode);
+        jmcSaved.SetRange("JMC Detail Type", jmcSaved."JMC Detail Type"::Production);
+        jmcSaved.SetRange("JMC Source Table ID", Database::"Posted Assembly Line");
+        jmcSaved.SetRange("JMC Source Entry No.", 0);
+        jmcSaved.SetRange("JMC Included", true);
+        jmcSaved.SetFilter("JMC Formula", '%1|%2|%3', 'MACHINE-COSTS', 'MACHINE-PERSON-ALL', 'MACHINE-PERSON-EVENT');
+        exit(not jmcSaved.IsEmpty());
+    end;
+
+    procedure HasAllPersonnelSources(jmcModelCode: Code[20]): Boolean
+    var
+        jmcSaved: Record "JMC Cost Calculation Detail";
+    begin
+        jmcSaved.SetRange("JMC Model Code", jmcModelCode);
+        jmcSaved.SetRange("JMC Detail Type", jmcSaved."JMC Detail Type"::Production);
+        jmcSaved.SetRange("JMC Source Table ID", Database::"Posted Assembly Line");
+        jmcSaved.SetRange("JMC Source Entry No.", 0);
+        jmcSaved.SetRange("JMC Included", true);
+        jmcSaved.SetFilter("JMC Formula", '%1|%2', 'MACHINE-PERSON-ALL', 'MACHINE-PERSON-EVENT');
+        exit(not jmcSaved.IsEmpty());
+    end;
+
+    procedure HasEventMachineSources(jmcModelCode: Code[20]): Boolean
+    var
+        jmcSaved: Record "JMC Cost Calculation Detail";
+    begin
+        jmcSaved.SetRange("JMC Model Code", jmcModelCode);
+        jmcSaved.SetRange("JMC Detail Type", jmcSaved."JMC Detail Type"::Production);
+        jmcSaved.SetRange("JMC Source Table ID", Database::"Posted Assembly Line");
+        jmcSaved.SetRange("JMC Source Entry No.", 0);
+        jmcSaved.SetRange("JMC Included", true);
+        jmcSaved.SetRange("JMC Formula", 'MACHINE-PERSON-EVENT');
+        exit(not jmcSaved.IsEmpty());
+    end;
+
+    procedure HasInclusiveProductionSources(jmcModelCode: Code[20]): Boolean
+    var
+        jmcSaved: Record "JMC Cost Calculation Detail";
+    begin
+        jmcSaved.SetRange("JMC Model Code", jmcModelCode);
+        jmcSaved.SetRange("JMC Detail Type", jmcSaved."JMC Detail Type"::Formula);
+        jmcSaved.SetRange("JMC Summary Field No.", 33);
+        jmcSaved.SetRange("JMC Formula", 'A + B');
+        exit(not jmcSaved.IsEmpty());
+    end;
+
     procedure HasSavedLine(jmcLine: Record "JMC Cost Model Line"): Boolean
     var
         jmcSaved: Record "JMC Cost Calculation Detail";
@@ -109,7 +171,9 @@ codeunit 53108 "JMC Cost Calculation Detail"
         JMCAccounting[jmcAccount."JMC Cost Classification".AsInteger()] -= jmcEntry."JMC Amount";
     end;
 
-    procedure AddProduction(jmcEntry: Record "Item Ledger Entry"; jmcBusiness: Code[20]; jmcIncluded: Boolean; jmcIssue: Text; jmcEffectiveDate: Date)
+    procedure AddProduction(jmcEntry: Record "Item Ledger Entry"; jmcBusiness: Code[20]; jmcIncluded: Boolean; jmcIssue: Text; jmcEffectiveDate: Date; jmcSourceItemNo: Code[20])
+    var
+        jmcConsumptionLbl: Label 'Assembly consumption: %1', Comment = 'ESP="Consumo de ensamblado: %1"';
     begin
         NewDetail();
         JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Production;
@@ -118,8 +182,11 @@ codeunit 53108 "JMC Cost Calculation Detail"
         JMCBuffer."JMC Effective Date" := jmcEffectiveDate;
         JMCBuffer."JMC Document No." := jmcEntry."Document No.";
         JMCBuffer."JMC Item No." := jmcEntry."Item No.";
+        JMCBuffer."JMC Source Item No." := jmcSourceItemNo;
         JMCBuffer."JMC Unit Code" := jmcEntry."Unit of Measure Code";
         JMCBuffer."JMC Description" := jmcEntry.Description;
+        if jmcEntry."Entry Type" = jmcEntry."Entry Type"::"Assembly Consumption" then
+            JMCBuffer."JMC Description" := CopyStr(StrSubstNo(jmcConsumptionLbl, jmcEntry.Description), 1, MaxStrLen(JMCBuffer."JMC Description"));
         JMCBuffer."JMC Business" := jmcBusiness;
         JMCBuffer."JMC Source Amount" := jmcEntry."Cost Amount (Actual)";
         JMCBuffer."JMC Quantity" := jmcEntry.Quantity;
@@ -133,28 +200,6 @@ codeunit 53108 "JMC Cost Calculation Detail"
         JMCBuffer.Insert(false);
     end;
 
-    procedure AddProductionOffset(jmcEntry: Record "Item Ledger Entry"; jmcBusiness: Code[20]; jmcAppliedCost: Decimal; jmcAppliedQuantity: Decimal; jmcApplicationRatio: Decimal; jmcEffectiveDate: Date)
-    var
-        jmcDescriptionLbl: Label 'Assembly consumption: %1', Comment = 'ESP="Consumo de ensamblado: %1"';
-    begin
-        NewDetail();
-        JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Production;
-        JMCBuffer."JMC Source Entry No." := jmcEntry."Entry No.";
-        JMCBuffer."JMC Posting Date" := jmcEntry."Posting Date";
-        JMCBuffer."JMC Effective Date" := jmcEffectiveDate;
-        JMCBuffer."JMC Document No." := jmcEntry."Document No.";
-        JMCBuffer."JMC Item No." := jmcEntry."Item No.";
-        JMCBuffer."JMC Unit Code" := jmcEntry."Unit of Measure Code";
-        JMCBuffer."JMC Description" := CopyStr(StrSubstNo(jmcDescriptionLbl, jmcEntry.Description), 1, MaxStrLen(JMCBuffer."JMC Description"));
-        JMCBuffer."JMC Business" := jmcBusiness;
-        JMCBuffer."JMC Source Amount" := jmcEntry."Cost Amount (Actual)";
-        JMCBuffer."JMC Quantity" := -Abs(jmcAppliedQuantity);
-        JMCBuffer."JMC Included" := true;
-        SetCalculation(jmcEntry."Cost Amount (Actual)", jmcApplicationRatio, 0, 'A * B', jmcAppliedCost, jmcAppliedCost);
-        JMCBuffer.Insert(false);
-        JMCProduction[BusinessIndex(jmcBusiness)] += jmcAppliedCost;
-    end;
-
     procedure AddProductionZeroAdjustment(jmcItemNo: Code[20]; jmcBusiness: Code[20]; jmcNetCost: Decimal)
     var
         jmcAdjustmentLbl: Label 'Adjustment of negative net production cost to zero', Comment = 'ESP="Ajuste a cero del coste de producción negativo"';
@@ -162,6 +207,7 @@ codeunit 53108 "JMC Cost Calculation Detail"
         NewDetail();
         JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Production;
         JMCBuffer."JMC Item No." := jmcItemNo;
+        JMCBuffer."JMC Source Item No." := jmcItemNo;
         JMCBuffer."JMC Description" := jmcAdjustmentLbl;
         JMCBuffer."JMC Business" := jmcBusiness;
         JMCBuffer."JMC Included" := true;
@@ -169,6 +215,122 @@ codeunit 53108 "JMC Cost Calculation Detail"
         JMCBuffer."JMC Result" := -jmcNetCost;
         JMCBuffer.Insert(false);
         JMCProduction[BusinessIndex(jmcBusiness)] -= jmcNetCost;
+    end;
+
+    procedure AddAssemblySelection(jmcHeader: Record "Posted Assembly Header"; jmcBusiness: Code[20]; jmcEffectiveDate: Date)
+    var
+        jmcSelectedLbl: Label 'Selected posted assembly', Comment = 'ESP="Ensamblado registrado seleccionado"';
+    begin
+        NewDetail();
+        JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Production;
+        JMCBuffer."JMC Source Table ID" := Database::"Posted Assembly Line";
+        JMCBuffer."JMC Posting Date" := jmcHeader."Posting Date";
+        JMCBuffer."JMC Effective Date" := jmcEffectiveDate;
+        JMCBuffer."JMC Document No." := jmcHeader."No.";
+        JMCBuffer."JMC Item No." := jmcHeader."Item No.";
+        JMCBuffer."JMC Source Item No." := jmcHeader."Item No.";
+        JMCBuffer."JMC Description" := jmcSelectedLbl;
+        JMCBuffer."JMC Business" := jmcBusiness;
+        JMCBuffer."JMC Quantity" := jmcHeader."Quantity (Base)";
+        JMCBuffer."JMC Formula" := 'MACHINE-PERSON-EVENT';
+        JMCBuffer."JMC Included" := true;
+        JMCBuffer.Insert(false);
+    end;
+
+    procedure AddProductionLine(jmcHeader: Record "Posted Assembly Header"; jmcLine: Record "Posted Assembly Line"; jmcBusiness: Code[20]; jmcEffectiveDate: Date)
+    begin
+        NewDetail();
+        JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Production;
+        JMCBuffer."JMC Source Table ID" := Database::"Posted Assembly Line";
+        JMCBuffer."JMC Source Entry No." := jmcLine."Line No.";
+        JMCBuffer."JMC Posting Date" := jmcHeader."Posting Date";
+        JMCBuffer."JMC Effective Date" := jmcEffectiveDate;
+        JMCBuffer."JMC Document No." := jmcHeader."No.";
+        if jmcLine.Type = jmcLine.Type::Resource then
+            JMCBuffer."JMC Resource No." := jmcLine."No."
+        else
+            JMCBuffer."JMC Item No." := jmcLine."No.";
+        JMCBuffer."JMC Source Item No." := jmcHeader."Item No.";
+        JMCBuffer."JMC Unit Code" := jmcLine."Unit of Measure Code";
+        JMCBuffer."JMC Description" := jmcLine.Description;
+        JMCBuffer."JMC Business" := jmcBusiness;
+        JMCBuffer."JMC Quantity" := jmcLine.Quantity;
+        JMCBuffer."JMC Source Amount" := jmcLine."Cost Amount";
+        JMCBuffer."JMC Raw Result" := jmcLine."Cost Amount";
+        JMCBuffer."JMC Result" := jmcLine."Cost Amount";
+        JMCBuffer."JMC Included" := true;
+        JMCBuffer.Insert(false);
+        JMCProduction[BusinessIndex(jmcBusiness)] += jmcLine."Cost Amount";
+    end;
+
+    procedure AddEventMachine(jmcEvent: Record Evento; jmcAssignment: Record "Asignacion Recursos Eventos"; jmcAmount: Decimal)
+    begin
+        NewDetail();
+        JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Production;
+        JMCBuffer."JMC Source Table ID" := Database::"Asignacion Recursos Eventos";
+        JMCBuffer."JMC Source Entry No." := jmcAssignment."Linea Recurso Evento";
+        JMCBuffer."JMC Posting Date" := jmcEvent."Fecha Evento";
+        JMCBuffer."JMC Effective Date" := jmcEvent."Fecha Evento";
+        JMCBuffer."JMC Document No." := jmcEvent."Codigo Evento";
+        JMCBuffer."JMC Resource No." := jmcAssignment."Codigo Recurso";
+        JMCBuffer."JMC Description" := CopyStr(jmcAssignment.Descripcion, 1, MaxStrLen(JMCBuffer."JMC Description"));
+        JMCBuffer."JMC Business" := 'CATERING';
+        JMCBuffer."JMC Quantity" := jmcAssignment.Cantidad;
+        JMCBuffer."JMC Source Amount" := jmcAmount;
+        JMCBuffer."JMC Raw Result" := jmcAmount;
+        JMCBuffer."JMC Result" := jmcAmount;
+        JMCBuffer."JMC Included" := true;
+        JMCBuffer.Insert(false);
+        JMCProduction[1] += jmcAmount;
+    end;
+
+    procedure AddAssemblyProduction(jmcHeader: Record "Posted Assembly Header"; jmcBusiness: Code[20]; jmcEffectiveDate: Date)
+    var
+        jmcHeaderLbl: Label 'Posted assembly cost', Comment = 'ESP="Coste del ensamblado registrado"';
+    begin
+        NewDetail();
+        JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Production;
+        JMCBuffer."JMC Source Table ID" := Database::"Posted Assembly Header";
+        JMCBuffer."JMC Posting Date" := jmcHeader."Posting Date";
+        JMCBuffer."JMC Effective Date" := jmcEffectiveDate;
+        JMCBuffer."JMC Document No." := jmcHeader."No.";
+        JMCBuffer."JMC Item No." := jmcHeader."Item No.";
+        JMCBuffer."JMC Source Item No." := jmcHeader."Item No.";
+        JMCBuffer."JMC Description" := jmcHeaderLbl;
+        JMCBuffer."JMC Business" := jmcBusiness;
+        JMCBuffer."JMC Quantity" := jmcHeader."Quantity (Base)";
+        JMCBuffer."JMC Source Amount" := jmcHeader."Cost Amount";
+        JMCBuffer."JMC Raw Result" := jmcHeader."Cost Amount";
+        JMCBuffer."JMC Result" := jmcHeader."Cost Amount";
+        JMCBuffer."JMC Included" := true;
+        JMCBuffer.Insert(false);
+        JMCProduction[BusinessIndex(jmcBusiness)] += jmcHeader."Cost Amount";
+    end;
+
+    procedure AddIntermediateDeduction(jmcConsumption: Record "Item Ledger Entry"; jmcApplication: Record "Item Application Entry"; jmcProducer: Record "Posted Assembly Header"; jmcBusiness: Code[20]; jmcEffectiveDate: Date; jmcQuantity: Decimal; jmcAmount: Decimal)
+    var
+        jmcDeductionLbl: Label 'Deduction for manufactured intermediate', Comment = 'ESP="Descuento por producto intermedio fabricado"';
+    begin
+        NewDetail();
+        JMCBuffer."JMC Detail Type" := JMCBuffer."JMC Detail Type"::Production;
+        JMCBuffer."JMC Source Entry No." := jmcConsumption."Entry No.";
+        JMCBuffer."JMC Posting Date" := jmcConsumption."Posting Date";
+        JMCBuffer."JMC Effective Date" := jmcEffectiveDate;
+        JMCBuffer."JMC Document No." := jmcConsumption."Document No.";
+        JMCBuffer."JMC Item No." := jmcConsumption."Item No.";
+        JMCBuffer."JMC Source Item No." := jmcConsumption."Source No.";
+        JMCBuffer."JMC Description" := jmcDeductionLbl;
+        JMCBuffer."JMC Business" := jmcBusiness;
+        JMCBuffer."JMC Quantity" := jmcQuantity;
+        JMCBuffer."JMC Producer Document No." := jmcProducer."No.";
+        JMCBuffer."JMC Producer Base Quantity" := jmcProducer."Quantity (Base)";
+        JMCBuffer."JMC Application Entry No." := jmcApplication."Entry No.";
+        JMCBuffer."JMC Source Amount" := jmcProducer."Cost Amount";
+        JMCBuffer."JMC Raw Result" := -jmcAmount;
+        JMCBuffer."JMC Result" := -jmcAmount;
+        JMCBuffer."JMC Included" := true;
+        JMCBuffer.Insert(false);
+        JMCProduction[BusinessIndex(jmcBusiness)] -= jmcAmount;
     end;
 
     procedure AddResource(jmcEntry: Record "Res. Ledger Entry"; jmcResource: Record Resource)
@@ -220,6 +382,16 @@ codeunit 53108 "JMC Cost Calculation Detail"
             JMCResourceTotal += jmcAmount
         else
             JMCDirectPersonnel[BusinessIndex(jmcBusiness)] += jmcAmount;
+    end;
+
+    procedure AddPayrollHistory(jmcHistory: Record "JMC Payroll History Entry")
+    begin
+        AddPersonnelSource(Database::"JMC Payroll History Entry", jmcHistory."JMC Line No.", jmcHistory."JMC Posting Date",
+            Format(jmcHistory."JMC Import No."), jmcHistory."JMC Resource No.", jmcHistory."JMC Description", '',
+            jmcHistory."JMC Amount", 0, jmcHistory."JMC Posting Date");
+        JMCBuffer."JMC Source Record ID" := jmcHistory.RecordId();
+        JMCBuffer."JMC Account No." := jmcHistory."JMC G/L Account No.";
+        JMCBuffer.Modify(false);
     end;
 
     procedure AddPersonnelBusinessFund(jmcBusiness: Integer; jmcFixed: Decimal; jmcCateringPct: Decimal; jmcDirect: Decimal; jmcResult: Decimal)
@@ -388,8 +560,8 @@ codeunit 53108 "JMC Cost Calculation Detail"
             Error(jmcMismatchErr);
         if Differs(Round(JMCAccounting[1], 0.01), jmcModel."JMC Fixed Industrial Fund") or
            Differs(Round(JMCAccounting[2], 0.01), jmcModel."JMC Fixed Management Fund") or
-           Differs(JMCProduction[1], jmcModel."JMC Catering Production Cost") or
-           Differs(JMCProduction[2], jmcModel."JMC Industry Production Cost") or
+           Differs(JMCProduction[1] + Round(JMCDirectPersonnel[1], 0.01), jmcModel."JMC Catering Production Cost") or
+           Differs(JMCProduction[2] + Round(JMCDirectPersonnel[2], 0.01), jmcModel."JMC Industry Production Cost") or
            Differs(Round(JMCResourceTotal, 0.01), jmcModel."JMC Fixed Resource Cost") or
            Differs(Round(JMCDirectPersonnel[1], 0.01), jmcModel."JMC Catering Direct Personnel") or
            Differs(Round(JMCDirectPersonnel[2], 0.01), jmcModel."JMC Industry Direct Personnel")
@@ -441,18 +613,18 @@ codeunit 53108 "JMC Cost Calculation Detail"
         AddSummary(jmcModel.FieldNo("JMC Total Structure Cost"), jmcModel."JMC Fixed Industrial Fund", jmcModel."JMC Fixed Management Fund", 'A + B', jmcModel."JMC Fixed Industrial Fund" + jmcModel."JMC Fixed Management Fund", jmcModel."JMC Total Structure Cost");
         AddSummary(jmcModel.FieldNo("JMC Fixed Industrial Fund"), JMCAccounting[1], 0, 'A', JMCAccounting[1], jmcModel."JMC Fixed Industrial Fund");
         AddSummary(jmcModel.FieldNo("JMC Fixed Management Fund"), JMCAccounting[2], 0, 'A', JMCAccounting[2], jmcModel."JMC Fixed Management Fund");
-        AddSummary(jmcModel.FieldNo("JMC Catering Production Cost"), JMCProduction[1], 0, 'A', JMCProduction[1], jmcModel."JMC Catering Production Cost");
-        AddSummary(jmcModel.FieldNo("JMC Industry Production Cost"), JMCProduction[2], 0, 'A', JMCProduction[2], jmcModel."JMC Industry Production Cost");
-        AddSummary(jmcModel.FieldNo("JMC Catering Structure Pct."), JMCProduction[1], JMCProduction[2], 'A / (A + B) * 100', jmcModel."JMC Catering Structure Pct.", jmcModel."JMC Catering Structure Pct.");
+        AddSummary(jmcModel.FieldNo("JMC Catering Production Cost"), JMCProduction[1], jmcModel."JMC Catering Direct Personnel", 'A + B', JMCProduction[1] + jmcModel."JMC Catering Direct Personnel", jmcModel."JMC Catering Production Cost");
+        AddSummary(jmcModel.FieldNo("JMC Industry Production Cost"), JMCProduction[2], jmcModel."JMC Industry Direct Personnel", 'A + B', JMCProduction[2] + jmcModel."JMC Industry Direct Personnel", jmcModel."JMC Industry Production Cost");
+        AddSummary(jmcModel.FieldNo("JMC Catering Structure Pct."), JMCProduction[1] + jmcModel."JMC Catering Direct Personnel", JMCProduction[2] + jmcModel."JMC Industry Direct Personnel", 'A / (A + B) * 100', jmcModel."JMC Catering Structure Pct.", jmcModel."JMC Catering Structure Pct.");
         AddSummary(jmcModel.FieldNo("JMC Industry Structure Pct."), jmcModel."JMC Catering Structure Pct.", 0, '100 - A', 100 - jmcModel."JMC Catering Structure Pct.", jmcModel."JMC Industry Structure Pct.");
-        AddSummary(jmcModel.FieldNo("JMC Catering Allocation"), jmcModel."JMC Total Structure Cost", jmcModel."JMC Catering Structure Pct.", 'A * B / 100', jmcModel."JMC Total Structure Cost" * jmcModel."JMC Catering Structure Pct." / 100, jmcModel."JMC Catering Allocation");
+        AddSummary(jmcModel.FieldNo("JMC Catering Allocation"), jmcModel."JMC Total Structure Cost", jmcModel."JMC Catering Resource Pct.", 'A * B / 100', jmcModel."JMC Total Structure Cost" * jmcModel."JMC Catering Resource Pct." / 100, jmcModel."JMC Catering Allocation");
         AddSummary(jmcModel.FieldNo("JMC Industry Allocation"), jmcModel."JMC Total Structure Cost", jmcModel."JMC Catering Allocation", 'A - B', jmcModel."JMC Total Structure Cost" - jmcModel."JMC Catering Allocation", jmcModel."JMC Industry Allocation");
-        AddSummary(jmcModel.FieldNo("JMC Production Dimension"), JMCProduction[1], JMCProduction[2], 'LINEA: CATERING | ALIMENTACION', 0, 0);
+        AddSummary(jmcModel.FieldNo("JMC Production Dimension"), JMCProduction[1], JMCProduction[2], 'PREFIX: CA | PT', 0, 0);
         AddSummary(jmcModel.FieldNo("JMC Sales Pending Industrial"), JMCPending[1, 1], JMCPending[2, 1], 'A + B', JMCPending[1, 1] + JMCPending[2, 1], jmcModel."JMC Sales Pending Industrial");
         AddSummary(jmcModel.FieldNo("JMC Sales Pending Management"), JMCPending[1, 2], JMCPending[2, 2], 'A + B', JMCPending[1, 2] + JMCPending[2, 2], jmcModel."JMC Sales Pending Management");
         AddSummary(jmcModel.FieldNo("JMC Fixed Resource Cost"), JMCResourceTotal, 0, 'A', JMCResourceTotal, jmcModel."JMC Fixed Resource Cost");
-        AddSummary(jmcModel.FieldNo("JMC Industry Resource Allocation"), jmcModel."JMC Fixed Resource Cost" - Round(jmcModel."JMC Fixed Resource Cost" * jmcModel."JMC Catering Structure Pct." / 100, 0.01), jmcModel."JMC Industry Direct Personnel", 'A + B', jmcModel."JMC Industry Resource Allocation", jmcModel."JMC Industry Resource Allocation");
-        AddSummary(jmcModel.FieldNo("JMC Catering Resource Allocation"), Round(jmcModel."JMC Fixed Resource Cost" * jmcModel."JMC Catering Structure Pct." / 100, 0.01), jmcModel."JMC Catering Direct Personnel", 'A + B', jmcModel."JMC Catering Resource Allocation", jmcModel."JMC Catering Resource Allocation");
+        AddSummary(jmcModel.FieldNo("JMC Industry Resource Allocation"), jmcModel."JMC Fixed Resource Cost" - Round(jmcModel."JMC Fixed Resource Cost" * jmcModel."JMC Catering Resource Pct." / 100, 0.01), jmcModel."JMC Industry Direct Personnel", 'A + B', jmcModel."JMC Industry Resource Allocation", jmcModel."JMC Industry Resource Allocation");
+        AddSummary(jmcModel.FieldNo("JMC Catering Resource Allocation"), Round(jmcModel."JMC Fixed Resource Cost" * jmcModel."JMC Catering Resource Pct." / 100, 0.01), jmcModel."JMC Catering Direct Personnel", 'A + B', jmcModel."JMC Catering Resource Allocation", jmcModel."JMC Catering Resource Allocation");
         AddSummary(jmcModel.FieldNo("JMC Catering Direct Personnel"), JMCDirectPersonnel[1], 0, 'A', JMCDirectPersonnel[1], jmcModel."JMC Catering Direct Personnel");
         AddSummary(jmcModel.FieldNo("JMC Industry Direct Personnel"), JMCDirectPersonnel[2], 0, 'A', JMCDirectPersonnel[2], jmcModel."JMC Industry Direct Personnel");
         AddSummary(jmcModel.FieldNo("JMC Resource Cost Pending"), JMCResourcePending[1], JMCResourcePending[2], 'A + B', JMCResourcePending[1] + JMCResourcePending[2], jmcModel."JMC Resource Cost Pending");

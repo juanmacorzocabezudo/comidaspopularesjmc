@@ -8,6 +8,22 @@ pageextension 53137 "JMC Resource List" extends "Resource List"
             {
                 ApplicationArea = All;
             }
+            field("JMC Cost Type"; Rec."JMC Cost Type")
+            {
+                ApplicationArea = All;
+            }
+            field("JMC Department Code"; Rec."JMC Department Code")
+            {
+                ApplicationArea = All;
+            }
+            field("JMC Task"; Rec."JMC Task")
+            {
+                ApplicationArea = All;
+            }
+            field(JMCBlocked; Rec.Blocked)
+            {
+                ApplicationArea = All;
+            }
         }
     }
 
@@ -15,6 +31,14 @@ pageextension 53137 "JMC Resource List" extends "Resource List"
     {
         addlast(Processing)
         {
+            action(JMCImportResourceDetails)
+            {
+                ApplicationArea = All;
+                Caption = 'Update Resources from Excel', Comment = 'ESP="Actualizar recursos desde Excel"';
+                ToolTip = 'Updates resource payroll ID, cost type, department, task and blocked status from the Recurso sheet.', Comment = 'ESP="Actualiza el ID Gestoría, tipo de coste, departamento, tarea y estado de bloqueo de los recursos desde la hoja Recurso."';
+                Image = ImportExcel;
+                RunObject = report "JMC Import Resource Details";
+            }
             action(JMCImportGestoriaIDs)
             {
                 ApplicationArea = All;

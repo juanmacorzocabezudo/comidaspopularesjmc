@@ -52,7 +52,7 @@ report 53115 "JMC Import G/L Cost Categories"
         JMCRowMissingAccountErr: Label 'Excel row %1 has cost data but no account number. No accounts have been updated.', Comment = 'ESP="La fila %1 del Excel tiene datos de coste, pero no tiene número de cuenta. No se ha actualizado ninguna cuenta."';
         JMCAccountNotFoundErr: Label 'G/L account %1 from Excel row %2 does not exist. No accounts have been updated.', Comment = 'ESP="La cuenta contable %1 de la fila %2 del Excel no existe. No se ha actualizado ninguna cuenta."';
         JMCDuplicateAccountErr: Label 'G/L account %1 occurs more than once with cost data in the Excel file. No accounts have been updated.', Comment = 'ESP="La cuenta contable %1 aparece más de una vez con datos de coste en el Excel. No se ha actualizado ninguna cuenta."';
-        JMCInvalidCostTypeErr: Label 'The cost type "%1" in Excel row %2 is not recognized. Use Fijo or Variable. No accounts have been updated.', Comment = 'ESP="El tipo de coste "%1" de la fila %2 del Excel no se reconoce. Use Fijo o Variable. No se ha actualizado ninguna cuenta."';
+        JMCInvalidCostTypeErr: Label 'The cost type "%1" in Excel row %2 is not recognized. Use Fijo, Variable or Semivariable. No accounts have been updated.', Comment = 'ESP="El tipo de coste "%1" de la fila %2 del Excel no se reconoce. Use Fijo, Variable o Semivariable. No se ha actualizado ninguna cuenta."';
         JMCInvalidClassificationErr: Label 'The cost classification "%1" in Excel row %2 is not recognized. Use Coste industrial de fabricación or Coste completo de gestión. No accounts have been updated.', Comment = 'ESP="La clasificación del coste "%1" de la fila %2 del Excel no se reconoce. Use Coste industrial de fabricación o Coste completo de gestión. No se ha actualizado ninguna cuenta."';
         JMCAccountNoTooLongErr: Label 'The account number in Excel row %1 exceeds the maximum length of %2 characters. No accounts have been updated.', Comment = 'ESP="El número de cuenta de la fila %1 del Excel supera la longitud máxima de %2 caracteres. No se ha actualizado ninguna cuenta."';
         JMCConfirmQst: Label 'Update %1 G/L accounts from the Cuenta sheet? Nonblank Excel values will replace the current values. Blank cells will leave the corresponding field unchanged.', Comment = 'ESP="¿Desea actualizar %1 cuentas contables desde la hoja Cuenta? Los valores no vacíos del Excel sustituirán los actuales. Las celdas vacías dejarán sin cambios el campo correspondiente."';
@@ -206,6 +206,8 @@ report 53115 "JMC Import G/L Cost Categories"
                 exit(jmcCostType::Fixed);
             'VARIABLE':
                 exit(jmcCostType::Variable);
+            'SEMIVARIABLE':
+                exit(jmcCostType::Semivariable);
             else
                 Error(JMCInvalidCostTypeErr, jmcValue, jmcRow);
         end;

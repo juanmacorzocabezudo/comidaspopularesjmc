@@ -926,18 +926,17 @@ codeunit 53150 "JMC Payroll Import Mgt."
                         AddIssue(jmcMessage, jmcHasError, jmcHasWarning, true, StrSubstNo(JMCInvalidAccountErr, jmcPayrollEntry."JMC G/L Account No."));
                 until jmcPayrollEntry.Next() = 0;
 
-            // The journal must balance exactly per document; the tolerance only applies to the Excel checks.
             jmcPayrollLine.CalcFields("JMC Entry Balance");
-            if jmcPayrollLine."JMC Entry Balance" <> 0 then
+            if PayrollDifferenceExceedsTolerance(jmcPayrollLine."JMC Entry Balance", 0, jmcPayrollHeader."JMC Historical") then
                 AddIssue(jmcMessage, jmcHasError, jmcHasWarning, true, StrSubstNo(JMCUnbalancedErr, jmcPayrollLine."JMC Entry Balance"));
         end;
 
         if IsDuplicate(jmcPayrollLine) then
             AddIssue(jmcMessage, jmcHasError, jmcHasWarning, true, JMCDuplicateErr);
 
-        if Abs(jmcPayrollLine."JMC Total Cost" - (jmcPayrollLine."JMC Gross" + jmcPayrollLine."JMC Company SS")) > jmcTolerance then
+        if PayrollDifferenceExceedsTolerance(jmcPayrollLine."JMC Total Cost" - (jmcPayrollLine."JMC Gross" + jmcPayrollLine."JMC Company SS"), jmcTolerance, jmcPayrollHeader."JMC Historical") then
             AddIssue(jmcMessage, jmcHasError, jmcHasWarning, false, JMCTotalCostWarn);
-        if Abs(jmcPayrollLine."JMC TC1" - (jmcPayrollLine."JMC Company SS" + Abs(jmcPayrollLine."JMC Employee SS"))) > jmcTolerance then
+        if PayrollDifferenceExceedsTolerance(jmcPayrollLine."JMC TC1" - (jmcPayrollLine."JMC Company SS" + Abs(jmcPayrollLine."JMC Employee SS")), jmcTolerance, jmcPayrollHeader."JMC Historical") then
             AddIssue(jmcMessage, jmcHasError, jmcHasWarning, false, JMCTC1Warn);
 
         if jmcHasError then
@@ -948,6 +947,13 @@ codeunit 53150 "JMC Payroll Import Mgt."
             else
                 jmcPayrollLine."JMC Validation Status" := jmcPayrollLine."JMC Validation Status"::Correct;
         jmcPayrollLine."JMC Validation Message" := CopyStr(jmcMessage, 1, MaxStrLen(jmcPayrollLine."JMC Validation Message"));
+    end;
+
+    local procedure PayrollDifferenceExceedsTolerance(jmcDifference: Decimal; jmcTolerance: Decimal; jmcHistorical: Boolean): Boolean
+    begin
+        if jmcHistorical then
+            exit(Abs(jmcDifference) >= 1);
+        exit(Abs(jmcDifference) > jmcTolerance);
     end;
 
     local procedure AddIssue(var jmcMessage: Text; var jmcHasError: Boolean; var jmcHasWarning: Boolean; jmcIsError: Boolean; jmcIssue: Text)

@@ -12,16 +12,6 @@ page 53130 "JMC Resource Cost Distribution"
             {
                 Caption = 'Fixed Resource Personnel Cost', Comment = 'ESP="Coste fijo de personal"';
 
-                field(JMCIndustryPercentage; JMCIndustryPercentage)
-                {
-                    Editable = false;
-                    Caption = 'Industry %', Comment = 'ESP="% Alimentación"';
-                    ApplicationArea = All;
-                    DecimalPlaces = 0 : 2;
-                    MinValue = 0;
-                    MaxValue = 100;
-                    ToolTip = 'Shows the Industry structure percentage used for fixed personnel cost.', Comment = 'ESP="Muestra el porcentaje de estructura de Alimentación utilizado para el coste fijo de personal."';
-                }
                 field(JMCCateringPercentage; JMCCateringPercentage)
                 {
                     Editable = false;
@@ -31,6 +21,16 @@ page 53130 "JMC Resource Cost Distribution"
                     MinValue = 0;
                     MaxValue = 100;
                     ToolTip = 'Shows the Catering structure percentage used for fixed personnel cost.', Comment = 'ESP="Muestra el porcentaje de estructura de Catering utilizado para el coste fijo de personal."';
+                }
+                field(JMCIndustryPercentage; JMCIndustryPercentage)
+                {
+                    Editable = false;
+                    Caption = 'Industry %', Comment = 'ESP="% Alimentación"';
+                    ApplicationArea = All;
+                    DecimalPlaces = 0 : 2;
+                    MinValue = 0;
+                    MaxValue = 100;
+                    ToolTip = 'Shows the Industry structure percentage used for fixed personnel cost.', Comment = 'ESP="Muestra el porcentaje de estructura de Alimentación utilizado para el coste fijo de personal."';
                 }
             }
         }

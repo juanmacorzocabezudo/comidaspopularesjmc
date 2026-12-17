@@ -49,6 +49,36 @@ codeunit 53107 "JMC Structure Recipe Costs"
         exit(true);
     end;
 
+    [CommitBehavior(CommitBehavior::Error)]
+    procedure CreateMissingStructureCosts(var jmcCreated: Integer; var jmcExisting: Integer)
+    var
+        jmcItem: Record Item;
+        jmcCost: Record "BOM Aditional Cost";
+        jmcDescriptionLbl: Label 'Structure', Comment = 'ESP="Estructura"';
+    begin
+        jmcCreated := 0;
+        jmcExisting := 0;
+        jmcCost.LockTable();
+        jmcItem.SetRange("Assembly BOM", true);
+        if jmcItem.FindSet() then
+            repeat
+                if jmcCost.Get(jmcItem."No.", 0, 'C01') then
+                    jmcExisting += 1
+                else begin
+                    jmcCost.Init();
+                    jmcCost.Validate("Item No", jmcItem."No.");
+                    jmcCost.Validate("BOM Version", 0);
+                    jmcCost.Validate("No. Cost", 'C01');
+                    jmcCost.Validate("Description Cost", jmcDescriptionLbl);
+                    jmcCost.Validate("Type Coste", jmcCost."Type Coste"::Eur);
+                    jmcCost.Validate(Value, 1);
+                    // Batch maintenance preserves recipe status, as when applying model costs.
+                    jmcCost.Insert(false);
+                    jmcCreated += 1;
+                end;
+            until jmcItem.Next() = 0;
+    end;
+
     procedure GetItemBusiness(jmcItemNo: Code[20]): Integer
     begin
         if CopyStr(jmcItemNo, 1, 3) = 'SER' then
@@ -104,8 +134,9 @@ codeunit 53107 "JMC Structure Recipe Costs"
         jmcModel: Record "JMC Cost Model";
         jmcLine: Record "JMC Cost Model Line";
         jmcItem: Record Item;
+        jmcDetail: Codeunit "JMC Cost Calculation Detail";
         jmcItems: Dictionary of [Code[20], Boolean];
-        jmcRecalculateErr: Label 'Calculate all costs again before applying the model. Each product must have one line in its current base unit.', Comment = 'ESP="Calcule todos los costes de nuevo antes de aplicar el modelo. Cada producto debe tener una línea en su unidad base actual."';
+        jmcRecalculateErr: Label 'Calculate all costs again before applying the model. The saved calculation must use the current method and each product must have one line in its current base unit.', Comment = 'ESP="Calcule todos los costes de nuevo antes de aplicar el modelo. El cálculo guardado debe usar el método actual y cada producto debe tener una línea en su unidad base actual."';
         jmcNoLinesErr: Label 'The model has no product lines to apply for the selected scope.', Comment = 'ESP="El modelo no tiene líneas de producto que aplicar para el ámbito seleccionado."';
         jmcBusinessErr: Label 'The selected business is not supported.', Comment = 'ESP="El negocio seleccionado no es compatible."';
     begin
@@ -116,7 +147,7 @@ codeunit 53107 "JMC Structure Recipe Costs"
         jmcModel.LockTable();
         jmcModel.Get(jmcModelCode);
         jmcModel.TestField("JMC Calculated At");
-        if not jmcModel."JMC Personnel Sources Ready" then
+        if not jmcModel."JMC Personnel Sources Ready" or not jmcDetail.HasAllPersonnelSources(jmcModelCode) then
             Error(jmcRecalculateErr);
         jmcLine.LockTable();
         jmcLine.SetRange("JMC Model Code", jmcModelCode);

@@ -7,7 +7,7 @@ pageextension 53111 "JMC G/L Account Card" extends "G/L Account Card"
             field("JMC Cost Type"; Rec."JMC Cost Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies whether the account cost is fixed or variable.', Comment = 'ESP="Especifica si el coste de la cuenta es fijo o variable."';
+                ToolTip = 'Specifies whether the account cost is fixed, variable or semivariable.', Comment = 'ESP="Especifica si el coste de la cuenta es fijo, variable o semivariable."';
             }
             field("JMC Cost Classification"; Rec."JMC Cost Classification")
             {

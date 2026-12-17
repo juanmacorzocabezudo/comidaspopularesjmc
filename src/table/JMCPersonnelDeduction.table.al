@@ -15,7 +15,7 @@ table 53107 "JMC Personnel Deduction"
         {
             Caption = 'Resource No.', Comment = 'ESP="Nº recurso"';
             ToolTip = 'Specifies the fixed personnel resource associated with the deduction.', Comment = 'ESP="Especifica el recurso de personal fijo asociado al descuento."';
-            TableRelation = Resource."No." where("JMC Cost Type" = const(Fixed));
+            TableRelation = Resource."No." where(Type = const(Person), "JMC Cost Type" = const(Fixed));
             NotBlank = true;
 
             trigger OnValidate()
@@ -84,6 +84,7 @@ table 53107 "JMC Personnel Deduction"
         if "JMC Resource No." = '' then
             exit;
         jmcResource.Get("JMC Resource No.");
+        jmcResource.TestField(Type, jmcResource.Type::Person);
         jmcResource.TestField("JMC Cost Type", jmcResource."JMC Cost Type"::Fixed);
     end;
 

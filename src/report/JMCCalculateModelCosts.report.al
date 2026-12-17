@@ -31,69 +31,45 @@ report 53111 "JMC Calculate Model Costs"
                     Caption = 'Applied Filters and Rules (Read-only)', Comment = 'ESP="Filtros y reglas aplicados (solo lectura)"';
                     Editable = false;
 
-                    field(JMCAccountingRules; JMCAccountingRulesLbl)
+                    field(JMCAccountingRules; JMCAccountingRules)
                     {
                         Caption = 'Accounting Selection', Comment = 'ESP="Selección contable"';
                         ApplicationArea = All;
                         MultiLine = true;
                     }
-                    field(JMCCronusRules; JMCCronusRulesLbl)
+                    field(JMCCronusRules; JMCCronusRules)
                     {
                         Caption = 'Cronus Selection', Comment = 'ESP="Selección de Cronus"';
                         ApplicationArea = All;
                         MultiLine = true;
                     }
-                    field(JMCResourceRules; JMCResourceRulesLbl)
+                    field(JMCResourceRules; JMCResourceRules)
                     {
                         Caption = 'Personnel Cost Selection', Comment = 'ESP="Selección del coste de personal"';
                         ApplicationArea = All;
                         MultiLine = true;
                     }
-                    field(JMCProductionRules; JMCProductionRulesLbl)
+                    field(JMCPayrollHistoryRules; JMCPayrollHistoryRulesLbl)
+                    {
+                        Caption = 'Historical Payroll Selection', Comment = 'ESP="Selección del histórico de nóminas"';
+                        ApplicationArea = All;
+                        MultiLine = true;
+                    }
+                    field(JMCProductionRules; JMCProductionRules)
                     {
                         Caption = 'Production Selection', Comment = 'ESP="Selección de producción"';
                         ApplicationArea = All;
                         MultiLine = true;
                     }
-                    field(JMCDimensionRules; JMCDimensionRulesLbl)
+                    field(JMCDimensionRules; JMCDimensionRules)
                     {
-                        Caption = 'Production Business Dimension', Comment = 'ESP="Dimensión de negocio de producción"';
+                        Caption = 'Production Business Classification', Comment = 'ESP="Clasificación del negocio de producción"';
                         ApplicationArea = All;
                         MultiLine = true;
                     }
-                    field(JMCProductRules; JMCProductRulesLbl)
-                    {
-                        Caption = 'Model Product Selection', Comment = 'ESP="Selección de productos del modelo"';
-                        ApplicationArea = All;
-                        MultiLine = true;
-                    }
-                    field(JMCSalesRules; JMCSalesRulesLbl)
-                    {
-                        Caption = 'Sales Movement Selection', Comment = 'ESP="Selección de movimientos de venta"';
-                        ApplicationArea = All;
-                        MultiLine = true;
-                    }
-                    field(JMCRecipeRules; JMCRecipeRulesLbl)
-                    {
-                        Caption = 'Recipe Component Selection', Comment = 'ESP="Selección de componentes de receta"';
-                        ApplicationArea = All;
-                        MultiLine = true;
-                    }
-                    field(JMCEligibilityRules; JMCEligibilityRulesLbl)
-                    {
-                        Caption = 'Allocation Eligibility Rules', Comment = 'ESP="Reglas de aptitud para el reparto"';
-                        ApplicationArea = All;
-                        MultiLine = true;
-                    }
-                    field(JMCAllocationRules; JMCAllocationRulesLbl)
+                    field(JMCAllocationRules; JMCAllocationRules)
                     {
                         Caption = 'Allocation Grouping Rules', Comment = 'ESP="Reglas de agrupación del reparto"';
-                        ApplicationArea = All;
-                        MultiLine = true;
-                    }
-                    field(JMCUnrestrictedScope; JMCUnrestrictedScopeLbl)
-                    {
-                        Caption = 'Scope without Additional Filters', Comment = 'ESP="Ámbito sin filtros adicionales"';
                         ApplicationArea = All;
                         MultiLine = true;
                     }
@@ -101,6 +77,25 @@ report 53111 "JMC Calculate Model Costs"
             }
         }
     }
+
+    trigger OnInitReport()
+    var
+        jmcCarriageReturn: Char;
+        jmcLineFeed: Char;
+        jmcLineBreak: Text;
+        jmcParagraphBreak: Text;
+    begin
+        jmcCarriageReturn := 13;
+        jmcLineFeed := 10;
+        jmcLineBreak := Format(jmcCarriageReturn) + Format(jmcLineFeed);
+        jmcParagraphBreak := jmcLineBreak + jmcLineBreak;
+        JMCAccountingRules := StrSubstNo(JMCAccountingRulesLbl, jmcParagraphBreak);
+        JMCCronusRules := StrSubstNo(JMCCronusRulesLbl, jmcParagraphBreak);
+        JMCResourceRules := StrSubstNo(JMCResourceRulesLbl, jmcParagraphBreak);
+        JMCProductionRules := StrSubstNo(JMCProductionRulesLbl, jmcLineBreak);
+        JMCDimensionRules := StrSubstNo(JMCDimensionRulesLbl, jmcParagraphBreak);
+        JMCAllocationRules := StrSubstNo(JMCAllocationRulesLbl, jmcParagraphBreak);
+    end;
 
     trigger OnPreReport()
     var
@@ -144,15 +139,17 @@ report 53111 "JMC Calculate Model Costs"
         JMCStartingDate: Date;
         JMCEndingDate: Date;
         JMCAccountFilter: Text[250];
-        JMCCronusRulesLbl: Label 'Cronus expenses are additional to accounting: only fixed expenses in the selected period, with an account starting with 6 and LINEA CATERING or ALIMENTACION, are included. The account must have an industrial or management cost classification. Expenses are added to the general fund and distributed using production percentages, including expenses linked to resources.', Comment = 'ESP="Los gastos de Cronus son adicionales a la contabilidad: solo se incluyen los gastos fijos del periodo seleccionado con cuenta que empieza por 6 y LINEA CATERING o ALIMENTACION. La cuenta debe tener clasificación de coste industrial o de gestión. Los gastos se suman al fondo general y se reparten según los porcentajes de producción, incluidos los vinculados a recursos."';
-        JMCAccountingRulesLbl: Label 'Only G/L accounts whose number starts with 6 are considered. Within that group, fixed accounts classified as industrial or management are included. Variable and wholly unclassified accounts are excluded; incomplete fixed/blank-type classifications cause an error. The selected dates apply. Closing entries are excluded. Signed amounts are retained; negative cost amounts or no configured entries cause an error.', Comment = 'ESP="Solo se tienen en cuenta las cuentas contables cuyo número empieza por 6. Dentro de ese grupo se incluyen las cuentas fijas clasificadas como industrial o gestión. Se excluyen las variables y las cuentas sin ambas categorías; las clasificaciones incompletas de tipo fijo o vacío dan error. Se aplican las fechas seleccionadas. Se excluyen asientos de cierre. Se respetan los signos; los importes de coste negativos o la ausencia de movimientos configurados dan error."';
-        JMCResourceRulesLbl: Label 'Fixed personnel: net income-statement G/L entries linked to fixed resources, within the selected dates and only for accounts whose number starts with 6, excluding closing entries. The configured annual deductions are subtracted in full, with a minimum result of zero. Split uses structure percentages. Non-fixed assembly personnel from posted assembly orders is assigned directly to the output product using the same period selection as the assembly output. Only events with status Realizado contribute event personnel costs, grouped under Catering using the event date and saved quantity times unit cost. Fixed and event personnel are allocated over eligible production quantities and included separately in Total Cost and EXWORK.', Comment = 'ESP="Personal fijo: movimientos contables de cuentas de resultados vinculados a recursos fijos, dentro de las fechas seleccionadas y solo para cuentas cuyo número empieza por 6, sin cierres. Se descuentan íntegramente los importes anuales configurados, con un resultado mínimo de cero. Se reparte con los porcentajes de estructura. El personal no fijo de pedidos de ensamblado registrados se asigna directamente al producto de salida usando la misma selección de periodo que la salida de ensamblado. Solo los eventos en estado REALIZADO aportan costes de personal de eventos, agrupados en Catering según la fecha del evento y la cantidad por coste unitario guardados. El personal fijo y de eventos se reparte sobre cantidades de fabricación aptas y se incluye por separado en Total coste y EXWORK."';
-        JMCProductionRulesLbl: Label 'Assembly outputs use the item card default LINEA dimension. Alimentacion uses the posting date; Catering uses the earliest service date on posted invoices for the assembly event, or the event date if no invoice service date exists. Only Catering assemblies linked to an existing event with status Realizado are included. Catering output can be included even if posted after the selected period; available cost adjustments are included. Recalculate all costs after late posting or changes to service dates or event status. Intermediate consumption is deducted when its consuming assembly is included in the period.', Comment = 'ESP="Las salidas de ensamblado usan la dimensión predeterminada LINEA de la ficha del producto. Alimentación usa la fecha de registro; Catering utiliza la primera fecha de servicio de las facturas registradas del evento del ensamblado o la fecha del evento si no hay fecha de servicio en facturas. Solo se incluyen ensamblados de Catering vinculados a un evento existente en estado REALIZADO. Las salidas de Catering pueden incluirse aunque se registren después del periodo seleccionado; se incluyen los ajustes de coste disponibles. Calcule todos los costes de nuevo tras registros tardíos o cambios en fechas de servicio o estado del evento. El consumo intermedio se descuenta cuando el ensamblado que lo consume está incluido en el periodo."';
-        JMCDimensionRulesLbl: Label 'Dimension LINEA is read from the item card default dimension. CATERING and ALIMENTACION are valid values; a missing/blank value or any other value on an item with nonzero output cost causes an error. Business net costs must be nonnegative and their total positive.', Comment = 'ESP="La dimensión LINEA se lee de la dimensión predeterminada en la ficha del producto. CATERING y ALIMENTACION son valores válidos; si un producto con coste de salida distinto de cero no tiene LINEA o tiene otro valor, se produce un error. Los costes por negocio deben ser no negativos y su suma positiva."';
-        JMCProductRulesLbl: Label 'Items with assembly output in the selected period, with one row per item in its base unit. Each item is assigned to Catering or Industry using its default LINEA dimension, not its item number prefix. Blocked items with period output are included.', Comment = 'ESP="Productos con salidas de ensamblado en el periodo indicado, con una línea por producto en su unidad base. Cada producto se asigna a Catering o Alimentación según su dimensión predeterminada LINEA, no por el prefijo del número. Se incluyen productos bloqueados con salidas en el periodo."';
-        JMCSalesRulesLbl: Label 'Item Ledger Entry: Sale, selected posting dates, nonzero base quantity, grouped by item across all sales units. Returns subtract; shipments not yet invoiced are included. Sales revenue is not used.', Comment = 'ESP="Movimiento producto: Venta, fechas de registro indicadas, cantidad base distinta de cero, agrupado por producto para todas las unidades de venta. Las devoluciones restan; incluye envíos pendientes de facturar. No utiliza ingresos de venta."';
-        JMCRecipeRulesLbl: Label 'Current BOM Component for each parent item, Maquila = No. Item components use standard cost and their current unit conversion; resources use unit cost. No historical recipe/date filter or additional general costs. Base unit conversion must be 1; missing components/resources or invalid conversions produce line issues.', Comment = 'ESP="Componente lista materiales actual de cada producto padre, Maquila = No. Los componentes de producto usan coste estándar y su conversión actual; los recursos, coste unitario. Sin filtro histórico de receta/fecha ni costes generales adicionales. La conversión de unidad base debe ser 1; componentes/recursos ausentes o conversiones inválidas generan incidencias."';
-        JMCEligibilityRulesLbl: Label 'Requires existing C01 in recipe version 0, a valid unit, positive recipe cost and positive production quantity. Ineligible lines stay visible without allocation; a business without eligible lines keeps its cost pending. Calculate All Costs reads C01 without applying anything to recipes.', Comment = 'ESP="Requiere C01 existente en versión 0 de receta, unidad válida, receta positiva y cantidad fabricada positiva. Las líneas no aptas siguen visibles sin reparto; un negocio sin aptos conserva su coste pendiente. Calcular todos los costes lee C01 sin aplicar nada a las recetas."';
-        JMCAllocationRulesLbl: Label 'Industrial and management funds are assigned by business share of the net actual assembly output cost base, then allocated to eligible products in proportion to each item''s net actual output cost. A negative net cost for an item is treated as zero. Fixed and event personnel use eligible production quantities; non-fixed assembly personnel is assigned directly to its output product. Amounts are rounded separately to 0.01.', Comment = 'ESP="Los fondos industriales y de gestión se asignan según la proporción del coste real de las salidas de ensamblado de cada negocio y después se reparten entre productos aptos según el coste real de salida de cada uno. Si el coste de un producto es negativo, se considera cero. El personal fijo y de eventos usa las cantidades de fabricación aptas; el personal no fijo de ensamblado se asigna directamente a su producto de salida. Los importes se redondean por separado a 0,01."';
-        JMCUnrestrictedScopeLbl: Label 'Current company. Accounting entries are restricted to G/L accounts whose number starts with 6. The selected dates apply. No additional location, customer, cost center, dimension or invoiced-only filter. No automatic direct-cost deductions or semivariable split. Only model results are replaced.', Comment = 'ESP="Empresa actual. Los movimientos contables se limitan a cuentas cuyo número empieza por 6. Se aplican las fechas seleccionadas. Sin filtros adicionales de almacén, cliente, centro de coste, dimensiones o solo facturados. Sin deducciones automáticas de costes directos ni separación semivariable. Solo se sustituyen resultados del modelo."';
+        JMCAccountingRules: Text;
+        JMCCronusRules: Text;
+        JMCResourceRules: Text;
+        JMCProductionRules: Text;
+        JMCDimensionRules: Text;
+        JMCAllocationRules: Text;
+        JMCPayrollHistoryRulesLbl: Label 'Fixed personnel also includes consolidated payroll history for the selected period, using the same account and resource filters as accounting. History and accounting amounts are added; the same payroll must not be included in both sources.', Comment = 'ESP="El personal fijo incluye también el histórico consolidado de nóminas del periodo seleccionado, con los mismos filtros de cuenta y recurso que la contabilidad. Se suman los importes de ambos orígenes; la misma nómina no debe estar incluida en los dos."';
+        JMCCronusRulesLbl: Label 'Cronus expenses are added separately from accounting expenses. Only fixed expenses in the selected period with a G/L account starting with 6 and belonging to the CATERING or ALIMENTACION business line are included.%1The account must also be classified as an industrial or management cost. These expenses are added to the general fund and distributed using production percentages, including those associated with resources.', Comment = 'ESP="Los gastos de Cronus se añaden aparte de los gastos contables. Solo se tendrán en cuenta los gastos fijos del periodo seleccionado que tengan una cuenta contable que empiece por 6 y pertenezcan a la línea de CATERING o ALIMENTACIÓN.%1Además, la cuenta debe estar clasificada como coste industrial o de gestión. Estos gastos se sumarán al fondo general y se repartirán según los porcentajes de producción, incluyendo los que estén asociados a recursos."';
+        JMCAccountingRulesLbl: Label 'Only G/L accounts starting with 6 are considered. Of these, only fixed accounts classified as industrial or management are included. Variable accounts and accounts without either classification are excluded.%1If a fixed account has an incomplete or blank classification, an error will be shown. The calculation uses the selected dates and excludes closing entries, always respecting the signs of the amounts.%1An error will also be shown if negative costs are detected or there are no configured entries.', Comment = 'ESP="Solo se tienen en cuenta las cuentas contables que empiezan por 6. Dentro de ellas, se incluyen únicamente las cuentas fijas clasificadas como industrial o gestión. Se excluyen las cuentas variables y las que no tienen ninguna de estas clasificaciones.%1Si una cuenta fija tiene una clasificación incompleta o está vacía, se mostrará un error. El cálculo tendrá en cuenta las fechas seleccionadas y excluirá los asientos de cierre, respetando siempre los signos de los importes.%1Si se detectan costes negativos o no existen movimientos configurados, también se mostrará un error."';
+        JMCResourceRulesLbl: Label 'Only Person resources are considered when calculating personnel costs and deductions. Machines are excluded.%1Fixed personnel is calculated from G/L entries associated with fixed resources, within the selected period and relating to G/L accounts. The resulting amount is distributed according to the structure percentages.%1For assembly and event personnel, all Person resources are included regardless of their cost type.%1In assemblies, personnel cost is assigned directly to the resulting item, using the same selected period.%1For events, only those with status REALIZADO or RECHAZADO are considered. Their personnel costs are grouped under Catering and calculated using the event date and the recorded quantities and unit costs. Event assignments with a blank resource code are excluded from the calculation.', Comment = 'ESP="Solo se tienen en cuenta los recursos de tipo Persona para calcular los costes y descuentos de personal. Las máquinas quedan excluidas.%1El personal fijo se calcula a partir de los movimientos contables asociados a recursos fijos, dentro del periodo seleccionado y correspondientes a cuentas contables. El importe resultante se distribuye según los porcentajes de estructura.%1Para el personal de ensamblados y eventos se incluyen todos los recursos de tipo Persona, independientemente de su tipo de coste.%1En los ensamblados, el coste del personal se asigna directamente al producto obtenido, utilizando el mismo periodo seleccionado.%1En los eventos, únicamente se tienen en cuenta los que están en estado REALIZADO y RECHAZADO. Sus costes de personal se agrupan en Catering y se calculan utilizando la fecha del evento y las cantidades y costes unitarios registrados. Las asignaciones de eventos sin código de recurso se excluyen del cálculo."';
+        JMCProductionRulesLbl: Label 'Costs from lines of non-reversed posted assemblies are added. Machine resources are included, but Person resources are excluded.%1Alimentacion: the assembly posting date is used.%1Catering: the earliest invoice service date or the event date is used. Only events with status REALIZADO or RECHAZADO are considered.%1Event machines: machine assignments for events with status REALIZADO or RECHAZADO are also included, provided their date falls within the selected period. Cost is calculated using the recorded quantity and unit cost.', Comment = 'ESP="Se suman los costes de las líneas de los ensamblados registrados que no estén anulados. Se incluyen los recursos de tipo Máquina, pero se excluyen los de tipo Persona.%1Alimentación: se utiliza la fecha de registro del ensamblado.%1Catering: se utiliza la primera fecha de servicio de la factura o la fecha del evento. Solo se tienen en cuenta los eventos en estado REALIZADO y RECHAZADO.%1Máquinas en eventos: también se incluyen las asignaciones de máquinas de los eventos en estado REALIZADO y RECHAZADO, siempre que su fecha esté dentro del periodo seleccionado. El coste se calcula según la cantidad y el coste unitario registrado."';
+        JMCDimensionRulesLbl: Label 'The business is identified by the first two letters of the parent item: CA corresponds to Catering and PT to Alimentacion. Items with other prefixes are excluded.%1If the total amount of a parent item is negative, it is treated as zero.', Comment = 'ESP="El negocio se identifica según las dos primeras letras del producto principal: CA corresponde a Catering y PT a Alimentación. Los productos con otros prefijos quedan excluidos.%1Si el importe total de un producto principal es negativo, se considera como cero."';
+        JMCAllocationRulesLbl: Label 'Production totals already include direct personnel cost, although it is also shown separately to facilitate analysis.%1Fixed personnel is distributed using the resulting percentages.%1Industrial and management cost funds are distributed using each item''s production costs as a reference.', Comment = 'ESP="Los totales de producción ya incluyen el coste del personal directo, aunque este también se muestra por separado para facilitar su análisis.%1El personal fijo se distribuye utilizando los porcentajes obtenidos.%1Por otro lado, los fondos de costes industriales y de gestión se reparten tomando como referencia los costes de producción de cada producto."';
 }

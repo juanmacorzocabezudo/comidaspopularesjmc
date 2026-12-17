@@ -8,7 +8,7 @@ pageextension 53129 "JMC Chart of Accounts" extends "Chart of Accounts"
             {
                 ApplicationArea = All;
                 Visible = true;
-                ToolTip = 'Specifies whether the account cost is fixed or variable.', Comment = 'ESP="Especifica si el coste de la cuenta es fijo o variable."';
+                ToolTip = 'Specifies whether the account cost is fixed, variable or semivariable.', Comment = 'ESP="Especifica si el coste de la cuenta es fijo, variable o semivariable."';
             }
             field("JMC Cost Classification"; Rec."JMC Cost Classification")
             {

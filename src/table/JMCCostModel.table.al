@@ -37,7 +37,7 @@ table 53102 "JMC Cost Model"
             MinValue = 0;
             MaxValue = 100;
             Editable = false;
-            ToolTip = 'Specifies the catering share of actual production cost, calculated from the business line dimension of posted assembly outputs.', Comment = 'ESP="Especifica la proporción de Catering sobre el coste real de producción, calculada a partir de la dimensión de línea de negocio de las salidas de ensamblado registradas."';
+            ToolTip = 'Specifies the Catering share of production and direct personnel costs.', Comment = 'ESP="Indica la proporción de Catering sobre los costes de producción y personal directo."';
 
             trigger OnValidate()
             begin
@@ -51,7 +51,7 @@ table 53102 "JMC Cost Model"
             MinValue = 0;
             MaxValue = 100;
             Editable = false;
-            ToolTip = 'Specifies the industry share of actual production cost, calculated from the business line dimension of posted assembly outputs.', Comment = 'ESP="Especifica la proporción de Alimentación sobre el coste real de producción, calculada a partir de la dimensión de línea de negocio de las salidas de ensamblado registradas."';
+            ToolTip = 'Specifies the Alimentacion share of production and direct personnel costs.', Comment = 'ESP="Indica la proporción de Alimentación sobre los costes de producción y personal directo."';
 
             trigger OnValidate()
             begin
@@ -157,19 +157,18 @@ table 53102 "JMC Cost Model"
             Caption = 'Catering Production Cost', Comment = 'ESP="Coste de producción Catering"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Specifies the net actual cost base of assembly outputs in the period with the item card LINEA dimension = CATERING. Costs consumed by later assembly orders in the period are counted in those later outputs, not again as intermediate output.', Comment = 'ESP="Especifica la base de coste real de las salidas de ensamblado del periodo con dimensión LINEA = CATERING en la ficha del producto. Los costes consumidos por pedidos de ensamblado posteriores del periodo se cuentan en esas salidas posteriores, no otra vez como salida intermedia."';
+            ToolTip = 'Shows Catering production including direct personnel and machine costs from assemblies and eligible events. Direct personnel is also shown separately for analysis and must not be added again.', Comment = 'ESP="Muestra la producción de Catering incluidos el personal directo y las máquinas de ensamblados y eventos válidos. El personal directo se muestra también por separado para su análisis y no debe sumarse de nuevo."';
         }
         field(34; "JMC Industry Production Cost"; Decimal)
         {
             Caption = 'Industry Production Cost', Comment = 'ESP="Coste de producción Alimentación"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Specifies the net actual cost base of assembly outputs in the period with the item card LINEA dimension = ALIMENTACION. Costs consumed by later assembly orders in the period are counted in those later outputs, not again as intermediate output.', Comment = 'ESP="Especifica la base de coste real de las salidas de ensamblado del periodo con dimensión LINEA = ALIMENTACION en la ficha del producto. Los costes consumidos por pedidos de ensamblado posteriores del periodo se cuentan en esas salidas posteriores, no otra vez como salida intermedia."';
+            ToolTip = 'Shows Alimentacion production including direct personnel and machine costs from selected posted assemblies. Direct personnel is also shown separately for analysis and must not be added again.', Comment = 'ESP="Muestra la producción de Alimentación incluidos el personal directo y las máquinas de los ensamblados registrados seleccionados. El personal directo se muestra también por separado para su análisis y no debe sumarse de nuevo."';
         }
         field(35; "JMC Production Dimension"; Code[20])
         {
-            Caption = 'LINEA Dimension', Comment = 'ESP="DIMENSION LINEA"';
-            TableRelation = Dimension.Code;
+            Caption = 'Production Classification', Comment = 'ESP="Clasificación de producción"';
             Editable = false;
         }
         field(36; "JMC Fixed Resource Cost"; Decimal)
@@ -231,6 +230,26 @@ table 53102 "JMC Cost Model"
         {
             Caption = 'Personnel Sources Ready', Comment = 'ESP="Orígenes de personal preparados"';
             Editable = false;
+        }
+        field(45; "JMC Manual Catering Pct."; Decimal)
+        {
+            Caption = 'Manual Catering Structure %', Comment = 'ESP="% estructura Catering manual"';
+            MinValue = 0;
+            MaxValue = 100;
+        }
+        field(46; "JMC Manual Industry Pct."; Decimal)
+        {
+            Caption = 'Manual Industry Structure %', Comment = 'ESP="% estructura Alimentación manual"';
+            MinValue = 0;
+            MaxValue = 100;
+        }
+        field(47; "JMC Has Manual Catering Pct."; Boolean)
+        {
+            Caption = 'Manual Catering % Entered', Comment = 'ESP="% Catering manual informado"';
+        }
+        field(48; "JMC Has Manual Industry Pct."; Boolean)
+        {
+            Caption = 'Manual Industry % Entered', Comment = 'ESP="% Alimentación manual informado"';
         }
     }
 
@@ -330,5 +349,57 @@ table 53102 "JMC Cost Model"
         Validate("JMC Catering Resource Pct.", jmcCateringPct);
         "JMC Calculation Current" := false;
         Modify(true);
+    end;
+
+    procedure SetManualPercentage(jmcCatering: Boolean; jmcText: Text)
+    var
+        jmcPercentage: Decimal;
+        jmcHasPercentage: Boolean;
+        jmcInvalidPctErr: Label 'Enter a percentage between 0 and 100, or leave the field empty.', Comment = 'ESP="Introduzca un porcentaje entre 0 y 100 o deje el campo vacío."';
+    begin
+        jmcText := DelChr(jmcText, '<>', ' ');
+        jmcHasPercentage := jmcText <> '';
+        if jmcHasPercentage then begin
+            if not Evaluate(jmcPercentage, jmcText) then
+                Error(jmcInvalidPctErr);
+            if (jmcPercentage < 0) or (jmcPercentage > 100) then
+                Error(jmcInvalidPctErr);
+        end;
+        if jmcCatering then begin
+            if ("JMC Has Manual Catering Pct." = jmcHasPercentage) and ("JMC Manual Catering Pct." = jmcPercentage) then
+                exit;
+            "JMC Has Manual Catering Pct." := jmcHasPercentage;
+            "JMC Manual Catering Pct." := jmcPercentage;
+        end else begin
+            if ("JMC Has Manual Industry Pct." = jmcHasPercentage) and ("JMC Manual Industry Pct." = jmcPercentage) then
+                exit;
+            "JMC Has Manual Industry Pct." := jmcHasPercentage;
+            "JMC Manual Industry Pct." := jmcPercentage;
+        end;
+        "JMC Calculation Current" := false;
+        Modify(true);
+    end;
+
+    procedure ApplyAllocationPercentages()
+    var
+        jmcManualPairErr: Label 'Enter both manual structure percentages, or leave both empty.', Comment = 'ESP="Introduzca ambos porcentajes de estructura manuales o deje ambos vacíos."';
+        jmcManualSumErr: Label 'The manual structure percentages must add up to 100.', Comment = 'ESP="Los porcentajes de estructura manuales deben sumar 100."';
+    begin
+        if "JMC Has Manual Catering Pct." <> "JMC Has Manual Industry Pct." then
+            Error(jmcManualPairErr);
+        if "JMC Has Manual Catering Pct." then begin
+            if ("JMC Manual Catering Pct." < 0) or ("JMC Manual Catering Pct." > 100) or
+               ("JMC Manual Industry Pct." < 0) or ("JMC Manual Industry Pct." > 100) or
+               ("JMC Manual Catering Pct." + "JMC Manual Industry Pct." <> 100)
+            then
+                Error(jmcManualSumErr);
+            "JMC Catering Resource Pct." := "JMC Manual Catering Pct.";
+            "JMC Industry Resource Pct." := "JMC Manual Industry Pct.";
+        end else begin
+            "JMC Catering Resource Pct." := "JMC Catering Structure Pct.";
+            "JMC Industry Resource Pct." := "JMC Industry Structure Pct.";
+        end;
+        "JMC Catering Allocation" := Round("JMC Total Structure Cost" * "JMC Catering Resource Pct." / 100, 0.01);
+        "JMC Industry Allocation" := Round("JMC Total Structure Cost", 0.01) - "JMC Catering Allocation";
     end;
 }

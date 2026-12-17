@@ -295,18 +295,18 @@ table 53103 "JMC Cost Model Line"
         }
         field(42; "JMC Business Line"; Code[20])
         {
-            Caption = 'LINEA Dimension Value', Comment = 'ESP="Valor dimensión LINEA"';
+            Caption = 'Business Line', Comment = 'ESP="Línea de negocio"';
             DataClassification = CustomerContent;
             Editable = false;
-            ToolTip = 'Stores the LINEA default dimension value from the item card when all costs are calculated.', Comment = 'ESP="Guarda el valor de la dimensión predeterminada LINEA de la ficha del producto al calcular todos los costes."';
+            ToolTip = 'Stores the business determined by the parent item prefix when all costs are calculated.', Comment = 'ESP="Guarda el negocio determinado por el prefijo del producto principal al calcular todos los costes."';
         }
         field(43; "JMC Actual Production Cost Base"; Decimal)
         {
-            Caption = 'Net Actual Output Cost Base', Comment = 'ESP="Base de coste real de salida"';
+            Caption = 'Net Assembly Cost Base', Comment = 'ESP="Base de coste neto de ensamblado"';
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Stores this item''s actual assembly output cost less the cost consumed by later assembly orders in the period. It prevents intermediate products from being counted twice.', Comment = 'ESP="Guarda el coste real de salida de ensamblado de este producto menos el coste consumido por pedidos de ensamblado posteriores del periodo. Evita contar dos veces los productos intermedios."';
+            ToolTip = 'Stores posted assembly line costs for this parent item, including machine resources but excluding person resources. Negative totals per item are treated as zero.', Comment = 'ESP="Guarda los costes de las líneas de ensamblados registrados de este producto principal, incluidos los recursos de tipo máquina pero excluidos los recursos de tipo persona. Los totales negativos por producto se consideran cero."';
         }
         field(44; "JMC Direct Assembly Personnel"; Decimal)
         {
@@ -314,7 +314,7 @@ table 53103 "JMC Cost Model Line"
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Stores non-fixed resource cost from posted assembly orders for this output item.', Comment = 'ESP="Guarda el coste de recursos no fijos de los pedidos de ensamblado registrados para este producto de salida."';
+            ToolTip = 'Stores person resource cost from posted assembly orders for this output item, regardless of resource cost type.', Comment = 'ESP="Guarda el coste de recursos de tipo persona de los pedidos de ensamblado registrados para este producto de salida, con independencia del tipo de coste del recurso."';
         }
         field(45; "JMC Recipe C01 Cost Type"; Enum "JMC Cost Value Type")
         {

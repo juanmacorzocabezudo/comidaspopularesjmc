@@ -723,6 +723,12 @@
           <note from="Developer" annotates="general" priority="2">ESP="Coste de gestión fijo"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Fixed Management Fund - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4267268924 - Field 1300678366 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Personnel Before Deductions</source>
+          <target>Personal fijo antes de descuentos</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Personal fijo antes de descuentos"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Fixed Personnel Gross - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4267268924 - Field 4042435045 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows accounting expenses linked to fixed resources during the calculation period, less the configured annual deductions in full, with a minimum of zero.</source>
           <target>Muestra los gastos contables vinculados a recursos fijos durante el periodo del cálculo, menos los descuentos anuales configurados íntegros, con un mínimo de cero.</target>
@@ -819,6 +825,18 @@
           <note from="Developer" annotates="general" priority="2">ESP="% estructura Alimentación manual"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Manual Industry Pct. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4267268924 - Field 3904880405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Comparison Available</source>
+          <target>Comparación de nóminas disponible</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Comparación de nóminas disponible"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Payroll Comparison Ready - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4267268924 - Field 4058164916 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Personnel Breakdown Available</source>
+          <target>Desglose de personal disponible</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Desglose de personal disponible"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Personnel Breakdown Ready - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4267268924 - Field 3223255341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Personnel Sources Ready</source>
           <target>Orígenes de personal preparados</target>
@@ -890,6 +908,24 @@
           <target>Coste de gestión variable</target>
           <note from="Developer" annotates="general" priority="2">ESP="Coste de gestión variable"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Variable Management Fund - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4267268924 - Field 1655658192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variable Personnel Payroll Cost</source>
+          <target>Coste de nóminas de personal variable</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Coste de nóminas de personal variable"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Variable Payroll Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4267268924 - Field 3642825197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variable Personnel Accounting Cost</source>
+          <target>Personal variable: contabilidad</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Personal variable: contabilidad"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Variable Payroll G_L - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4267268924 - Field 1703175575 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variable Personnel Payroll History</source>
+          <target>Personal variable: histórico de nóminas</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Personal variable: histórico de nóminas"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table JMC Cost Model - Field JMC Variable Payroll History - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 175839514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cost Model Line</source>
@@ -5053,23 +5089,461 @@
           <note from="Developer" annotates="general" priority="2">ESP="Cálculo de estructura"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 455107400 - NamedType 766203377" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate all costs to see the fixed personnel breakdown.</source>
+          <target>Calcule todos los costes para ver el desglose de personal fijo.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Calcule todos los costes para ver el desglose de personal fijo."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - NamedType JMCFixedBreakdownUnavailableLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - NamedType 2427540651" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate all costs to see this comparison.</source>
+          <target>Calcule todos los costes para ver esta comparación.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Calcule todos los costes para ver esta comparación."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - NamedType JMCPayrollUnavailableLbl</note>
+        </trans-unit>
         <trans-unit id="Page 455107400 - Method 716454850 - NamedType 3104285503" size-unit="char" translate="yes" xml:space="preserve">
           <source>Multiple cost models exist. Resolve them before opening the cost model; no data has been changed.</source>
           <target>Existen varios modelos de costes. Resuélvalos antes de abrir el modelo; no se ha modificado ningún dato.</target>
           <note from="Developer" annotates="general" priority="2">ESP="Existen varios modelos de costes. Resuélvalos antes de abrir el modelo; no se ha modificado ningún dato."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Method OnOpenPage - NamedType jmcMultipleModelsErr</note>
         </trans-unit>
-        <trans-unit id="Page 455107400 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>General</source>
-          <target>General</target>
-          <note from="Developer" annotates="general" priority="2">ESP="General"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control General - Property Caption</note>
+        <trans-unit id="Page 455107400 - Control 3721783649 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Personnel Costs</source>
+          <target>Costes fijos de personal</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Costes fijos de personal"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCFixedPersonnelTab - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 455107400 - Control 3371300118 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Enter a description of the structure calculation. This information does not affect the cost model.</source>
-          <target>Escriba una descripción del cálculo de estructura. Esta información no afecta en nada del modelo de costes.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Escriba una descripción del cálculo de estructura. Esta información no afecta en nada del modelo de costes."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Description - Property ToolTip</note>
+        <trans-unit id="Page 455107400 - Control 1756994492 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Applied Personnel Percentages</source>
+          <target>Porcentajes de personal aplicados</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Porcentajes de personal aplicados"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCFixedPersonnel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1456183786 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Catering structure percentage used for fixed personnel cost.</source>
+          <target>Muestra el porcentaje de estructura de Catering utilizado para el coste fijo de personal.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el porcentaje de estructura de Catering utilizado para el coste fijo de personal."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Resource Pct. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2571075135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Industry structure percentage used for fixed personnel cost.</source>
+          <target>Muestra el porcentaje de estructura de Alimentación utilizado para el coste fijo de personal.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el porcentaje de estructura de Alimentación utilizado para el coste fijo de personal."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Resource Pct. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1891217108 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Personnel Cost Allocation</source>
+          <target>Reparto coste fijo personal</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Reparto coste fijo personal"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCFixedPersonnelAllocation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2283952923 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Catering share of fixed personnel cost, excluding direct personnel cost. Select the amount to see its calculation and fixed personnel sources.</source>
+          <target>Muestra la parte de Catering del coste de personal fijo, sin el coste directo. Pulse el importe para ver su cálculo y los orígenes del personal fijo.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra la parte de Catering del coste de personal fijo, sin el coste directo. Pulse el importe para ver su cálculo y los orígenes del personal fijo."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCateringFixedPersonnel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2283952923 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Catering Personnel Cost</source>
+          <target>Coste personal Catering</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Coste personal Catering"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCateringFixedPersonnel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3223568230 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Industry share of fixed personnel cost, excluding direct personnel cost. Select the amount to see its calculation and fixed personnel sources.</source>
+          <target>Muestra la parte de Alimentación del coste de personal fijo, sin el coste directo. Pulse el importe para ver su cálculo y los orígenes del personal fijo.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra la parte de Alimentación del coste de personal fijo, sin el coste directo. Pulse el importe para ver su cálculo y los orígenes del personal fijo."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCIndustryFixedPersonnel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3223568230 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Industry Personnel Cost</source>
+          <target>Coste personal Alimentación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Coste personal Alimentación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCIndustryFixedPersonnel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1198435076 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Personnel Cost</source>
+          <target>Coste de personal fijo</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Coste de personal fijo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCFixedPersonnelCosts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 4042435045 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows accounting expenses associated with fixed resources, excluding closing entries and balance sheet accounts, less the configured annual deductions in full, with a minimum of zero. Select the amount to review its sources.</source>
+          <target>Muestra los gastos contables asociados a recursos fijos, sin movimientos de cierre ni cuentas de balance, menos los descuentos anuales configurados íntegros, con un mínimo de cero. Pulse el importe para consultar sus orígenes.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos contables asociados a recursos fijos, sin movimientos de cierre ni cuentas de balance, menos los descuentos anuales configurados íntegros, con un mínimo de cero. Pulse el importe para consultar sus orígenes."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Fixed Resource Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 4042435045 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Fixed Personnel Cost</source>
+          <target>Total coste fijo personal</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Total coste fijo personal"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Fixed Resource Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1300678366 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the fixed personnel cost before annual deductions in the saved calculation.</source>
+          <target>Muestra el coste de personal fijo antes de descuentos anuales en el cálculo guardado.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el coste de personal fijo antes de descuentos anuales en el cálculo guardado."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Fixed Personnel Gross - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3887494925 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows deductions applied to fixed personnel cost, limited to the available cost. This is the difference between the saved cost before deductions and the final cost.</source>
+          <target>Muestra los descuentos aplicados al coste fijo de personal, limitados al coste disponible. Es la diferencia entre el coste guardado antes de descuentos y el coste final.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los descuentos aplicados al coste fijo de personal, limitados al coste disponible. Es la diferencia entre el coste guardado antes de descuentos y el coste final."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCFixedAppliedDeductions - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3887494925 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Applied Deductions</source>
+          <target>Descuentos aplicados</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Descuentos aplicados"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCFixedAppliedDeductions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 406319439 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate all costs to see the saved fixed personnel cost before deductions and the applied deductions.</source>
+          <target>Calcule todos los costes para ver el coste de personal fijo guardado antes de descuentos y los descuentos aplicados.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Calcule todos los costes para ver el coste de personal fijo guardado antes de descuentos y los descuentos aplicados."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCFixedBreakdownUnavailable - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 406319439 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Personnel Breakdown</source>
+          <target>Desglose de personal fijo</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Desglose de personal fijo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCFixedBreakdownUnavailable - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2421270729 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Personnel Allocation by Activity</source>
+          <target>Reparto de personal por actividad</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Reparto de personal por actividad"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCPersonnelResult - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 4209014504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Catering</source>
+          <target>Catering</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Catering"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCateringResult - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1733841251 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the direct personnel cost included in Catering production.</source>
+          <target>Muestra el coste de personal directo incluido en la producción de Catering.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el coste de personal directo incluido en la producción de Catering."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCateringResultDirect - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1733841251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Direct Personnel</source>
+          <target>Personal directo</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Personal directo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCateringResultDirect - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3214540006 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the fixed personnel cost allocated to Catering.</source>
+          <target>Muestra el coste de personal fijo repartido a Catering.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el coste de personal fijo repartido a Catering."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCateringResultFixed - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3214540006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Personnel</source>
+          <target>Personal fijo</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Personal fijo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCateringResultFixed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2145443730 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows direct plus fixed personnel for Catering. Some amounts may still be pending allocation to products.</source>
+          <target>Muestra el personal directo más el fijo de Catering. Puede haber importes pendientes de reparto a productos.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el personal directo más el fijo de Catering. Puede haber importes pendientes de reparto a productos."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCateringResultTotal - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2145443730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Personnel</source>
+          <target>Total personal</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Total personal"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCateringResultTotal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3043088593 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Industry</source>
+          <target>Alimentación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Alimentación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCIndustryResult - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1598796062 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the direct personnel cost included in Industry production.</source>
+          <target>Muestra el coste de personal directo incluido en la producción de Alimentación.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el coste de personal directo incluido en la producción de Alimentación."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCIndustryResultDirect - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1598796062 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Direct Personnel</source>
+          <target>Personal directo</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Personal directo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCIndustryResultDirect - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 972193091 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the fixed personnel cost allocated to Industry.</source>
+          <target>Muestra el coste de personal fijo repartido a Alimentación.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el coste de personal fijo repartido a Alimentación."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCIndustryResultFixed - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 972193091 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Personnel</source>
+          <target>Personal fijo</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Personal fijo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCIndustryResultFixed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3688912975 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows direct plus fixed personnel for Industry. Some amounts may still be pending allocation to products.</source>
+          <target>Muestra el personal directo más el fijo de Alimentación. Puede haber importes pendientes de reparto a productos.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el personal directo más el fijo de Alimentación. Puede haber importes pendientes de reparto a productos."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCIndustryResultTotal - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3688912975 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Personnel</source>
+          <target>Total personal</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Total personal"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCIndustryResultTotal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1675986966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Personnel Cost Summary</source>
+          <target>Resumen de costes de personal</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Resumen de costes de personal"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCPersonnelSummary - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2841083846 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows variable payroll expenses plus fixed personnel expenses after deductions. This accounting comparison is not the personnel cost allocated to activities.</source>
+          <target>Muestra los gastos de nóminas variables más los gastos de personal fijo tras descuentos. Esta comparación contable no es el coste de personal repartido entre actividades.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos de nóminas variables más los gastos de personal fijo tras descuentos. Esta comparación contable no es el coste de personal repartido entre actividades."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCSummaryPersonnel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2841083846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variable and Fixed Personnel Expenses</source>
+          <target>Gastos de personal variable y fijo</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Gastos de personal variable y fijo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCSummaryPersonnel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3215076522 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows variable person resource expenses from accounting and payroll history. Other qualifying accounting expenses may also be included.</source>
+          <target>Muestra los gastos de recursos persona variables de contabilidad y del histórico de nóminas. Puede incluir otros gastos contables que cumplan los filtros.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos de recursos persona variables de contabilidad y del histórico de nóminas. Puede incluir otros gastos contables que cumplan los filtros."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCSummaryVariable - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3215076522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variable Personnel Payroll Cost</source>
+          <target>Coste de nóminas de personal variable</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Coste de nóminas de personal variable"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCSummaryVariable - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1585221322 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows fixed personnel expenses after the configured deductions.</source>
+          <target>Muestra los gastos de personal fijo después de los descuentos configurados.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos de personal fijo después de los descuentos configurados."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCSummaryFixed - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1585221322 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Fixed Personnel Cost</source>
+          <target>Total coste fijo personal</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Total coste fijo personal"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCSummaryFixed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 647418462 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate all costs to obtain the payroll comparison for the selected period.</source>
+          <target>Calcule todos los costes para obtener la comparación con nóminas del periodo seleccionado.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Calcule todos los costes para obtener la comparación con nóminas del periodo seleccionado."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCSummaryUnavailable - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 647418462 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Comparison</source>
+          <target>Comparación con nóminas</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Comparación con nóminas"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCSummaryUnavailable - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1827992359 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allocation Basis: Production Costs</source>
+          <target>Base de reparto: costes de producción</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Base de reparto: costes de producción"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCProductionBasis - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3161233913 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculated Structure Percentages</source>
+          <target>Porcentajes de estructura calculados</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Porcentajes de estructura calculados"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCalculatedPercentages - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1234531651 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Catering share of total production costs, which already include direct personnel. Fixed personnel is allocated afterwards.</source>
+          <target>Muestra la proporción de Catering sobre los costes totales de producción, que ya incluyen el personal directo. El personal fijo se reparte después.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra la proporción de Catering sobre los costes totales de producción, que ya incluyen el personal directo. El personal fijo se reparte después."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Structure Pct. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2460935446 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Alimentacion share of total production costs, which already include direct personnel. It is the percentage remaining after Catering.</source>
+          <target>Muestra la proporción de Alimentación sobre los costes totales de producción, que ya incluyen el personal directo. Es el porcentaje restante después de Catering.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra la proporción de Alimentación sobre los costes totales de producción, que ya incluyen el personal directo. Es el porcentaje restante después de Catering."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Structure Pct. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3849448687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manual Structure Percentages</source>
+          <target>Porcentajes de estructura manuales</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Porcentajes de estructura manuales"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCManualPercentages - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 4143795708 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter a manual percentage or leave it empty. Recalculate costs to apply both manual percentages.</source>
+          <target>Introduzca un porcentaje manual o déjelo vacío. Recalcule los costes para aplicar ambos porcentajes manuales.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Introduzca un porcentaje manual o déjelo vacío. Recalcule los costes para aplicar ambos porcentajes manuales."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCManualCateringPct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 4143795708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manual Catering Structure %</source>
+          <target>% estructura Catering manual</target>
+          <note from="Developer" annotates="general" priority="2">ESP="% estructura Catering manual"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCManualCateringPct - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3078644829 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter a manual percentage or leave it empty. Recalculate costs to apply both manual percentages.</source>
+          <target>Introduzca un porcentaje manual o déjelo vacío. Recalcule los costes para aplicar ambos porcentajes manuales.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Introduzca un porcentaje manual o déjelo vacío. Recalcule los costes para aplicar ambos porcentajes manuales."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCManualIndustryPct - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3078644829 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manual Industry Structure %</source>
+          <target>% estructura Alimentación manual</target>
+          <note from="Developer" annotates="general" priority="2">ESP="% estructura Alimentación manual"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCManualIndustryPct - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3644898451 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Structure Allocation</source>
+          <target>Reparto de estructura</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Reparto de estructura"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCStructureAllocation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2025634367 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the structure expenses assigned to Catering according to its share of production and direct personnel costs, distributed among eligible items according to their production cost bases.</source>
+          <target>Muestra los gastos de estructura asignados a Catering según su proporción de los costes de producción y personal directo, repartidos entre los productos aptos según sus bases de coste de producción.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos de estructura asignados a Catering según su proporción de los costes de producción y personal directo, repartidos entre los productos aptos según sus bases de coste de producción."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Allocation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 135606738 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the structure expenses assigned to Alimentacion according to its share of production and direct personnel costs, distributed among eligible items according to their production cost bases.</source>
+          <target>Muestra los gastos de estructura asignados a Alimentación según su proporción de los costes de producción y personal directo, repartidos entre los productos aptos según sus bases de coste de producción.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos de estructura asignados a Alimentación según su proporción de los costes de producción y personal directo, repartidos entre los productos aptos según sus bases de coste de producción."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Allocation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1639142500 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the fixed industrial and management expenses included in the last calculation. Variable expenses and recipe cost are excluded. Select the amount to see its saved breakdown.</source>
+          <target>Muestra la suma de los gastos fijos industriales y de gestión incluidos en el último cálculo. No incluye gastos variables ni el coste de receta. Pulse el importe para ver su desglose guardado.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra la suma de los gastos fijos industriales y de gestión incluidos en el último cálculo. No incluye gastos variables ni el coste de receta. Pulse el importe para ver su desglose guardado."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Total Structure Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1943560475 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production Expenses</source>
+          <target>Gastos de producción</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Gastos de producción"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCAssemblyExpenses - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2232789039 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows Catering production including direct personnel and machine costs from assemblies and eligible events. Direct personnel is also shown separately for analysis and must not be added again.</source>
+          <target>Muestra la producción de Catering incluidos el personal directo y las máquinas de ensamblados y eventos válidos. El personal directo se muestra también por separado para su análisis y no debe sumarse de nuevo.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra la producción de Catering incluidos el personal directo y las máquinas de ensamblados y eventos válidos. El personal directo se muestra también por separado para su análisis y no debe sumarse de nuevo."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Production Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1662116010 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows Alimentacion production including direct personnel and machine costs from selected posted assemblies. Direct personnel is also shown separately for analysis and must not be added again.</source>
+          <target>Muestra la producción de Alimentación incluidos el personal directo y las máquinas de los ensamblados registrados seleccionados. El personal directo se muestra también por separado para su análisis y no debe sumarse de nuevo.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra la producción de Alimentación incluidos el personal directo y las máquinas de los ensamblados registrados seleccionados. El personal directo se muestra también por separado para su análisis y no debe sumarse de nuevo."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Production Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2564792186 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the sum of Catering and Industry production costs.</source>
+          <target>Muestra la suma de los costes de producción de Catering y Alimentación.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra la suma de los costes de producción de Catering y Alimentación."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Total Production Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2564792186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Production Cost</source>
+          <target>Coste de producción total</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Coste de producción total"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Total Production Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2539523777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variable Personnel Costs</source>
+          <target>Costes variables de personal</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Costes variables de personal"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCVariablePersonnelTab - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3214952853 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Direct Personnel Cost</source>
+          <target>Coste directo de personal</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Coste directo de personal"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCDirectPersonnel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3465408382 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows person resource costs from selected posted assemblies whose parent item starts with CA and from eligible event assignments, regardless of resource cost type.</source>
+          <target>Muestra los costes de recursos de tipo persona de los ensamblados registrados seleccionados cuyo producto principal empieza por CA y de las asignaciones a eventos válidos, con independencia del tipo de coste del recurso.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los costes de recursos de tipo persona de los ensamblados registrados seleccionados cuyo producto principal empieza por CA y de las asignaciones a eventos válidos, con independencia del tipo de coste del recurso."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Direct Personnel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2770993659 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows person resource costs from selected posted assemblies whose parent item starts with PT, regardless of resource cost type.</source>
+          <target>Muestra los costes de recursos de tipo persona de los ensamblados registrados seleccionados cuyo producto principal empieza por PT, con independencia del tipo de coste del recurso.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los costes de recursos de tipo persona de los ensamblados registrados seleccionados cuyo producto principal empieza por PT, con independencia del tipo de coste del recurso."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Direct Personnel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 2967320901 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variable Payroll Comparison</source>
+          <target>Comparación de nóminas variables</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Comparación de nóminas variables"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCVariableComparison - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1143917529 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate all costs to obtain the payroll comparison for the selected period.</source>
+          <target>Calcule todos los costes para obtener la comparación con nóminas del periodo seleccionado.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Calcule todos los costes para obtener la comparación con nóminas del periodo seleccionado."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCComparisonUnavailable - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1143917529 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll Comparison</source>
+          <target>Comparación con nóminas</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Comparación con nóminas"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCComparisonUnavailable - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1655658192 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows signed G/L and payroll history amounts for variable person resources, using the saved period and account filter. Other qualifying accounting expenses may also be included.</source>
+          <target>Muestra los importes con signo de contabilidad y del histórico de nóminas de recursos persona variables, con el periodo y filtro de cuentas guardados. Puede incluir otros gastos contables que cumplan esos filtros.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los importes con signo de contabilidad y del histórico de nóminas de recursos persona variables, con el periodo y filtro de cuentas guardados. Puede incluir otros gastos contables que cumplan esos filtros."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Variable Payroll Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1807153450 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows variable personnel payroll cost minus total direct personnel cost. The amounts cover different resource cost types and sources, so a difference does not necessarily mean an error.</source>
+          <target>Muestra el coste de nóminas de personal variable menos el coste directo total. Los importes incluyen distintos tipos de coste y orígenes, por lo que una diferencia no implica necesariamente un error.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el coste de nóminas de personal variable menos el coste directo total. Los importes incluyen distintos tipos de coste y orígenes, por lo que una diferencia no implica necesariamente un error."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCPayrollDifference - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1807153450 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payroll and Direct Cost Difference</source>
+          <target>Diferencia entre nóminas y coste directo</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Diferencia entre nóminas y coste directo"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCPayrollDifference - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1145928923 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the total direct personnel cost from selected assemblies and eligible events, including people of any cost type.</source>
+          <target>Muestra el coste directo total de personal de los ensamblados seleccionados y eventos válidos, incluidas las personas de cualquier tipo de coste.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra el coste directo total de personal de los ensamblados seleccionados y eventos válidos, incluidas las personas de cualquier tipo de coste."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCTotalDirectPersonnel - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1145928923 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Direct Personnel Cost</source>
+          <target>Coste directo de personal total</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Coste directo de personal total"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCTotalDirectPersonnel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 3642825197 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows signed G/L expenses for variable person resources using the saved period and account filter. This can include expenses other than payroll.</source>
+          <target>Muestra los gastos contables con signo de recursos persona variables, con el periodo y filtro de cuentas guardados. Puede incluir gastos distintos de nóminas.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos contables con signo de recursos persona variables, con el periodo y filtro de cuentas guardados. Puede incluir gastos distintos de nóminas."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Variable Payroll G_L - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 455107400 - Control 1703175575 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows signed payroll history expenses for variable person resources using the saved period and account filter.</source>
+          <target>Muestra los gastos con signo del histórico de nóminas de recursos persona variables, con el periodo y filtro de cuentas guardados.</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos con signo del histórico de nóminas de recursos persona variables, con el periodo y filtro de cuentas guardados."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Variable Payroll History - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Control 3317890405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Comparative Calculation</source>
@@ -5155,185 +5629,11 @@
           <note from="Developer" annotates="general" priority="2">ESP="Este campo oculto se conserva por compatibilidad con resultados anteriores. Los nuevos cálculos lo dejan a cero porque no se reparten gastos de gestión variables."</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Variable Management Fund - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 455107400 - Control 3287605523 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Personnel Costs</source>
-          <target>Costes de personal</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Costes de personal"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control PersonnelCost - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 3214952853 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Direct Personnel Cost</source>
-          <target>Coste directo de personal</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Coste directo de personal"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCDirectPersonnel - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 3465408382 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows person resource costs from selected posted assemblies whose parent item starts with CA and from eligible event assignments, regardless of resource cost type.</source>
-          <target>Muestra los costes de recursos de tipo persona de los ensamblados registrados seleccionados cuyo producto principal empieza por CA y de las asignaciones a eventos válidos, con independencia del tipo de coste del recurso.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra los costes de recursos de tipo persona de los ensamblados registrados seleccionados cuyo producto principal empieza por CA y de las asignaciones a eventos válidos, con independencia del tipo de coste del recurso."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Direct Personnel - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 2770993659 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows person resource costs from selected posted assemblies whose parent item starts with PT, regardless of resource cost type.</source>
-          <target>Muestra los costes de recursos de tipo persona de los ensamblados registrados seleccionados cuyo producto principal empieza por PT, con independencia del tipo de coste del recurso.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra los costes de recursos de tipo persona de los ensamblados registrados seleccionados cuyo producto principal empieza por PT, con independencia del tipo de coste del recurso."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Direct Personnel - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 1456183786 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the Catering structure percentage used for fixed personnel cost.</source>
-          <target>Muestra el porcentaje de estructura de Catering utilizado para el coste fijo de personal.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra el porcentaje de estructura de Catering utilizado para el coste fijo de personal."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Resource Pct. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 4042435045 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows accounting expenses associated with fixed resources, excluding closing entries and balance sheet accounts, less the configured annual deductions in full, with a minimum of zero. Select the amount to review its sources.</source>
-          <target>Muestra los gastos contables asociados a recursos fijos, sin movimientos de cierre ni cuentas de balance, menos los descuentos anuales configurados íntegros, con un mínimo de cero. Pulse el importe para consultar sus orígenes.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos contables asociados a recursos fijos, sin movimientos de cierre ni cuentas de balance, menos los descuentos anuales configurados íntegros, con un mínimo de cero. Pulse el importe para consultar sus orígenes."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Fixed Resource Cost - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 4042435045 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Total Fixed Personnel Cost</source>
-          <target>Total coste fijo personal</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Total coste fijo personal"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Fixed Resource Cost - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 2571075135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the Industry structure percentage used for fixed personnel cost.</source>
-          <target>Muestra el porcentaje de estructura de Alimentación utilizado para el coste fijo de personal.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra el porcentaje de estructura de Alimentación utilizado para el coste fijo de personal."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Resource Pct. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 1891217108 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Fixed Personnel Cost Allocation</source>
-          <target>Reparto coste fijo personal</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Reparto coste fijo personal"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCFixedPersonnelAllocation - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 2283952923 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the Catering share of fixed personnel cost, excluding direct personnel cost. Select the amount to see its calculation and fixed personnel sources.</source>
-          <target>Muestra la parte de Catering del coste de personal fijo, sin el coste directo. Pulse el importe para ver su cálculo y los orígenes del personal fijo.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra la parte de Catering del coste de personal fijo, sin el coste directo. Pulse el importe para ver su cálculo y los orígenes del personal fijo."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCateringFixedPersonnel - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 2283952923 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Catering Personnel Cost</source>
-          <target>Coste personal Catering</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Coste personal Catering"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCCateringFixedPersonnel - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 3223568230 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the Industry share of fixed personnel cost, excluding direct personnel cost. Select the amount to see its calculation and fixed personnel sources.</source>
-          <target>Muestra la parte de Alimentación del coste de personal fijo, sin el coste directo. Pulse el importe para ver su cálculo y los orígenes del personal fijo.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra la parte de Alimentación del coste de personal fijo, sin el coste directo. Pulse el importe para ver su cálculo y los orígenes del personal fijo."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCIndustryFixedPersonnel - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 3223568230 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Industry Personnel Cost</source>
-          <target>Coste personal Alimentación</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Coste personal Alimentación"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCIndustryFixedPersonnel - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 455107400 - Control 2039904471 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculation Against Products</source>
           <target>Cálculo contra productos</target>
           <note from="Developer" annotates="general" priority="2">ESP="Cálculo contra productos"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control SalesLines - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 2369427383 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Structure Allocation</source>
-          <target>Reparto de estructura</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Reparto de estructura"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control Structure - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 1181343548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Allocation</source>
-          <target>Reparto</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Reparto"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control Allocation - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 2025634367 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the structure expenses assigned to Catering according to its share of production and direct personnel costs, distributed among eligible items according to their production cost bases.</source>
-          <target>Muestra los gastos de estructura asignados a Catering según su proporción de los costes de producción y personal directo, repartidos entre los productos aptos según sus bases de coste de producción.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos de estructura asignados a Catering según su proporción de los costes de producción y personal directo, repartidos entre los productos aptos según sus bases de coste de producción."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Allocation - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 1234531651 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the Catering share of total production costs, which already include direct personnel. Fixed personnel is allocated afterwards.</source>
-          <target>Muestra la proporción de Catering sobre los costes totales de producción, que ya incluyen el personal directo. El personal fijo se reparte después.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra la proporción de Catering sobre los costes totales de producción, que ya incluyen el personal directo. El personal fijo se reparte después."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Structure Pct. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 135606738 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the structure expenses assigned to Alimentacion according to its share of production and direct personnel costs, distributed among eligible items according to their production cost bases.</source>
-          <target>Muestra los gastos de estructura asignados a Alimentación según su proporción de los costes de producción y personal directo, repartidos entre los productos aptos según sus bases de coste de producción.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra los gastos de estructura asignados a Alimentación según su proporción de los costes de producción y personal directo, repartidos entre los productos aptos según sus bases de coste de producción."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Allocation - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 2460935446 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the Alimentacion share of total production costs, which already include direct personnel. It is the percentage remaining after Catering.</source>
-          <target>Muestra la proporción de Alimentación sobre los costes totales de producción, que ya incluyen el personal directo. Es el porcentaje restante después de Catering.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra la proporción de Alimentación sobre los costes totales de producción, que ya incluyen el personal directo. Es el porcentaje restante después de Catering."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Structure Pct. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 4143795708 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Enter a manual percentage or leave it empty. Recalculate costs to apply both manual percentages.</source>
-          <target>Introduzca un porcentaje manual o déjelo vacío. Recalcule los costes para aplicar ambos porcentajes manuales.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Introduzca un porcentaje manual o déjelo vacío. Recalcule los costes para aplicar ambos porcentajes manuales."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCManualCateringPct - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 4143795708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Manual Catering Structure %</source>
-          <target>% estructura Catering manual</target>
-          <note from="Developer" annotates="general" priority="2">ESP="% estructura Catering manual"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCManualCateringPct - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 3078644829 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Enter a manual percentage or leave it empty. Recalculate costs to apply both manual percentages.</source>
-          <target>Introduzca un porcentaje manual o déjelo vacío. Recalcule los costes para aplicar ambos porcentajes manuales.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Introduzca un porcentaje manual o déjelo vacío. Recalcule los costes para aplicar ambos porcentajes manuales."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCManualIndustryPct - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 3078644829 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Manual Industry Structure %</source>
-          <target>% estructura Alimentación manual</target>
-          <note from="Developer" annotates="general" priority="2">ESP="% estructura Alimentación manual"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCManualIndustryPct - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 1639142500 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the fixed industrial and management expenses included in the last calculation. Variable expenses and recipe cost are excluded. Select the amount to see its saved breakdown.</source>
-          <target>Muestra la suma de los gastos fijos industriales y de gestión incluidos en el último cálculo. No incluye gastos variables ni el coste de receta. Pulse el importe para ver su desglose guardado.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra la suma de los gastos fijos industriales y de gestión incluidos en el último cálculo. No incluye gastos variables ni el coste de receta. Pulse el importe para ver su desglose guardado."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Total Structure Cost - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 1943560475 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Production Expenses</source>
-          <target>Gastos de producción</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Gastos de producción"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMCAssemblyExpenses - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 2232789039 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows Catering production including direct personnel and machine costs from assemblies and eligible events. Direct personnel is also shown separately for analysis and must not be added again.</source>
-          <target>Muestra la producción de Catering incluidos el personal directo y las máquinas de ensamblados y eventos válidos. El personal directo se muestra también por separado para su análisis y no debe sumarse de nuevo.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra la producción de Catering incluidos el personal directo y las máquinas de ensamblados y eventos válidos. El personal directo se muestra también por separado para su análisis y no debe sumarse de nuevo."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Catering Production Cost - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 1662116010 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows Alimentacion production including direct personnel and machine costs from selected posted assemblies. Direct personnel is also shown separately for analysis and must not be added again.</source>
-          <target>Muestra la producción de Alimentación incluidos el personal directo y las máquinas de los ensamblados registrados seleccionados. El personal directo se muestra también por separado para su análisis y no debe sumarse de nuevo.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra la producción de Alimentación incluidos el personal directo y las máquinas de los ensamblados registrados seleccionados. El personal directo se muestra también por separado para su análisis y no debe sumarse de nuevo."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Industry Production Cost - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 2564792186 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the sum of Catering and Industry production costs.</source>
-          <target>Muestra la suma de los costes de producción de Catering y Alimentación.</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Muestra la suma de los costes de producción de Catering y Alimentación."</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Total Production Cost - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 455107400 - Control 2564792186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Total Production Cost</source>
-          <target>Coste de producción total</target>
-          <note from="Developer" annotates="general" priority="2">ESP="Coste de producción total"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Cost Model Card - Control JMC Total Production Cost - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 455107400 - Action 937455063 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculates accounting costs and the allocation against products for review, replacing model results only. It does not apply costs outside the model.</source>

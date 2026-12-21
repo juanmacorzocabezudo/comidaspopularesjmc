@@ -322,6 +322,7 @@ codeunit 53104 "JMC Cost Model Calculation"
         jmcResource: Record Resource;
         jmcDeduction: Record "JMC Personnel Deduction";
         jmcFixed: Decimal;
+        jmcVariablePayroll: array[2] of Decimal;
         jmcDeductionTotal: Decimal;
         jmcDirect: array[2] of Decimal;
         jmcNegativeCostErr: Label 'Net personnel cost is negative for %1 (%2). Review the source expenses and period.', Comment = 'ESP="El coste de personal es negativo para %1 (%2). Revise los gastos de origen y el periodo."';
@@ -344,7 +345,9 @@ codeunit 53104 "JMC Cost Model Calculation"
                         if jmcResource."JMC Cost Type" = jmcResource."JMC Cost Type"::Fixed then begin
                             jmcFixed += jmcEntry.Amount;
                             JMCDetail.AddPersonnelSource(Database::"G/L Entry", jmcEntry."Entry No.", jmcEntry."Posting Date", jmcEntry."Document No.", jmcResource."No.", jmcEntry.Description, '', jmcEntry.Amount, 0, jmcEntry."Posting Date");
-                        end;
+                        end else
+                            if jmcResource."JMC Cost Type" = jmcResource."JMC Cost Type"::Variable then
+                                jmcVariablePayroll[1] += jmcEntry.Amount;
                     end;
                 end;
             until jmcEntry.Next() = 0;
@@ -364,7 +367,9 @@ codeunit 53104 "JMC Cost Model Calculation"
                         if jmcResource."JMC Cost Type" = jmcResource."JMC Cost Type"::Fixed then begin
                             jmcFixed += jmcPayrollHistory."JMC Amount";
                             JMCDetail.AddPayrollHistory(jmcPayrollHistory);
-                        end;
+                        end else
+                            if jmcResource."JMC Cost Type" = jmcResource."JMC Cost Type"::Variable then
+                                jmcVariablePayroll[2] += jmcPayrollHistory."JMC Amount";
                     end;
                 end;
             until jmcPayrollHistory.Next() = 0;
@@ -377,6 +382,8 @@ codeunit 53104 "JMC Cost Model Calculation"
             Error(jmcNegativeCostErr, 'CATERING', jmcDirect[1]);
         if jmcDirect[2] < 0 then
             Error(jmcNegativeCostErr, 'ALIMENTACION', jmcDirect[2]);
+        jmcCostModel."JMC Fixed Personnel Gross" := RoundAmount(jmcFixed);
+        jmcCostModel."JMC Personnel Breakdown Ready" := true;
         jmcDeduction.SetRange("JMC Model Code", jmcCostModel."JMC Code");
         if jmcDeduction.FindSet() then
             repeat
@@ -398,6 +405,10 @@ codeunit 53104 "JMC Cost Model Calculation"
             jmcFixed := 0;
         end;
         jmcCostModel."JMC Fixed Resource Cost" := RoundAmount(jmcFixed);
+        jmcCostModel."JMC Variable Payroll G_L" := jmcVariablePayroll[1];
+        jmcCostModel."JMC Variable Payroll History" := jmcVariablePayroll[2];
+        jmcCostModel."JMC Variable Payroll Cost" := RoundAmount(jmcVariablePayroll[1] + jmcVariablePayroll[2]);
+        jmcCostModel."JMC Payroll Comparison Ready" := true;
         jmcCostModel."JMC Catering Direct Personnel" := RoundAmount(jmcDirect[1]);
         jmcCostModel."JMC Industry Direct Personnel" := RoundAmount(jmcDirect[2]);
         jmcCostModel."JMC Catering Production Cost" += jmcCostModel."JMC Catering Direct Personnel";

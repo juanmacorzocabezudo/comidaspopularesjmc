@@ -251,6 +251,40 @@ table 53102 "JMC Cost Model"
         {
             Caption = 'Manual Industry % Entered', Comment = 'ESP="% Alimentación manual informado"';
         }
+        field(49; "JMC Variable Payroll Cost"; Decimal)
+        {
+            Caption = 'Variable Personnel Payroll Cost', Comment = 'ESP="Coste de nóminas de personal variable"';
+            DecimalPlaces = 2 : 2;
+            Editable = false;
+        }
+        field(50; "JMC Payroll Comparison Ready"; Boolean)
+        {
+            Caption = 'Payroll Comparison Available', Comment = 'ESP="Comparación de nóminas disponible"';
+            Editable = false;
+        }
+        field(51; "JMC Fixed Personnel Gross"; Decimal)
+        {
+            Caption = 'Fixed Personnel Before Deductions', Comment = 'ESP="Personal fijo antes de descuentos"';
+            DecimalPlaces = 2 : 2;
+            Editable = false;
+        }
+        field(52; "JMC Personnel Breakdown Ready"; Boolean)
+        {
+            Caption = 'Personnel Breakdown Available', Comment = 'ESP="Desglose de personal disponible"';
+            Editable = false;
+        }
+        field(53; "JMC Variable Payroll G_L"; Decimal)
+        {
+            Caption = 'Variable Personnel Accounting Cost', Comment = 'ESP="Personal variable: contabilidad"';
+            DecimalPlaces = 2 : 5;
+            Editable = false;
+        }
+        field(54; "JMC Variable Payroll History"; Decimal)
+        {
+            Caption = 'Variable Personnel Payroll History', Comment = 'ESP="Personal variable: histórico de nóminas"';
+            DecimalPlaces = 2 : 5;
+            Editable = false;
+        }
     }
 
     keys

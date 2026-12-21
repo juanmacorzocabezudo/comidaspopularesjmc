@@ -99,17 +99,29 @@ page 53114 "JMC Eventos API"
                 {
                     Caption = 'Total Amount Including VAT', Comment = 'ESP="Importe Total IVA Incluido"';
                 }
-                field(provincia; Rec.Provincia)
+                field(direccionEvento; Rec."Direccion 2")
                 {
-                    Caption = 'County', Comment = 'ESP="Provincia"';
+                    Caption = 'Event Address', Comment = 'ESP="Dirección Evento"';
                 }
-                field(poblacion; Rec.Poblacion)
+                field(provincia; Rec."Provincia 2")
                 {
-                    Caption = 'City', Comment = 'ESP="Población"';
+                    Caption = 'Event County', Comment = 'ESP="Provincia Evento"';
                 }
-                field(codigoPostal; Rec."Codigo Postal")
+                field(poblacion; Rec."Poblacion 2")
                 {
-                    Caption = 'Post Code', Comment = 'ESP="Código Postal"';
+                    Caption = 'Event City', Comment = 'ESP="Población Evento"';
+                }
+                field(codigoPostal; Rec."Codigo Postal 2")
+                {
+                    Caption = 'Event Post Code', Comment = 'ESP="Código Postal Evento"';
+                }
+                field(contratado; Rec.Contratado)
+                {
+                    Caption = 'Contracted', Comment = 'ESP="Contratado"';
+                }
+                field(importeRechazado; Rec."Importe Rechazado")
+                {
+                    Caption = 'Rejected Amount', Comment = 'ESP="Importe Rechazado"';
                 }
                 field(tipoEvento; Rec."Tipo Evento")
                 {

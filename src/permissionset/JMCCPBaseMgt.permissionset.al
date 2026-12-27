@@ -39,13 +39,8 @@ permissionset 53100 "JMC CP BASE MGT"
         tabledata "Price List Line" = RIMD,
 
         // Tablas JMC personalizadas
-        tabledata "JMC Cost Model" = RIMD,
-        tabledata "JMC Cost Model Line" = RIMD,
-        tabledata "JMC C01 Cost History" = RIM,
-        tabledata "JMC Cost Priority Factor" = RIMD,
-        tabledata "JMC Cost Calculation Detail" = Rimd,
-        tabledata "JMC Personnel Deduction" = RIMD,
-        tabledata "JMC Payroll History Entry" = R,
+        tabledata "JMC Cost Model" = rm,
+        tabledata "JMC C01 Cost History" = rm,
         tabledata "JMC Resource Department" = RIM,
         tabledata "Item Unit of Measure" = R,
         tabledata "General Ledger Setup" = R,
@@ -91,17 +86,6 @@ permissionset 53100 "JMC CP BASE MGT"
         page "Posted Assembly Order" = X,
 
         // Páginas JMC personalizadas
-        page "JMC Cost Model Card" = X,
-        page "JMC Resource Cost Distribution" = X,
-        page "JMC Cost Model Lines" = X,
-        page "JMC C01 Cost History" = X,
-        page "JMC Cost Priority Factors" = X,
-        page "JMC Cost Model Simulator" = X,
-        page "JMC Cost Simulation Lookup" = X,
-        page "JMC Cost Calculation Detail" = X,
-        page "JMC Cost Detail Analysis" = X,
-        page "JMC Personnel Deductions" = X,
-        page "JMC Payroll History Entries" = X,
         page "JMC Resource Departments" = X,
         page "JMC Purchase Order Methods" = X,
         page "JMC Purchase Order Reasons" = X,
@@ -140,7 +124,6 @@ permissionset 53100 "JMC CP BASE MGT"
         report "JMC Seed Resource Cost Types" = X,
         report "JMC Seed Item Business Line" = X,
         report "JMC Set Direct Res. Variable" = X,
-        report "JMC Calculate Model Costs" = X,
         report "JMC Delete Archived Events" = X,
         report "JMC Import G/L Cost Categories" = X,
         report "JMC Import Resource Details" = X,
@@ -156,10 +139,7 @@ permissionset 53100 "JMC CP BASE MGT"
 
         // Codeunits necesarios
         codeunit "JMC Events" = X,
-        codeunit "JMC Cost Model Calculation" = X,
-        codeunit "JMC Structure Recipe Costs" = X,
         codeunit "JMC C01 Cost History Events" = X,
-        codeunit "JMC Cost Calculation Detail" = X,
         codeunit AlxiaAssemblyInfoManagement = X,
         codeunit "JMC Item Class. Subscribers" = X,
         codeunit "JMC Oper. Rec. Jnl. Mgt" = X,

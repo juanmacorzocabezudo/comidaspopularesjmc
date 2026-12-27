@@ -2,6 +2,7 @@ table 53102 "JMC Cost Model"
 {
     Caption = 'Structure Calculation', Comment = 'ESP="Cálculo de estructura"';
     DataClassification = CustomerContent;
+    Permissions = tabledata "JMC Cost Calculation Detail" = R;
     LookupPageId = "JMC Cost Model Card";
     DrillDownPageId = "JMC Cost Model Card";
 
@@ -23,7 +24,7 @@ table 53102 "JMC Cost Model"
             Caption = 'Total Structure Cost', Comment = 'ESP="Gasto de estructura total"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Specifies fixed structure costs from configured G/L accounts and eligible Cronus expenses for the calculation period. Variable costs are excluded.', Comment = 'ESP="Especifica el coste fijo de estructura de las cuentas contables configuradas y los gastos de Cronus aptos para el periodo del cálculo. Se excluyen los costes variables."';
+            ToolTip = 'Shows configured accounting and Cronus structure expenses excluding people, plus fixed personnel and positive unapplied variable payroll. Direct personnel is not added.', Comment = 'ESP="Muestra los gastos de estructura configurados de contabilidad y Cronus excluyendo personas, más el personal fijo y las nóminas variables positivas no aplicadas. No se añade el personal directo."';
 
             trigger OnValidate()
             begin
@@ -63,14 +64,14 @@ table 53102 "JMC Cost Model"
             Caption = 'Catering Allocation', Comment = 'ESP="Reparto Catering"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Specifies the total structure cost multiplied by the catering percentage.', Comment = 'ESP="Especifica el gasto de estructura total multiplicado por el porcentaje de Catering."';
+            ToolTip = 'Shows the industrial and management structure allocation to Catering plus its fixed personnel share, without adding direct costs.', Comment = 'ESP="Muestra el reparto industrial y de gestión de Catering más su parte de personal fijo, sin añadir costes directos."';
         }
         field(14; "JMC Industry Allocation"; Decimal)
         {
             Caption = 'Industry Allocation', Comment = 'ESP="Reparto Alimentación"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Specifies the remaining structure cost allocated to industry after the Catering share.', Comment = 'ESP="Especifica el gasto de estructura restante asignado a Alimentación tras la parte de Catering."';
+            ToolTip = 'Shows the industrial and management structure allocation to Industry plus its fixed personnel share, without adding direct costs.', Comment = 'ESP="Muestra el reparto industrial y de gestión de Alimentación más su parte de personal fijo, sin añadir costes directos."';
         }
         field(20; "JMC Starting Date"; Date)
         {
@@ -253,7 +254,7 @@ table 53102 "JMC Cost Model"
         }
         field(49; "JMC Variable Payroll Cost"; Decimal)
         {
-            Caption = 'Variable Personnel Payroll Cost', Comment = 'ESP="Coste de nóminas de personal variable"';
+            Caption = 'Variable Personnel Payroll Cost', Comment = 'ESP="Coste de nóminas personal variable"';
             DecimalPlaces = 2 : 2;
             Editable = false;
         }
@@ -276,13 +277,25 @@ table 53102 "JMC Cost Model"
         field(53; "JMC Variable Payroll G_L"; Decimal)
         {
             Caption = 'Variable Personnel Accounting Cost', Comment = 'ESP="Personal variable: contabilidad"';
-            DecimalPlaces = 2 : 5;
+            DecimalPlaces = 2 : 2;
             Editable = false;
         }
         field(54; "JMC Variable Payroll History"; Decimal)
         {
             Caption = 'Variable Personnel Payroll History', Comment = 'ESP="Personal variable: histórico de nóminas"';
-            DecimalPlaces = 2 : 5;
+            DecimalPlaces = 2 : 2;
+            Editable = false;
+        }
+        field(55; "JMC Unapplied Payroll Cost"; Decimal)
+        {
+            Caption = 'Unapplied Payroll Expense', Comment = 'ESP="Gasto de nóminas no aplicada"';
+            ToolTip = 'Shows the positive difference between variable payroll and total direct personnel cost included in industrial structure. A negative difference contributes zero.', Comment = 'ESP="Muestra la diferencia positiva entre nóminas variables y coste directo total de personal incluida en la estructura industrial. Una diferencia negativa aporta cero."';
+            DecimalPlaces = 2 : 2;
+            Editable = false;
+        }
+        field(56; "JMC Payroll Allocation Ready"; Boolean)
+        {
+            Caption = 'Payroll Structure Allocation Ready', Comment = 'ESP="Reparto de nóminas en estructura preparado"';
             Editable = false;
         }
     }
@@ -355,16 +368,22 @@ table 53102 "JMC Cost Model"
             "JMC Industry Structure Pct." := 0;
             "JMC Catering Allocation" := 0;
             "JMC Industry Allocation" := 0;
+            "JMC Catering Resource Allocation" := 0;
+            "JMC Industry Resource Allocation" := 0;
             "JMC Catering Resource Pct." := 0;
             "JMC Industry Resource Pct." := 0;
             exit;
         end;
         "JMC Catering Structure Pct." := "JMC Catering Production Cost" / jmcProductionCost * 100;
         "JMC Industry Structure Pct." := 100 - "JMC Catering Structure Pct.";
-        "JMC Catering Resource Pct." := "JMC Catering Structure Pct.";
-        "JMC Industry Resource Pct." := "JMC Industry Structure Pct.";
-        "JMC Catering Allocation" := Round("JMC Total Structure Cost" * "JMC Catering Structure Pct." / 100, 0.01);
-        "JMC Industry Allocation" := Round("JMC Total Structure Cost", 0.01) - "JMC Catering Allocation";
+        if HasValidManualPercentages() then begin
+            "JMC Catering Resource Pct." := "JMC Manual Catering Pct.";
+            "JMC Industry Resource Pct." := "JMC Manual Industry Pct.";
+        end else begin
+            "JMC Catering Resource Pct." := "JMC Catering Structure Pct.";
+            "JMC Industry Resource Pct." := "JMC Industry Structure Pct.";
+        end;
+        UpdateStructureAllocations();
     end;
 
     procedure SetResourceCostPercentages(jmcIndustryPct: Decimal; jmcCateringPct: Decimal)
@@ -422,10 +441,7 @@ table 53102 "JMC Cost Model"
         if "JMC Has Manual Catering Pct." <> "JMC Has Manual Industry Pct." then
             Error(jmcManualPairErr);
         if "JMC Has Manual Catering Pct." then begin
-            if ("JMC Manual Catering Pct." < 0) or ("JMC Manual Catering Pct." > 100) or
-               ("JMC Manual Industry Pct." < 0) or ("JMC Manual Industry Pct." > 100) or
-               ("JMC Manual Catering Pct." + "JMC Manual Industry Pct." <> 100)
-            then
+            if not HasValidManualPercentages() then
                 Error(jmcManualSumErr);
             "JMC Catering Resource Pct." := "JMC Manual Catering Pct.";
             "JMC Industry Resource Pct." := "JMC Manual Industry Pct.";
@@ -433,7 +449,28 @@ table 53102 "JMC Cost Model"
             "JMC Catering Resource Pct." := "JMC Catering Structure Pct.";
             "JMC Industry Resource Pct." := "JMC Industry Structure Pct.";
         end;
-        "JMC Catering Allocation" := Round("JMC Total Structure Cost" * "JMC Catering Resource Pct." / 100, 0.01);
+        UpdateStructureAllocations();
+    end;
+
+    local procedure HasValidManualPercentages(): Boolean
+    begin
+        exit("JMC Has Manual Catering Pct." and "JMC Has Manual Industry Pct." and
+            ("JMC Manual Catering Pct." >= 0) and ("JMC Manual Catering Pct." <= 100) and
+            ("JMC Manual Industry Pct." >= 0) and ("JMC Manual Industry Pct." <= 100) and
+            ("JMC Manual Catering Pct." + "JMC Manual Industry Pct." = 100));
+    end;
+
+    local procedure UpdateStructureAllocations()
+    var
+        jmcFixedCatering: Decimal;
+        jmcNonPersonnel: Decimal;
+    begin
+        jmcFixedCatering := Round("JMC Fixed Resource Cost" * "JMC Catering Resource Pct." / 100, 0.01);
+        "JMC Catering Resource Allocation" := jmcFixedCatering;
+        "JMC Industry Resource Allocation" := "JMC Fixed Resource Cost" - jmcFixedCatering;
+        jmcNonPersonnel := "JMC Total Structure Cost" - "JMC Fixed Resource Cost";
+        "JMC Catering Allocation" := Round(jmcNonPersonnel * "JMC Catering Resource Pct." / 100, 0.01) +
+            "JMC Catering Resource Allocation";
         "JMC Industry Allocation" := Round("JMC Total Structure Cost", 0.01) - "JMC Catering Allocation";
     end;
 }

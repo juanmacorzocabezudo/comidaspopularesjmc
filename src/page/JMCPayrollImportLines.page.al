@@ -65,6 +65,18 @@ page 53156 "JMC Payroll Import Lines"
     {
         area(Processing)
         {
+            action(ResourceEntry)
+            {
+                Caption = 'Resource Entry', Comment = 'ESP="Asiento por recurso"';
+                ToolTip = 'Open the selected payroll entry to review errors and edit its resource, accounts, concepts and amounts before creating the journal.', Comment = 'ESP="Abre el asiento de la nómina seleccionada para revisar errores y editar su recurso, cuentas, conceptos e importes antes de crear el diario."';
+                ApplicationArea = All;
+                Image = Entries;
+
+                trigger OnAction()
+                begin
+                    OpenResourceEntry();
+                end;
+            }
             action(RegenerateEntry)
             {
                 Caption = 'Regenerate Entry', Comment = 'ESP="Regenerar asiento"';
@@ -110,6 +122,18 @@ page 53156 "JMC Payroll Import Lines"
             Rec.SetFilter("JMC Validation Status", '%1|%2', Rec."JMC Validation Status"::Error, Rec."JMC Validation Status"::Warning)
         else
             Rec.SetRange("JMC Validation Status");
+        CurrPage.Update(false);
+    end;
+
+    procedure OpenResourceEntry()
+    var
+        jmcPayrollLine: Record "JMC Payroll Import Line";
+    begin
+        CurrPage.SaveRecord();
+        jmcPayrollLine.Get(Rec."JMC Import No.", Rec."JMC Line No.");
+        jmcPayrollLine.SetRecFilter();
+        Page.RunModal(Page::"JMC Payroll Resource Entry", jmcPayrollLine);
+        Rec.Get(Rec."JMC Import No.", Rec."JMC Line No.");
         CurrPage.Update(false);
     end;
 }

@@ -9,5 +9,18 @@ tableextension 53121 "JMC G/L Entry" extends "G/L Entry"
             DataClassification = CustomerContent;
             TableRelation = Resource."No.";
         }
+        field(53101; "JMC Payroll Import No."; Integer)
+        {
+            Caption = 'Payroll Import No.', Comment = 'ESP="Nº importación de nóminas"';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+    }
+
+    keys
+    {
+        key(JMCPayrollImport; "JMC Payroll Import No.")
+        {
+        }
     }
 }

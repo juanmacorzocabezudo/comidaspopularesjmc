@@ -5,6 +5,7 @@ page 53128 "JMC Cost Calculation Detail"
     AnalysisModeEnabled = false;
     SourceTable = "JMC Cost Calculation Detail";
     SourceTableTemporary = true;
+    Permissions = tabledata "JMC Cost Calculation Detail" = R;
     UsageCategory = None;
     Editable = false;
     InsertAllowed = false;
@@ -81,6 +82,14 @@ page 53128 "JMC Cost Calculation Detail"
                     Caption = 'Breakdown Guidance', Comment = 'ESP="Guía del desglose"';
                     ToolTip = 'Explains in everyday language how this result was obtained and what the lines below mean. Read it before adding amounts, because some lines explain different steps of the same calculation.', Comment = 'ESP="Explica con palabras sencillas cómo se obtuvo este resultado y qué significan las líneas de abajo. Léala antes de sumar importes, porque algunas líneas explican distintos pasos del mismo cálculo."';
                     ApplicationArea = All;
+                    MultiLine = true;
+                }
+                field(JMCPayrollSourcesHidden; JMCPayrollSourcesHiddenLbl)
+                {
+                    Caption = 'Personnel Source Details', Comment = 'ESP="Detalle de los orígenes de personal"';
+                    ToolTip = 'Individual fixed personnel sources are available only with payroll access.', Comment = 'ESP="Los orígenes individuales del personal fijo solo están disponibles con permiso de nóminas."';
+                    ApplicationArea = All;
+                    Visible = JMCPayrollSourcesHidden;
                     MultiLine = true;
                 }
             }
@@ -208,7 +217,7 @@ page 53128 "JMC Cost Calculation Detail"
         JMCSourceAvailable := ((Rec."JMC Source Entry No." <> 0) and
             (Rec."JMC Detail Type" in [Rec."JMC Detail Type"::Accounting, Rec."JMC Detail Type"::Cronus, Rec."JMC Detail Type"::Production, Rec."JMC Detail Type"::Resource])) or
             ((Rec."JMC Detail Type" = Rec."JMC Detail Type"::Resource) and
-             (Rec."JMC Source Table ID" = Database::"JMC Payroll History Entry")) or
+             (Rec."JMC Source Table ID" in [Database::"JMC Payroll History Entry", Database::"JMC Payroll Posting Detail"])) or
             ((Rec."JMC Detail Type" = Rec."JMC Detail Type"::Production) and
              (Rec."JMC Source Table ID" in [Database::"Posted Assembly Header", Database::"Posted Assembly Line", Database::"Asignacion Recursos Eventos"]) and (Rec."JMC Document No." <> ''));
     end;
@@ -217,6 +226,7 @@ page 53128 "JMC Cost Calculation Detail"
     var
         jmcDetail: Record "JMC Cost Calculation Detail";
         jmcCheck: Record "JMC Cost Calculation Detail";
+        jmcPayrollHeader: Record "JMC Payroll Import Header";
         jmcModelRef: RecordRef;
         jmcFieldRef: FieldRef;
         jmcDetailMgt: Codeunit "JMC Cost Calculation Detail";
@@ -240,6 +250,10 @@ page 53128 "JMC Cost Calculation Detail"
         JMCMachineMethod := jmcDetailMgt.HasMachineProductionSources(jmcModelCode);
         JMCAllPersonnelMethod := jmcDetailMgt.HasAllPersonnelSources(jmcModelCode);
         JMCEventMachineMethod := jmcDetailMgt.HasEventMachineSources(jmcModelCode);
+        JMCInclusiveStructure := jmcDetailMgt.HasPersonnelStructureTotals(jmcModelCode);
+        JMCPayrollDetailsAllowed := jmcPayrollHeader.ReadPermission();
+        JMCPayrollSourcesHidden := not JMCPayrollDetailsAllowed and
+            (JMCFixedPersonnelOnly or (jmcFieldNo in [36, 39, 40]) or (JMCInclusiveStructure and (jmcFieldNo in [10, 13, 14])));
         SetExplanation(jmcFieldNo);
         Rec.Reset();
         Rec.DeleteAll(false);
@@ -287,6 +301,12 @@ page 53128 "JMC Cost Calculation Detail"
             Error(jmcMissingErr);
         JMCFormula."JMC Operand A" := jmcSaved."JMC Result";
         jmcSaved.SetRange("JMC Summary Field No.", jmcModel.FieldNo("JMC Catering Allocation"));
+        if JMCInclusiveStructure then begin
+            jmcSaved.SetRange("JMC Summary Field No.");
+            jmcSaved.SetRange("JMC Detail Type", jmcSaved."JMC Detail Type"::"Business Fund");
+            jmcSaved.SetRange("JMC Business", 'CATERING');
+            jmcSaved.SetRange("JMC Classification", jmcSaved."JMC Classification"::"Industrial Manufacturing Cost");
+        end;
         if not jmcSaved.FindFirst() then
             Error(jmcMissingErr);
         JMCFormula."JMC Operand B" := jmcSaved."JMC Operand B";
@@ -308,6 +328,8 @@ page 53128 "JMC Cost Calculation Detail"
         jmcPostedHeader: Record "Posted Assembly Header";
         jmcAssignment: Record "Asignacion Recursos Eventos";
         jmcPayrollHistory: Record "JMC Payroll History Entry";
+        jmcPayrollDetail: Record "JMC Payroll Posting Detail";
+        jmcPayrollHeader: Record "JMC Payroll Import Header";
         jmcSource: RecordRef;
     begin
         case Rec."JMC Source Table ID" of
@@ -318,6 +340,14 @@ page 53128 "JMC Cost Calculation Detail"
                     jmcSource.SetTable(jmcPayrollHistory);
                     jmcPayrollHistory.SetRecFilter();
                     Page.RunModal(Page::"JMC Payroll History Entries", jmcPayrollHistory);
+                end;
+            Database::"JMC Payroll Posting Detail":
+                begin
+                    jmcSource.Open(Database::"JMC Payroll Posting Detail");
+                    jmcSource.Get(Rec."JMC Source Record ID");
+                    jmcSource.SetTable(jmcPayrollDetail);
+                    jmcPayrollHeader.Get(jmcPayrollDetail."JMC Import No.");
+                    Page.RunModal(Page::"JMC Payroll Import", jmcPayrollHeader);
                 end;
             Database::"G/L Entry":
                 begin
@@ -356,9 +386,17 @@ page 53128 "JMC Cost Calculation Detail"
         jmcManagementIndustryLbl: Label 'Management Cost Pending in Industry', Comment = 'ESP="Coste de gestión pendiente en Alimentación"';
         jmcResourceCateringLbl: Label 'Personnel Cost Pending in Catering', Comment = 'ESP="Coste de personal pendiente en Catering"';
         jmcResourceIndustryLbl: Label 'Personnel Cost Pending in Industry', Comment = 'ESP="Coste de personal pendiente en Alimentación"';
-        jmcTotalFormulaLbl: Label 'Fixed industrial and management costs (including semivariable costs)', Comment = 'ESP="Coste industrial y de gestión fijo (incluyendo semivariables)"';
-        jmcTotalGuideLbl: Label 'Adds the fixed industrial and management funds. Cronus expenses contribute with the opposite sign to their original amount.', Comment = 'ESP="Suma los fondos fijos industrial y de gestión. Los gastos de Cronus aportan con el signo contrario al importe original."';
-        jmcIndustrialGuideLbl: Label 'Adds fixed industrial G/L entries and eligible Cronus expenses. Cronus expenses contribute with the opposite sign to their original amount.', Comment = 'ESP="Suma los movimientos contables industriales fijos y los gastos de Cronus válidos. Cronus aporta con el signo contrario al importe original."';
+        jmcTotalFormulaLbl: Label 'Industrial and management structure costs', Comment = 'ESP="Costes de estructura industriales y de gestión"';
+        jmcPersonnelLbl: Label 'Fixed Personnel', Comment = 'ESP="Personal fijo"';
+        jmcInclusiveTotalGuideLbl: Label 'Adds configured accounting and Cronus structure expenses excluding people, fixed personnel after deductions and MAX(variable payroll - direct personnel, 0). Direct costs are not added to structure or product Total Cost.', Comment = 'ESP="Suma los gastos de estructura configurados de contabilidad y Cronus excluyendo personas, el personal fijo tras descuentos y MAX(nóminas variables - personal directo, 0). Los costes directos no se añaden a la estructura ni al Total coste del producto."';
+        jmcInclusiveBusinessGuideLbl: Label 'Adds this business''s industrial and management structure allocation to its fixed personnel share. Fixed personnel is allocated by actual production quantity. Direct costs are not added. Allocated amounts plus pending amounts reconcile to this total.', Comment = 'ESP="Suma el reparto de estructura industrial y de gestión de este negocio a su parte de personal fijo. El personal fijo se reparte por cantidad real de fabricación. No se añaden costes directos. Los importes repartidos más los pendientes concilian con este total."';
+        jmcFixedResourceFundGuideLbl: Label 'Shows only this business''s share of fixed personnel structure. Direct personnel is excluded. Source rows show the fixed personnel before business allocation; do not add them to the fund or product allocations.', Comment = 'ESP="Muestra solo la parte de estructura de personal fijo de este negocio. Se excluye el personal directo. Los orígenes muestran el personal fijo antes del reparto por negocio; no los sume al fondo ni al reparto por producto."';
+        jmcTotalGuideLbl: Label 'Adds the industrial and management funds. In the current method, the industrial fund includes positive unapplied variable payroll. Cronus expenses contribute with the opposite sign to their original amount.', Comment = 'ESP="Suma los fondos industrial y de gestión. En el método actual, el fondo industrial incluye las nóminas variables positivas no aplicadas. Los gastos de Cronus aportan con el signo contrario al importe original."';
+        jmcIndustrialGuideLbl: Label 'Adds fixed industrial G/L entries, eligible Cronus expenses and the positive unapplied payroll amount. Cronus expenses contribute with the opposite sign to their original amount.', Comment = 'ESP="Suma los movimientos contables industriales fijos, los gastos de Cronus válidos y el importe positivo de nóminas no aplicadas. Cronus aporta con el signo contrario al importe original."';
+        jmcOldIndustrialGuideLbl: Label 'Adds fixed industrial G/L entries and eligible Cronus expenses. This older calculation does not include unapplied payroll.', Comment = 'ESP="Suma los movimientos contables industriales fijos y los gastos de Cronus válidos. Este cálculo anterior no incluye las nóminas no aplicadas."';
+        jmcPayrollGuideLbl: Label 'Variable payroll minus direct personnel, limited to a minimum of zero. Direct personnel includes people of any cost type. This amount is included in industrial structure.', Comment = 'ESP="Nóminas variables menos personal directo, con un mínimo de cero. El personal directo incluye personas de cualquier tipo de coste. Este importe se incluye en la estructura industrial."';
+        jmcDirectTotalLbl: Label 'Assembly Personnel Cost', Comment = 'ESP="Coste de personal ensamblados"';
+        jmcIndustrialAccountingLbl: Label 'Industrial P&L Structure Expense', Comment = 'ESP="Gasto industrial de estructura PYG"';
         jmcManagementGuideLbl: Label 'Adds fixed management G/L entries and eligible Cronus expenses. Cronus expenses contribute with the opposite sign to their original amount.', Comment = 'ESP="Suma los movimientos contables fijos de gestión y los gastos de Cronus válidos. Cronus aporta con el signo contrario al importe original."';
         jmcProductionGuideLbl: Label 'Only included rows count. This older breakdown uses the method shown in its saved rows; calculate all costs again to use the current method.', Comment = 'ESP="Solo cuentan las filas incluidas. Este desglose antiguo conserva el método reflejado en sus filas; calcule todos los costes de nuevo para usar el método actual."';
         jmcCateringPctGuideLbl: Label 'Catering production cost as a percentage of the combined production cost of both businesses. Only included rows count.', Comment = 'ESP="Porcentaje del coste de producción de Catering sobre el total de ambos negocios. Solo cuentan las filas incluidas."';
@@ -394,11 +432,28 @@ page 53128 "JMC Cost Calculation Detail"
                     JMCOperandACaption := jmcModel.FieldCaption("JMC Fixed Industrial Fund");
                     JMCOperandBCaption := jmcModel.FieldCaption("JMC Fixed Management Fund");
                     JMCGuidance := jmcTotalGuideLbl;
+                    if JMCInclusiveStructure then begin
+                        JMCOperandACaption := jmcTotalFormulaLbl;
+                        JMCOperandBCaption := jmcPersonnelLbl;
+                        JMCGuidance := jmcInclusiveTotalGuideLbl;
+                    end;
                 end;
             jmcModel.FieldNo("JMC Fixed Industrial Fund"):
                 begin
                     JMCOperandACaption := jmcModel.FieldCaption("JMC Fixed Industrial Fund");
-                    JMCGuidance := jmcIndustrialGuideLbl;
+                    if JMCFormula."JMC Formula" = 'A + B' then begin
+                        JMCOperandACaption := jmcIndustrialAccountingLbl;
+                        JMCOperandBCaption := jmcModel.FieldCaption("JMC Unapplied Payroll Cost");
+                    end;
+                    JMCGuidance := jmcOldIndustrialGuideLbl;
+                    if JMCFormula."JMC Formula" = 'A + B' then
+                        JMCGuidance := jmcIndustrialGuideLbl;
+                end;
+            jmcModel.FieldNo("JMC Unapplied Payroll Cost"):
+                begin
+                    JMCOperandACaption := jmcModel.FieldCaption("JMC Variable Payroll Cost");
+                    JMCOperandBCaption := jmcDirectTotalLbl;
+                    JMCGuidance := jmcPayrollGuideLbl;
                 end;
             jmcModel.FieldNo("JMC Fixed Management Fund"):
                 begin
@@ -449,12 +504,22 @@ page 53128 "JMC Cost Calculation Detail"
                     JMCOperandACaption := jmcModel.FieldCaption("JMC Total Structure Cost");
                     JMCOperandBCaption := jmcModel.FieldCaption("JMC Catering Resource Pct.");
                     JMCGuidance := jmcCateringFundGuideLbl;
+                    if JMCInclusiveStructure then begin
+                        JMCOperandACaption := jmcTotalFormulaLbl;
+                        JMCOperandBCaption := jmcPersonnelLbl;
+                        JMCGuidance := jmcInclusiveBusinessGuideLbl;
+                    end;
                 end;
             jmcModel.FieldNo("JMC Industry Allocation"):
                 begin
                     JMCOperandACaption := jmcModel.FieldCaption("JMC Total Structure Cost");
                     JMCOperandBCaption := jmcModel.FieldCaption("JMC Catering Allocation");
                     JMCGuidance := jmcIndustryFundGuideLbl;
+                    if JMCInclusiveStructure then begin
+                        JMCOperandACaption := jmcTotalFormulaLbl;
+                        JMCOperandBCaption := jmcPersonnelLbl;
+                        JMCGuidance := jmcInclusiveBusinessGuideLbl;
+                    end;
                 end;
             jmcModel.FieldNo("JMC Production Dimension"):
                 begin
@@ -489,6 +554,10 @@ page 53128 "JMC Cost Calculation Detail"
                     else
                         JMCOperandBCaption := jmcModel.FieldCaption("JMC Catering Direct Personnel");
                     JMCGuidance := jmcResourceFundGuideLbl;
+                    if JMCInclusiveStructure then begin
+                        Clear(JMCOperandBCaption);
+                        JMCGuidance := jmcFixedResourceFundGuideLbl;
+                    end;
                 end;
             jmcModel.FieldNo("JMC Industry Direct Personnel"), jmcModel.FieldNo("JMC Catering Direct Personnel"):
                 begin
@@ -513,7 +582,7 @@ page 53128 "JMC Cost Calculation Detail"
         end;
         JMCShowOperandB := JMCOperandBCaption <> '';
         SetFormulaText();
-        if jmcFieldNo = jmcModel.FieldNo("JMC Total Structure Cost") then
+        if (jmcFieldNo = jmcModel.FieldNo("JMC Total Structure Cost")) and not JMCInclusiveStructure then
             JMCFormulaText := jmcTotalFormulaLbl;
         if jmcFieldNo in [jmcModel.FieldNo("JMC Catering Allocation"), jmcModel.FieldNo("JMC Industry Allocation")] then
             JMCGuidance += ' ' + jmcAllocationGuideLbl;
@@ -527,6 +596,7 @@ page 53128 "JMC Cost Calculation Detail"
         jmcShareLbl: Label '%1 / (%1 + %2) * 100', Locked = true;
         jmcRemainingPctLbl: Label '100 - %1', Locked = true;
         jmcPercentageLbl: Label '%1 * %2 / 100', Locked = true;
+        jmcNonnegativeDifferenceLbl: Label 'MAX(%1 - %2, 0)', Locked = true;
         jmcDimensionLbl: Label 'Production grouped by LINEA: CATERING or ALIMENTACION', Comment = 'ESP="Producción agrupada por LINEA: CATERING o ALIMENTACION"';
         jmcPrefixLbl: Label 'Production grouped by item prefix: CA or PT', Comment = 'ESP="Producción agrupada por prefijo del producto: CA o PT"';
     begin
@@ -537,6 +607,8 @@ page 53128 "JMC Cost Calculation Detail"
                 JMCFormulaText := StrSubstNo(jmcSumLbl, JMCOperandACaption, JMCOperandBCaption);
             'A - B':
                 JMCFormulaText := StrSubstNo(jmcDifferenceLbl, JMCOperandACaption, JMCOperandBCaption);
+            'MAX(A - B, 0)':
+                JMCFormulaText := StrSubstNo(jmcNonnegativeDifferenceLbl, JMCOperandACaption, JMCOperandBCaption);
             'A / (A + B) * 100':
                 JMCFormulaText := StrSubstNo(jmcShareLbl, JMCOperandACaption, JMCOperandBCaption);
             '100 - A':
@@ -556,6 +628,11 @@ page 53128 "JMC Cost Calculation Detail"
     var
         jmcCategory: Enum "JMC Cost Classification";
     begin
+        if not JMCPayrollDetailsAllowed then
+            if (jmcDetail."JMC Source Table ID" in [Database::"JMC Payroll History Entry", Database::"JMC Payroll Posting Detail"]) or
+               ((jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::Resource) and (jmcDetail."JMC Business" = ''))
+            then
+                exit(false);
         if JMCFixedPersonnelOnly then
             exit((jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::Resource) and (jmcDetail."JMC Business" = ''));
         // Rows saved by the retired recipe calculation are not part of the current explanation.
@@ -565,14 +642,17 @@ page 53128 "JMC Cost Calculation Detail"
             exit(false);
         case jmcFieldNo of
             10:
-                exit(jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::Accounting, jmcDetail."JMC Detail Type"::Cronus]);
+                exit((jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::Accounting, jmcDetail."JMC Detail Type"::Cronus]) or
+                     (JMCInclusiveStructure and (jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::Resource) and (jmcDetail."JMC Business" = '')) or
+                     ((jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::Formula) and (jmcDetail."JMC Summary Field No." = 55)));
             25, 27:
                 begin
                     if jmcFieldNo = 25 then
                         jmcCategory := jmcCategory::"Industrial Manufacturing Cost"
                     else
                         jmcCategory := jmcCategory::"Full Management Cost";
-                    exit((jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::Accounting, jmcDetail."JMC Detail Type"::Cronus]) and (jmcDetail."JMC Classification" = jmcCategory));
+                    exit(((jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::Accounting, jmcDetail."JMC Detail Type"::Cronus]) and (jmcDetail."JMC Classification" = jmcCategory)) or
+                         ((jmcFieldNo = 25) and (jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::Formula) and (jmcDetail."JMC Summary Field No." = 55)));
                 end;
             11, 12:
                 exit((jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::Production) or
@@ -591,12 +671,18 @@ page 53128 "JMC Cost Calculation Detail"
                 exit((jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::Resource) and
                      (((jmcFieldNo = 42) and (jmcDetail."JMC Business" = 'CATERING')) or ((jmcFieldNo = 43) and (jmcDetail."JMC Business" = 'ALIMENTACION'))));
             39, 40:
-                exit((jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::Resource, jmcDetail."JMC Detail Type"::"Resource Fund", jmcDetail."JMC Detail Type"::"Resource Allocation", jmcDetail."JMC Detail Type"::"Resource Pending"]) and
-                     (((jmcFieldNo = 39) and (jmcDetail."JMC Business" = 'ALIMENTACION')) or ((jmcFieldNo = 40) and (jmcDetail."JMC Business" = 'CATERING'))));
+                if JMCInclusiveStructure then
+                    exit(((jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::Resource) and (jmcDetail."JMC Business" = '')) or
+                         ((jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::"Resource Fund", jmcDetail."JMC Detail Type"::"Resource Allocation", jmcDetail."JMC Detail Type"::"Resource Pending"]) and
+                          (((jmcFieldNo = 39) and (jmcDetail."JMC Business" = 'ALIMENTACION')) or ((jmcFieldNo = 40) and (jmcDetail."JMC Business" = 'CATERING')))))
+                else
+                    exit((jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::Resource, jmcDetail."JMC Detail Type"::"Resource Fund", jmcDetail."JMC Detail Type"::"Resource Allocation", jmcDetail."JMC Detail Type"::"Resource Pending"]) and
+                         (((jmcFieldNo = 39) and (jmcDetail."JMC Business" = 'ALIMENTACION')) or ((jmcFieldNo = 40) and (jmcDetail."JMC Business" = 'CATERING'))));
             41:
                 exit(jmcDetail."JMC Detail Type" = jmcDetail."JMC Detail Type"::"Resource Pending");
             13, 14:
-                exit((jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::Allocation, jmcDetail."JMC Detail Type"::"Unit Group", jmcDetail."JMC Detail Type"::"Business Fund", jmcDetail."JMC Detail Type"::Pending]) and
+                exit(((jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::Allocation, jmcDetail."JMC Detail Type"::"Unit Group", jmcDetail."JMC Detail Type"::"Business Fund", jmcDetail."JMC Detail Type"::Pending]) or
+                      (JMCInclusiveStructure and (jmcDetail."JMC Detail Type" in [jmcDetail."JMC Detail Type"::"Resource Fund", jmcDetail."JMC Detail Type"::"Resource Allocation", jmcDetail."JMC Detail Type"::"Resource Pending"]))) and
                      (((jmcFieldNo = 13) and (jmcDetail."JMC Business" = 'CATERING')) or ((jmcFieldNo = 14) and (jmcDetail."JMC Business" = 'ALIMENTACION'))));
             29, 30:
                 begin
@@ -628,4 +714,8 @@ page 53128 "JMC Cost Calculation Detail"
         JMCMachineMethod: Boolean;
         JMCAllPersonnelMethod: Boolean;
         JMCEventMachineMethod: Boolean;
+        JMCInclusiveStructure: Boolean;
+        JMCPayrollDetailsAllowed: Boolean;
+        JMCPayrollSourcesHidden: Boolean;
+        JMCPayrollSourcesHiddenLbl: Label 'Individual fixed personnel sources require payroll access.', Comment = 'ESP="Los orígenes individuales del personal fijo requieren permiso de nóminas."';
 }

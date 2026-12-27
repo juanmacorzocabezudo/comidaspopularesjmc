@@ -37,8 +37,7 @@ page 53124 "JMC Cost Model Lines"
                 field("JMC Final Cost"; Rec."JMC Final Cost")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Shows the manual structure cost. Calculate All Costs reads C01 from the recipe; Recalculate Costs keeps the manual value. Use the CA or PT apply action to update the recipe.', Comment = 'ESP="Muestra el coste manual de estructura. Calcular todos los costes lee C01 de la receta; Recalcular costes conserva el valor manual. Use la acción de aplicar CA o PT para actualizar la receta."';
-                    Editable = Rec."JMC Manual Totals Ready" and Rec."JMC Structure Totals Ready";
+                    ToolTip = 'Shows the manual structure cost. Calculate All Costs reads C01 from the recipe. Transfer Costs replaces this value with Total Cost. Use the CA or PT apply action to update the recipe.', Comment = 'ESP="Muestra el coste manual de estructura. Calcular todos los costes lee C01 de la receta. Traspasar costes sustituye este valor por Total coste. Use la acción de aplicar CA o PT para actualizar la receta."';
                     Style = Ambiguous;
                     StyleExpr = true;
 
@@ -60,14 +59,6 @@ page 53124 "JMC Cost Model Lines"
                     ApplicationArea = All;
                     ToolTip = 'Shows net production in the period in the product base unit.', Comment = 'ESP="Muestra la fabricación del periodo en la unidad base del producto."';
                 }
-                field("JMC Theoretical Production Qty."; Rec."JMC Theoretical Production Qty.")
-                {
-                    ApplicationArea = All;
-                    Editable = Rec."JMC Production Inputs Ready";
-                    Style = Ambiguous;
-                    StyleExpr = true;
-                    ToolTip = 'Specifies the quantity in this line unit for Recalculate Costs. Initially it equals actual production. Zero excludes this line.', Comment = 'ESP="Especifica la cantidad en la unidad de esta línea para Recalcular costes. Inicialmente coincide con la fabricación real. Cero excluye esta línea."';
-                }
                 field("JMC Allocation Eligible"; Rec."JMC Allocation Eligible")
                 {
                     ApplicationArea = All;
@@ -76,7 +67,7 @@ page 53124 "JMC Cost Model Lines"
                 field("JMC Calculation Issue"; Rec."JMC Calculation Issue")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Explains why this product and unit could not receive an allocation. Correct the quantity and recalculate costs, or calculate all costs again to refresh the source data.', Comment = 'ESP="Explica por qué este producto y unidad no han podido recibir reparto. Corrija la cantidad y recalcule costes, o calcule todos los costes para actualizar los datos de origen."';
+                    ToolTip = 'Explains why this product and unit could not receive an allocation. Correct the source data and calculate all costs again.', Comment = 'ESP="Explica por qué este producto y unidad no han podido recibir reparto. Corrija los datos de origen y calcule todos los costes de nuevo."';
                     Style = Attention;
                     StyleExpr = Rec."JMC Calculation Issue" <> '';
                 }
@@ -115,7 +106,7 @@ page 53124 "JMC Cost Model Lines"
                 field("JMC Personnel Cost"; Rec."JMC Personnel Cost")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Shows fixed and direct personnel cost per unit, kept as a separate cost component and included in Total Cost and EXWORK Structure.', Comment = 'ESP="Muestra el coste fijo y directo de personal por unidad, como partida independiente incluida en Total coste y EXWORK estructura."';
+                    ToolTip = 'Shows fixed personnel structure cost per unit, included in Total Cost and EXWORK Structure. Direct personnel is excluded.', Comment = 'ESP="Muestra el coste de estructura de personal fijo por unidad, incluido en Total coste y EXWORK estructura. Se excluye el personal directo."';
                 }
                 field("JMC Personnel Cost Pct."; Rec."JMC Personnel Cost Pct.")
                 {
@@ -141,7 +132,7 @@ page 53124 "JMC Cost Model Lines"
                 field("JMC Assigned Personnel Cost"; Rec."JMC Assigned Personnel Cost")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Shows the total fixed and direct personnel amount assigned to this product and unit for the whole period. It is a separate component included in Total Cost.', Comment = 'ESP="Muestra el importe total de personal fijo y directo asignado a este producto y unidad para todo el periodo. Es una partida independiente incluida en Total coste."';
+                    ToolTip = 'Shows the fixed personnel structure amount assigned to this product and unit for the whole period. It is included in Total Cost; direct personnel is not added.', Comment = 'ESP="Muestra el importe de estructura de personal fijo asignado a este producto y unidad para todo el periodo. Se incluye en Total coste; no se añade el personal directo."';
                 }
                 field(JMCTotalAssignedAmount; Rec."JMC Assigned Industrial Cost" + Rec."JMC Assigned Management Cost" + Rec."JMC Assigned Personnel Cost")
                 {
@@ -164,12 +155,13 @@ page 53124 "JMC Cost Model Lines"
             action(JMCFilterColumns)
             {
                 Caption = 'Filter Columns', Comment = 'ESP="Filtrar columnas"';
-                ToolTip = 'Combines filters on stored line fields, such as product, business, quantities and costs. Use expressions such as >0 or 10..100. The calculated Total Assigned Amount column is not a stored field. Filters only affect the displayed lines, not calculations or recipe application.', Comment = 'ESP="Combina filtros en campos guardados de las líneas, como producto, negocio, cantidades y costes. Use expresiones como >0 o 10..100. La columna calculada Importe total asignado no es un campo guardado. Los filtros solo afectan a las líneas mostradas, no a los cálculos ni a la aplicación a recetas."';
+                ToolTip = 'Combines filters on stored line fields, such as product, quantities and costs. Use expressions such as >0 or 10..100. The calculated Total Assigned Amount column is not a stored field. Filters only affect the displayed lines, not calculations or recipe application.', Comment = 'ESP="Combina filtros en campos guardados de las líneas, como producto, cantidades y costes. Use expresiones como >0 o 10..100. La columna calculada Importe total asignado no es un campo guardado. Los filtros solo afectan a las líneas mostradas, no a los cálculos ni a la aplicación a recetas."';
                 ApplicationArea = All;
                 Image = Filter;
 
                 trigger OnAction()
                 var
+                    jmcFilterLine: Record "JMC Cost Model Line";
                     jmcFilters: FilterPageBuilder;
                     jmcFilterNameLbl: Label 'Product Lines', Comment = 'ESP="Líneas de productos"';
                 begin
@@ -178,14 +170,15 @@ page 53124 "JMC Cost Model Lines"
                     jmcFilters.AddTable(jmcFilterNameLbl, Database::"JMC Cost Model Line");
                     jmcFilters.AddField(jmcFilterNameLbl, Rec."JMC Item No.");
                     jmcFilters.AddField(jmcFilterNameLbl, Rec."JMC Item Description");
-                    jmcFilters.AddField(jmcFilterNameLbl, Rec."JMC Business Line");
                     jmcFilters.AddField(jmcFilterNameLbl, Rec."JMC Total Cost");
                     jmcFilters.AddField(jmcFilterNameLbl, Rec."JMC Final Cost");
                     jmcFilters.AddField(jmcFilterNameLbl, Rec."JMC Cost Difference");
                     jmcFilters.AddField(jmcFilterNameLbl, Rec."JMC Actual Production Qty.");
-                    jmcFilters.AddField(jmcFilterNameLbl, Rec."JMC Theoretical Production Qty.");
                     jmcFilters.AddField(jmcFilterNameLbl, Rec."JMC Allocation Eligible");
-                    jmcFilters.SetView(jmcFilterNameLbl, Rec.GetView(false));
+                    jmcFilterLine.Copy(Rec);
+                    jmcFilterLine.FilterGroup(0);
+                    jmcFilterLine.SetRange("JMC Business Line");
+                    jmcFilters.SetView(jmcFilterNameLbl, jmcFilterLine.GetView(false));
                     if jmcFilters.RunModal() then begin
                         Rec.SetView(jmcFilters.GetView(jmcFilterNameLbl, false));
                         CurrPage.Update(false);
@@ -207,50 +200,36 @@ page 53124 "JMC Cost Model Lines"
                     CurrPage.Update(false);
                 end;
             }
-            action(JMCC01CostHistory)
+            action(JMCCopyTotalCost)
             {
-                Caption = 'Structure Cost History', Comment = 'ESP="Histórico costes de estructura"';
-                ToolTip = 'Shows the C01 costs applied to the selected product and allows you to fix a historical value.', Comment = 'ESP="Muestra los costes C01 aplicados al producto seleccionado y permite fijar un valor histórico."';
+                Caption = 'Transfer Costs', Comment = 'ESP="Traspasar costes"';
+                ToolTip = 'Copies Total Cost directly to Final Manual Cost for every line matching the current filters. Overwrites manual values and does not change recipes.', Comment = 'ESP="Copia directamente Total coste a Coste final manual en todas las líneas que cumplen los filtros actuales. Sobrescribe los valores manuales y no modifica las recetas."';
                 ApplicationArea = All;
-                Image = History;
-                RunObject = page "JMC C01 Cost History";
-                RunPageLink = "JMC Item No." = field("JMC Item No.");
-            }
-            action(JMCRecalculateCosts)
-            {
-                Caption = 'Recalculate Costs', Comment = 'ESP="Recalcular costes"';
-                ToolTip = 'Redistributes the saved costs using the theoretical production quantities without rereading accounting, production or recipes.', Comment = 'ESP="Redistribuye los costes guardados usando las cantidades teóricas de fabricación sin volver a leer contabilidad, producción ni recetas."';
-                ApplicationArea = All;
-                Image = Calculate;
+                Image = Copy;
 
                 trigger OnAction()
                 var
-                    jmcCalculation: Codeunit "JMC Cost Model Calculation";
-                    jmcModel: Record "JMC Cost Model";
-                    jmcLine: Record "JMC Cost Model Line";
-                    jmcModelCode: Code[20];
-                    jmcCompletedLbl: Label 'Costs recalculated using the theoretical production quantities.', Comment = 'ESP="Costes recalculados con las cantidades teóricas de fabricación."';
-                    jmcPartialLbl: Label 'Costs recalculated. Lines with issues: %1. Unallocated personnel cost: %2. Review the issues and unallocated accounting costs in the model. Personnel cost remains unallocated when a business has no eligible production quantity.', Comment = 'ESP="Costes recalculados. Líneas con incidencia: %1. Coste de personal sin repartir: %2. Revise las incidencias y los costes contables pendientes en el modelo. El coste de personal queda sin repartir cuando un negocio no tiene cantidad de fabricación apta."';
+                    jmcCopied: Integer;
+                    jmcUnchanged: Integer;
+                    jmcConfirmLbl: Label 'Copy Total Cost to Final Manual Cost for all lines matching the current filters? Existing manual values will be overwritten. Recipes will not be changed.', Comment = 'ESP="¿Traspasar Total coste a Coste final manual en todas las líneas que cumplen los filtros actuales? Se sobrescribirán los valores manuales existentes. No se modificarán las recetas."';
+                    jmcCompletedLbl: Label 'Total cost copied to final manual cost on %1 lines. Lines already matching: %2. Recipes have not been changed.', Comment = 'ESP="Se ha traspasado Total coste a Coste final manual en %1 líneas. Líneas que ya tenían el mismo importe: %2. No se han modificado las recetas."';
                 begin
                     CurrPage.SaveRecord();
-                    jmcModelCode := GetModelCode();
-                    jmcCalculation.RecalculateProduction(jmcModelCode);
-                    jmcModel.Get(jmcModelCode);
-                    jmcLine.SetRange("JMC Model Code", jmcModelCode);
-                    jmcLine.SetFilter("JMC Calculation Issue", '<>%1', '');
-                    if (not jmcLine.IsEmpty()) or (jmcModel."JMC Sales Pending Industrial" <> 0) or (jmcModel."JMC Sales Pending Management" <> 0) or (jmcModel."JMC Resource Cost Pending" <> 0) then
-                        Message(jmcPartialLbl, jmcLine.Count(), jmcModel."JMC Resource Cost Pending")
-                    else
-                        Message(jmcCompletedLbl);
+                    if not Confirm(jmcConfirmLbl, false) then
+                        exit;
+                    CopyTotalCosts(jmcCopied, jmcUnchanged);
+                    Rec.Get(Rec."JMC Model Code", Rec."JMC Line No.");
                     CurrPage.Update(false);
+                    Message(jmcCompletedLbl, jmcCopied, jmcUnchanged);
                 end;
             }
             action(JMCApplyCACostToRecipe)
             {
-                Caption = 'Apply Final Cost to Catering Recipes', Comment = 'ESP="Aplicar coste final a recetas de Catering"';
+                Caption = 'Apply CA Cost', Comment = 'ESP="Aplicar coste CA"';
                 ToolTip = 'Applies the final structure cost of eligible CATERING products to C01 in recipe version 0. Percentage values are converted to euro amounts and the C01 type is set to Amount. Unchanged values are not recorded in the history; ineligible lines are skipped.', Comment = 'ESP="Aplica el coste final de estructura al C01 de la versión 0 de receta de los productos aptos de CATERING. Los porcentajes se convierten a importes en euros y el tipo de C01 se establece como Importe. Los valores sin cambios no se guardan en el histórico; se omiten las líneas no aptas."';
                 ApplicationArea = All;
                 Image = Apply;
+                Visible = JMCIsCatering;
 
                 trigger OnAction()
                 begin
@@ -259,10 +238,11 @@ page 53124 "JMC Cost Model Lines"
             }
             action(JMCApplyPTCostToRecipe)
             {
-                Caption = 'Apply Final Cost to Industry Recipes', Comment = 'ESP="Aplicar coste final a recetas de Alimentación"';
+                Caption = 'Apply PT Cost', Comment = 'ESP="Aplicar coste PT"';
                 ToolTip = 'Applies the final structure cost of eligible ALIMENTACION products to C01 in recipe version 0. Percentage values are converted to euro amounts and the C01 type is set to Amount. Unchanged values are not recorded in the history; ineligible lines are skipped.', Comment = 'ESP="Aplica el coste final de estructura al C01 de la versión 0 de receta de los productos aptos de ALIMENTACION. Los porcentajes se convierten a importes en euros y el tipo de C01 se establece como Importe. Los valores sin cambios no se guardan en el histórico; se omiten las líneas no aptas."';
                 ApplicationArea = All;
                 Image = Apply;
+                Visible = JMCIsIndustry;
 
                 trigger OnAction()
                 begin
@@ -271,6 +251,61 @@ page 53124 "JMC Cost Model Lines"
             }
         }
     }
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        JMCIsCatering := Rec."JMC Business Line" = 'CATERING';
+        JMCIsIndustry := Rec."JMC Business Line" = 'ALIMENTACION';
+    end;
+
+    var
+        JMCIsCatering: Boolean;
+        JMCIsIndustry: Boolean;
+
+    [CommitBehavior(CommitBehavior::Error)]
+    local procedure CopyTotalCosts(var jmcCopied: Integer; var jmcUnchanged: Integer)
+    var
+        jmcModel: Record "JMC Cost Model";
+        jmcLine: Record "JMC Cost Model Line";
+        jmcSelectedLines: Record "JMC Cost Model Line" temporary;
+        jmcSavedLine: Record "JMC Cost Model Line";
+        jmcDetail: Codeunit "JMC Cost Calculation Detail";
+        jmcExpected: Decimal;
+        jmcNoLinesErr: Label 'No product lines match the current filters.', Comment = 'ESP="Ninguna línea de producto cumple los filtros actuales."';
+        jmcRecalculateErr: Label 'Calculate all costs again before transferring. Calculation reloads final manual costs from C01 and discards unapplied manual changes.', Comment = 'ESP="Calcule todos los costes de nuevo antes de traspasar. El cálculo vuelve a leer los costes finales manuales de C01 y descarta los cambios manuales no aplicados."';
+        jmcNotSavedErr: Label 'The cost transfer for item %1 could not be verified. No costs have been transferred.', Comment = 'ESP="No se ha podido verificar el traspaso de costes del producto %1. No se ha traspasado ningún coste."';
+    begin
+        jmcCopied := 0;
+        jmcUnchanged := 0;
+        jmcModel.LockTable();
+        jmcModel.Get(GetModelCode());
+        if not jmcDetail.HasCentPrecision(jmcModel."JMC Code") then
+            Error(jmcRecalculateErr);
+        jmcLine.Copy(Rec);
+        jmcLine.SetCurrentKey("JMC Model Code", "JMC Line No.");
+        if not jmcLine.FindSet(true) then
+            Error(jmcNoLinesErr);
+        repeat
+            jmcSelectedLines := jmcLine;
+            jmcSelectedLines.Insert(false);
+        until jmcLine.Next() = 0;
+        jmcLine.Reset();
+        jmcSelectedLines.FindSet();
+        repeat
+            jmcLine.Get(jmcSelectedLines."JMC Model Code", jmcSelectedLines."JMC Line No.");
+            if jmcLine."JMC Final Cost" = jmcLine."JMC Total Cost" then
+                jmcUnchanged += 1
+            else begin
+                jmcExpected := jmcLine."JMC Total Cost";
+                jmcLine.Validate("JMC Final Cost", jmcExpected);
+                jmcLine.Modify(true);
+                jmcSavedLine.Get(jmcLine."JMC Model Code", jmcLine."JMC Line No.");
+                if jmcSavedLine."JMC Final Cost" <> jmcExpected then
+                    Error(jmcNotSavedErr, jmcLine."JMC Item No.");
+                jmcCopied += 1;
+            end;
+        until jmcSelectedLines.Next() = 0;
+    end;
 
     local procedure GetModelCode(): Code[20]
     var

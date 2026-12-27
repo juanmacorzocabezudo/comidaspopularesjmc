@@ -204,11 +204,14 @@ table 53103 "JMC Cost Model Line"
             Caption = 'Final Manual Cost', Comment = 'ESP="Coste final manual"';
             DecimalPlaces = 2 : 2;
             MinValue = 0;
-            ToolTip = 'Specifies the structure cost retained for this line. Calculate All Costs reads C01 from the recipe; Recalculate Costs keeps the manual value. Use the CA or PT apply action to update the recipe.', Comment = 'ESP="Especifica el coste de estructura que se mantiene para esta línea. Calcular todos los costes lee C01 de la receta; Recalcular costes conserva el valor manual. Use la acción de aplicar CA o PT para actualizar la receta."';
+            ToolTip = 'Specifies the structure cost retained for this line. Calculate All Costs reads C01 from the recipe. Transfer Costs replaces this value with Total Cost. Use the CA or PT apply action to update the recipe.', Comment = 'ESP="Especifica el coste de estructura que se mantiene para esta línea. Calcular todos los costes lee C01 de la receta. Traspasar costes sustituye este valor por Total coste. Use la acción de aplicar CA o PT para actualizar la receta."';
 
             trigger OnValidate()
             begin
-                TestManualTotals();
+                if "JMC Final Cost" < 0 then
+                    FieldError("JMC Final Cost");
+                "JMC Final Cost" := Round("JMC Final Cost", 0.01);
+                RecalculateCostDifference();
             end;
         }
         field(33; "JMC Cost Difference"; Decimal)
@@ -216,7 +219,7 @@ table 53103 "JMC Cost Model Line"
             Caption = 'Cost Difference', Comment = 'ESP="Diferencia de coste"';
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Shows Final Manual Cost minus Total Cost in euros per line unit. A negative value means the manual cost is lower than the calculated cost. After changing theoretical production quantity, the last difference remains until costs are recalculated.', Comment = 'ESP="Muestra Coste final manual menos Total coste en euros por unidad de la línea. Un valor negativo indica que el coste manual es menor que el coste calculado. Al cambiar la cantidad teórica de fabricación se conserva la última diferencia hasta recalcular los costes."';
+            ToolTip = 'Shows Final Manual Cost minus Total Cost in euros per line unit. A negative value means the manual cost is lower than the calculated cost.', Comment = 'ESP="Muestra Coste final manual menos Total coste en euros por unidad de la línea. Un valor negativo indica que el coste manual es menor que el coste calculado."';
         }
         field(31; "JMC Manual Totals Ready"; Boolean)
         {
@@ -230,7 +233,7 @@ table 53103 "JMC Cost Model Line"
         }
         field(34; "JMC Actual Production Qty."; Decimal)
         {
-            Caption = 'Actual Production Quantity', Comment = 'ESP="Cantidad real fabricación"';
+            Caption = 'Actual Production Quantity', Comment = 'ESP="Cantidad de fabricación"';
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Editable = false;
@@ -238,18 +241,10 @@ table 53103 "JMC Cost Model Line"
         field(35; "JMC Theoretical Production Qty."; Decimal)
         {
             Caption = 'Theoretical Production Quantity', Comment = 'ESP="Cantidad teórica fabricación"';
-            ToolTip = 'Specifies the production quantity used when recalculating costs, in the unit of this line. Zero excludes the line from allocation.', Comment = 'ESP="Especifica la cantidad de fabricación utilizada al recalcular costes, en la unidad de esta línea. El cero excluye la línea del reparto."';
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             MinValue = 0;
-
-            trigger OnValidate()
-            begin
-                if "JMC Theoretical Production Qty." <> xRec."JMC Theoretical Production Qty." then begin
-                    "JMC Manual Totals Ready" := false;
-                    "JMC Structure Totals Ready" := false;
-                end;
-            end;
+            Editable = false;
         }
         field(36; "JMC Production Unit Factor"; Decimal)
         {
@@ -275,7 +270,7 @@ table 53103 "JMC Cost Model Line"
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Shows fixed and direct personnel cost per unit allocated to this product line.', Comment = 'ESP="Muestra el coste fijo y directo de personal por unidad asignado a esta línea de producto."';
+            ToolTip = 'Shows fixed personnel structure cost per unit allocated to this product line. Direct personnel is not added.', Comment = 'ESP="Muestra el coste de estructura de personal fijo por unidad asignado a esta línea de producto. No se añade el personal directo."';
         }
         field(40; "JMC Personnel Cost Pct."; Decimal)
         {
@@ -291,7 +286,7 @@ table 53103 "JMC Cost Model Line"
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Shows the total fixed and direct personnel amount allocated to this product and unit for the whole period.', Comment = 'ESP="Muestra el importe total de personal fijo y directo asignado a este producto y unidad para todo el periodo."';
+            ToolTip = 'Shows the fixed personnel structure amount allocated to this product and unit for the whole period, excluding direct personnel.', Comment = 'ESP="Muestra el importe de estructura de personal fijo asignado a este producto y unidad para todo el periodo, excluyendo el personal directo."';
         }
         field(42; "JMC Business Line"; Code[20])
         {
@@ -314,7 +309,7 @@ table 53103 "JMC Cost Model Line"
             DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Editable = false;
-            ToolTip = 'Stores person resource cost from posted assembly orders for this output item, regardless of resource cost type.', Comment = 'ESP="Guarda el coste de recursos de tipo persona de los pedidos de ensamblado registrados para este producto de salida, con independencia del tipo de coste del recurso."';
+            ToolTip = 'Stores direct assembly personnel for reference only. This amount is not added to Total Cost or allocated structure.', Comment = 'ESP="Guarda el personal directo de ensamblados solo como referencia. Este importe no se suma a Total coste ni a la estructura repartida."';
         }
         field(45; "JMC Recipe C01 Cost Type"; Enum "JMC Cost Value Type")
         {
@@ -356,9 +351,17 @@ table 53103 "JMC Cost Model Line"
 
     trigger OnModify()
     begin
-        RecalculateCosts();
-        if "JMC Manual Totals Ready" and "JMC Structure Totals Ready" then
-            Validate("JMC Final Cost");
+        if ("JMC Industrial Cost" <> xRec."JMC Industrial Cost") or
+           ("JMC Management Cost" <> xRec."JMC Management Cost") or
+           ("JMC Personnel Cost" <> xRec."JMC Personnel Cost") or
+           ("JMC Recipe BOM Cost" <> xRec."JMC Recipe BOM Cost") or
+           ("JMC Cost Value Type" <> xRec."JMC Cost Value Type") or
+           ("JMC Direct Assembly Personnel" <> xRec."JMC Direct Assembly Personnel")
+        then
+            RecalculateCosts()
+        else
+            RecalculateCostDifference();
+        Validate("JMC Final Cost");
         InvalidateCalculation("JMC Model Code");
     end;
 
@@ -390,7 +393,7 @@ table 53103 "JMC Cost Model Line"
     begin
         if "JMC Recipe BOM Cost" = 0 then begin
             if ("JMC Industrial Cost" <> 0) or ("JMC Management Cost" <> 0) or
-                (("JMC Personnel Cost" <> 0) and ("JMC Direct Assembly Personnel" = 0))
+               ("JMC Personnel Cost" <> 0)
             then
                 Error(jmcRecipeCostRequiredErr);
             "JMC Industrial Cost Pct." := 0;
@@ -404,14 +407,14 @@ table 53103 "JMC Cost Model Line"
         if "JMC Cost Value Type" = "JMC Cost Value Type"::Percentage then
             "JMC Total Cost" := "JMC Industrial Cost Pct." + "JMC Management Cost Pct." + "JMC Personnel Cost Pct."
         else
-            "JMC Total Cost" := "JMC Industrial Cost" + "JMC Management Cost" + "JMC Personnel Cost";
-        "JMC EXWORK Standard" := "JMC Industrial Cost" + "JMC Management Cost" + "JMC Personnel Cost";
+            "JMC Total Cost" := Round("JMC Industrial Cost" + "JMC Management Cost" + "JMC Personnel Cost", 0.01);
+        "JMC EXWORK Standard" := Round("JMC Industrial Cost" + "JMC Management Cost" + "JMC Personnel Cost", 0.01);
         RecalculateCostDifference();
     end;
 
     procedure RecalculateCostDifference()
     begin
-        "JMC Cost Difference" := "JMC Final Cost" - "JMC Total Cost";
+        "JMC Cost Difference" := Round("JMC Final Cost" - "JMC Total Cost", 0.01);
     end;
 
     procedure ResetFinalTotals()
@@ -436,10 +439,14 @@ table 53103 "JMC Cost Model Line"
     procedure TestManualTotals()
     var
         jmcModel: Record "JMC Cost Model";
+        jmcDetail: Codeunit "JMC Cost Calculation Detail";
         jmcRecalculateErr: Label 'Calculate this model again before editing, simulating or applying final totals for this line. The line must be eligible and have no calculation issue.', Comment = 'ESP="Calcule de nuevo este modelo antes de editar, simular o aplicar los totales finales de esta línea. Debe ser apta y no tener incidencias."';
     begin
         jmcModel.Get("JMC Model Code");
-        if not jmcModel."JMC Personnel Sources Ready" then
+        if not jmcModel."JMC Personnel Sources Ready" or not jmcDetail.HasCentPrecision("JMC Model Code") or
+           not jmcDetail.HasPersonnelStructureTotals("JMC Model Code") or
+           not jmcDetail.HasPayrollAccountExclusion("JMC Model Code")
+        then
             Error(jmcRecalculateErr);
         if not "JMC Manual Totals Ready" or not "JMC Structure Totals Ready" or not "JMC Allocation Eligible" or ("JMC Calculation Issue" <> '') then
             Error(jmcRecalculateErr);
@@ -453,7 +460,7 @@ table 53103 "JMC Cost Model Line"
         TestManualTotals();
         // Euros per line unit; a percentage is applied to the saved recipe cost of the same unit.
         if "JMC Cost Value Type" = "JMC Cost Value Type"::Percentage then
-            exit("JMC Final Cost" * "JMC Recipe BOM Cost" / 100);
-        exit("JMC Final Cost");
+            exit(Round("JMC Final Cost" * "JMC Recipe BOM Cost" / 100, 0.01));
+        exit(Round("JMC Final Cost", 0.01));
     end;
 }

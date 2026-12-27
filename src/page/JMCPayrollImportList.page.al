@@ -67,13 +67,6 @@ page 53154 "JMC Payroll Import List"
         }
         area(Navigation)
         {
-            action(HistoryEntries)
-            {
-                Caption = 'Payroll History Entries', Comment = 'ESP="Movimientos históricos de nóminas"';
-                ToolTip = 'Open the auxiliary payroll history by resource, date and account.', Comment = 'ESP="Abre el histórico auxiliar de nóminas por recurso, fecha y cuenta."';
-                Image = LedgerEntries;
-                RunObject = page "JMC Payroll History Entries";
-            }
             action(Setup)
             {
                 Caption = 'Setup', Comment = 'ESP="Configuración"';
@@ -86,7 +79,6 @@ page 53154 "JMC Payroll Import List"
         {
             actionref(ImportExcel_Promoted; ImportExcel) { }
             actionref(ImportHistory_Promoted; ImportHistory) { }
-            actionref(HistoryEntries_Promoted; HistoryEntries) { }
             actionref(Setup_Promoted; Setup) { }
         }
     }

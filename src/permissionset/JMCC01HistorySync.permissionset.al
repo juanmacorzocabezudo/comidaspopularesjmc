@@ -4,6 +4,6 @@ permissionset 53102 "JMC C01 HISTORY SYNC"
     Assignable = true;
 
     Permissions =
-        tabledata "JMC C01 Cost History" = Rm,
+        tabledata "JMC C01 Cost History" = rm,
         codeunit "JMC C01 Cost History Events" = X;
 }

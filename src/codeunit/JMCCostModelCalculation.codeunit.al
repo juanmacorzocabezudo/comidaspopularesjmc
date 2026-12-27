@@ -1,5 +1,8 @@
 codeunit 53104 "JMC Cost Model Calculation"
 {
+    Permissions = tabledata "JMC Payroll Import Header" = R,
+                  tabledata "JMC Payroll Posting Detail" = R;
+
     [CommitBehavior(CommitBehavior::Error)]
     procedure Calculate(jmcModelCode: Code[20]; jmcStartingDate: Date; jmcEndingDate: Date; jmcAccountFilter: Text[250])
     var
@@ -16,6 +19,8 @@ codeunit 53104 "JMC Cost Model Calculation"
         JMCDetail.Initialize(jmcModelCode);
         jmcCostModel.LockTable();
         jmcCostModel.Get(jmcModelCode);
+        CheckPayrollImports(jmcStartingDate, jmcEndingDate);
+        LoadPayrollAccounts();
         ReadProductionCosts(jmcCostModel, jmcStartingDate, jmcEndingDate);
         SynchronizeProducts(jmcModelCode, jmcStartingDate, jmcEndingDate);
         ReadPersonnelCosts(jmcCostModel, jmcStartingDate, jmcEndingDate, jmcAccountFilter);
@@ -43,8 +48,10 @@ codeunit 53104 "JMC Cost Model Calculation"
         jmcCostModel.LockTable();
         jmcCostModel.Get(jmcModelCode);
         jmcCostModel.TestField("JMC Calculated At");
-        if not jmcCostModel."JMC Personnel Sources Ready" or not JMCDetail.HasAllPersonnelSources(jmcModelCode) or
-           not JMCDetail.HasInclusiveProductionSources(jmcModelCode)
+        if not jmcCostModel."JMC Payroll Allocation Ready" or not jmcCostModel."JMC Personnel Sources Ready" or
+           not JMCDetail.HasCentPrecision(jmcModelCode) or not JMCDetail.HasAllPersonnelSources(jmcModelCode) or
+           not JMCDetail.HasInclusiveProductionSources(jmcModelCode) or
+           not JMCDetail.HasPersonnelStructureTotals(jmcModelCode) or not JMCDetail.HasPayrollAccountExclusion(jmcModelCode)
         then
             Error(jmcSnapshotErr);
         jmcCostModel.ApplyAllocationPercentages();
@@ -104,6 +111,92 @@ codeunit 53104 "JMC Cost Model Calculation"
         Clear(JMCBases);
         Clear(JMCBusinessQuantityBases);
         Clear(JMCPendingFunds);
+        Clear(JMCCheckedPayrollImports);
+        Clear(JMCPayrollAccounts);
+    end;
+
+    local procedure CheckPayrollImports(jmcStartingDate: Date; jmcEndingDate: Date)
+    var
+        jmcHeader: Record "JMC Payroll Import Header";
+        jmcEntry: Record "G/L Entry";
+    begin
+        jmcHeader.SetRange("JMC Consolidated Journal", true);
+        jmcHeader.SetFilter("JMC Status", '%1|%2', jmcHeader."JMC Status"::"Journal Created", jmcHeader."JMC Status"::Processed);
+        jmcHeader.SetFilter("JMC Date From", '..%1', jmcEndingDate);
+        jmcHeader.SetFilter("JMC Date To", '%1..', jmcStartingDate);
+        if jmcHeader.FindSet() then
+            repeat
+                CheckPayrollImport(jmcHeader."JMC No.");
+            until jmcHeader.Next() = 0;
+        jmcHeader.Reset();
+        jmcHeader.SetRange("JMC Historical", true);
+        jmcHeader.SetFilter("JMC Status", '%1|%2|%3', jmcHeader."JMC Status"::Pending,
+            jmcHeader."JMC Status"::Validated, jmcHeader."JMC Status"::"History Archived");
+        jmcHeader.SetFilter("JMC Date From", '..%1', jmcEndingDate);
+        jmcHeader.SetFilter("JMC Date To", '%1..', jmcStartingDate);
+        if jmcHeader.FindSet() then
+            repeat
+                CheckPayrollImport(jmcHeader."JMC No.");
+            until jmcHeader.Next() = 0;
+        jmcEntry.SetRange("Posting Date", jmcStartingDate, jmcEndingDate);
+        jmcEntry.SetFilter("JMC Payroll Import No.", '<>%1', 0);
+        jmcEntry.SetLoadFields("JMC Payroll Import No.");
+        if jmcEntry.FindSet() then
+            repeat
+                CheckPayrollImport(jmcEntry."JMC Payroll Import No.");
+            until jmcEntry.Next() = 0;
+    end;
+
+    local procedure CheckPayrollImport(jmcImportNo: Integer)
+    var
+        jmcHeader: Record "JMC Payroll Import Header";
+        jmcEntry: Record "G/L Entry";
+        jmcDetail: Record "JMC Payroll Posting Detail";
+        jmcReconciliation: Codeunit "JMC Payroll Reconciliation";
+        jmcUnprocessedErr: Label 'Payroll import %1 has posted entries but is not processed. Reconcile and mark it as processed before calculating costs.', Comment = 'ESP="La importación de nóminas %1 tiene movimientos registrados pero no está procesada. Concilíela y márquela como procesada antes de calcular los costes."';
+        jmcUntracedErr: Label 'Payroll import %1 was created without posting trace. Review and reconcile it before calculating costs.', Comment = 'ESP="La importación de nóminas %1 se creó sin trazabilidad contable. Revísela y concíliela antes de calcular costes."';
+        jmcInvalidPayrollStateErr: Label 'Payroll import %1 has an unexpected status for its posted entries or resource detail.', Comment = 'ESP="La importación de nóminas %1 tiene un estado inesperado para sus movimientos registrados o su detalle por recurso."';
+        jmcHistoryPendingErr: Label 'Historical payroll import %1 must be consolidated before calculating costs.', Comment = 'ESP="La importación histórica de nóminas %1 debe consolidarse antes de calcular los costes."';
+        jmcHistoryDetailErr: Label 'Historical payroll import %1 has no resource detail. Review the import before calculating costs.', Comment = 'ESP="La importación histórica de nóminas %1 no tiene detalle por recurso. Revise la importación antes de calcular los costes."';
+    begin
+        if JMCCheckedPayrollImports.ContainsKey(jmcImportNo) then
+            exit;
+        jmcHeader.Get(jmcImportNo);
+        if jmcHeader."JMC Historical" then begin
+            if jmcHeader."JMC Status" <> jmcHeader."JMC Status"::"History Archived" then
+                Error(jmcHistoryPendingErr, jmcImportNo);
+            jmcDetail.SetRange("JMC Import No.", jmcImportNo);
+            if jmcDetail.IsEmpty() then
+                Error(jmcHistoryDetailErr, jmcImportNo);
+            JMCCheckedPayrollImports.Add(jmcImportNo, true);
+            exit;
+        end;
+        jmcHeader.TestField("JMC Consolidated Journal", true);
+        if not jmcHeader."JMC Payroll Trace Enabled" then
+            Error(jmcUntracedErr, jmcImportNo);
+        if not (jmcHeader."JMC Status" in [jmcHeader."JMC Status"::"Journal Created", jmcHeader."JMC Status"::Processed]) then
+            Error(jmcInvalidPayrollStateErr, jmcImportNo);
+        if jmcHeader."JMC Status" = jmcHeader."JMC Status"::Processed then
+            jmcReconciliation.VerifyPostedImport(jmcHeader)
+        else begin
+            jmcEntry.SetRange("JMC Payroll Import No.", jmcImportNo);
+            if not jmcEntry.IsEmpty() then
+                Error(jmcUnprocessedErr, jmcImportNo);
+        end;
+        JMCCheckedPayrollImports.Add(jmcImportNo, true);
+    end;
+
+    local procedure LoadPayrollAccounts()
+    var
+        jmcDetail: Record "JMC Payroll Posting Detail";
+    begin
+        jmcDetail.SetLoadFields("JMC G/L Account No.");
+        if jmcDetail.FindSet() then
+            repeat
+                jmcDetail.TestField("JMC G/L Account No.");
+                if not JMCPayrollAccounts.ContainsKey(jmcDetail."JMC G/L Account No.") then
+                    JMCPayrollAccounts.Add(jmcDetail."JMC G/L Account No.", true);
+            until jmcDetail.Next() = 0;
     end;
 
     local procedure ReadProductionCosts(var jmcCostModel: Record "JMC Cost Model"; jmcStartingDate: Date; jmcEndingDate: Date)
@@ -144,7 +237,7 @@ codeunit 53104 "JMC Cost Model Calculation"
                                 jmcIncludeLine := jmcResource.Type = jmcResource.Type::Machine;
                             end;
                             if jmcIncludeLine then begin
-                                JMCProductionCostBases.Set(jmcItemNo, JMCProductionCostBases.Get(jmcItemNo) + jmcPostedLine."Cost Amount");
+                                JMCProductionCostBases.Set(jmcItemNo, JMCProductionCostBases.Get(jmcItemNo) + RoundAmount(jmcPostedLine."Cost Amount"));
                                 JMCDetail.AddProductionLine(jmcPostedHeader, jmcPostedLine, jmcBusiness, jmcEffectiveDate);
                             end;
                         until jmcPostedLine.Next() = 0;
@@ -256,23 +349,27 @@ codeunit 53104 "JMC Cost Model Calculation"
         jmcAccount.SetFilter("JMC Cost Type", '%1|%2', jmcAccount."JMC Cost Type"::Fixed, jmcAccount."JMC Cost Type"::" ");
         if jmcAccount.FindSet() then
             repeat
-                if (jmcAccount."JMC Cost Type" <> jmcAccount."JMC Cost Type"::" ") or
-                   (jmcAccount."JMC Cost Classification" <> jmcAccount."JMC Cost Classification"::" ")
+                if not JMCPayrollAccounts.ContainsKey(jmcAccount."No.") and
+                   ((jmcAccount."JMC Cost Type" <> jmcAccount."JMC Cost Type"::" ") or
+                    (jmcAccount."JMC Cost Classification" <> jmcAccount."JMC Cost Classification"::" "))
                 then begin
                     jmcClassification := jmcAccount."JMC Cost Classification".AsInteger();
                     jmcEntry.SetRange("G/L Account No.", jmcAccount."No.");
                     jmcEntry.SetRange("Posting Date", jmcStartingDate, jmcEndingDate);
-                    jmcEntry.SetLoadFields(Amount, "Posting Date", "Document No.", Description, "JMC Resource No.");
+                    jmcEntry.SetLoadFields(Amount, "Posting Date", "Document No.", Description, "JMC Resource No.", "JMC Payroll Import No.");
                     if jmcEntry.FindSet() then
                         repeat
+                            if jmcEntry."JMC Payroll Import No." <> 0 then
+                                CheckPayrollImport(jmcEntry."JMC Payroll Import No.");
                             if (jmcEntry."Posting Date" = NormalDate(jmcEntry."Posting Date")) and
-                               (jmcEntry."JMC Resource No." = '')
+                               (jmcEntry."JMC Resource No." = '') and
+                               (jmcEntry."JMC Payroll Import No." = 0)
                             then begin
                                 if (jmcAccount."JMC Cost Type" = jmcAccount."JMC Cost Type"::" ") or
                                    (jmcAccount."JMC Cost Classification" = jmcAccount."JMC Cost Classification"::" ")
                                 then
                                     Error(jmcPartialErr, jmcAccount."No.");
-                                jmcFunds[jmcClassification] += jmcEntry.Amount;
+                                jmcFunds[jmcClassification] += RoundAmount(jmcEntry.Amount);
                                 jmcHasEntries := true;
                                 JMCDetail.AddAccounting(jmcEntry, jmcAccount);
                             end;
@@ -281,24 +378,32 @@ codeunit 53104 "JMC Cost Model Calculation"
             until jmcAccount.Next() = 0;
         jmcCronus.SetRange("JMC Posting Date", jmcStartingDate, jmcEndingDate);
         jmcCronus.SetRange("JMC Movement Type", jmcCronus."JMC Movement Type"::Expense);
-        jmcCronus.SetRange("JMC Cost Type", jmcCronus."JMC Cost Type"::Fixed);
-        jmcCronus.SetFilter("JMC G/L Account No.", jmcAccountFilter);
+        jmcCronus.SetFilter("JMC G/L Account No.", '%1&<>%2', jmcAccountFilter, '64000000');
         jmcCronus.SetFilter("JMC Business Line", '%1|%2', 'CATERING', 'ALIMENTACION');
+        jmcCronus.SetRange("JMC Resource No.", '');
         if jmcCronus.FindSet() then
             repeat
                 if jmcCronus."JMC Posting Date" = NormalDate(jmcCronus."JMC Posting Date") then begin
-                    if jmcCronus."JMC Amount" > 0 then
-                        Error(jmcCronusSignErr, jmcCronus."JMC Entry No.");
                     jmcAccount.Get(jmcCronus."JMC G/L Account No.");
-                    jmcClassification := jmcAccount."JMC Cost Classification".AsInteger();
-                    if not (jmcClassification in [1, 2]) then
-                        Error(jmcCronusClassificationErr, jmcCronus."JMC Entry No.", jmcAccount."No.");
-                    jmcFunds[jmcClassification] -= jmcCronus."JMC Amount";
-                    jmcHasEntries := true;
-                    JMCDetail.AddCronus(jmcCronus, jmcAccount);
+                    if jmcAccount."JMC Cost Type" in [jmcAccount."JMC Cost Type"::Fixed, jmcAccount."JMC Cost Type"::Semivariable] then begin
+                        if jmcCronus."JMC Amount" > 0 then
+                            Error(jmcCronusSignErr, jmcCronus."JMC Entry No.");
+                        jmcClassification := jmcAccount."JMC Cost Classification".AsInteger();
+                        if not (jmcClassification in [1, 2]) then
+                            Error(jmcCronusClassificationErr, jmcCronus."JMC Entry No.", jmcAccount."No.");
+                        jmcFunds[jmcClassification] -= RoundAmount(jmcCronus."JMC Amount");
+                        jmcHasEntries := true;
+                        JMCDetail.AddCronus(jmcCronus, jmcAccount);
+                    end;
                 end;
             until jmcCronus.Next() = 0;
+        jmcCostModel."JMC Unapplied Payroll Cost" := jmcCostModel."JMC Variable Payroll Cost" -
+            jmcCostModel."JMC Catering Direct Personnel" - jmcCostModel."JMC Industry Direct Personnel";
+        if jmcCostModel."JMC Unapplied Payroll Cost" < 0 then
+            jmcCostModel."JMC Unapplied Payroll Cost" := 0;
+        jmcCostModel."JMC Payroll Allocation Ready" := true;
         if not jmcHasEntries and not JMCPositiveFixedPersonnelBeforeDeduction and (jmcCostModel."JMC Fixed Resource Cost" = 0) and
+           (jmcCostModel."JMC Unapplied Payroll Cost" = 0) and
            (jmcCostModel."JMC Catering Direct Personnel" = 0) and (jmcCostModel."JMC Industry Direct Personnel" = 0)
         then
             Error(jmcNoEntriesErr);
@@ -307,23 +412,26 @@ codeunit 53104 "JMC Cost Model Calculation"
                 Error(jmcNegativeErr, Enum::"JMC Cost Type"::Fixed, Enum::"JMC Cost Classification".FromInteger(jmcClassification), jmcFunds[jmcClassification]);
             jmcFunds[jmcClassification] := RoundAmount(jmcFunds[jmcClassification]);
         end;
+        jmcFunds[1] += jmcCostModel."JMC Unapplied Payroll Cost";
         jmcCostModel."JMC Fixed Industrial Fund" := jmcFunds[1];
         jmcCostModel."JMC Variable Industrial Fund" := 0;
         jmcCostModel."JMC Fixed Management Fund" := jmcFunds[2];
         jmcCostModel."JMC Variable Management Fund" := 0;
-        jmcCostModel.Validate("JMC Total Structure Cost", jmcFunds[1] + jmcFunds[2]);
+        jmcCostModel.Validate("JMC Total Structure Cost", jmcFunds[1] + jmcFunds[2] + jmcCostModel."JMC Fixed Resource Cost");
     end;
 
     local procedure ReadPersonnelCosts(var jmcCostModel: Record "JMC Cost Model"; jmcStartingDate: Date; jmcEndingDate: Date; jmcAccountFilter: Text[250])
     var
         jmcEntry: Record "G/L Entry";
-        jmcPayrollHistory: Record "JMC Payroll History Entry";
+        jmcPayrollPostingDetail: Record "JMC Payroll Posting Detail";
+        jmcPayrollHeader: Record "JMC Payroll Import Header";
         jmcAccount: Record "G/L Account";
         jmcResource: Record Resource;
         jmcDeduction: Record "JMC Personnel Deduction";
         jmcFixed: Decimal;
         jmcVariablePayroll: array[2] of Decimal;
         jmcDeductionTotal: Decimal;
+        jmcAmount: Decimal;
         jmcDirect: array[2] of Decimal;
         jmcNegativeCostErr: Label 'Net personnel cost is negative for %1 (%2). Review the source expenses and period.', Comment = 'ESP="El coste de personal es negativo para %1 (%2). Revise los gastos de origen y el periodo."';
         jmcDeductionLbl: Label 'Annual fixed personnel deduction', Comment = 'ESP="Descuento anual de personal fijo"';
@@ -335,44 +443,59 @@ codeunit 53104 "JMC Cost Model Calculation"
             jmcEntry.SetFilter("G/L Account No.", jmcAccountFilter);
         if jmcEntry.FindSet() then
             repeat
-                jmcAccount.Get(jmcEntry."G/L Account No.");
-                if (jmcEntry."Posting Date" = NormalDate(jmcEntry."Posting Date")) and
-                   (jmcAccount."Income/Balance" = jmcAccount."Income/Balance"::"Income Statement")
-                then begin
-                    jmcResource.Get(jmcEntry."JMC Resource No.");
-                    if jmcResource.Type = jmcResource.Type::Person then begin
-                        jmcResource.TestField("JMC Cost Type");
-                        if jmcResource."JMC Cost Type" = jmcResource."JMC Cost Type"::Fixed then begin
-                            jmcFixed += jmcEntry.Amount;
-                            JMCDetail.AddPersonnelSource(Database::"G/L Entry", jmcEntry."Entry No.", jmcEntry."Posting Date", jmcEntry."Document No.", jmcResource."No.", jmcEntry.Description, '', jmcEntry.Amount, 0, jmcEntry."Posting Date");
-                        end else
-                            if jmcResource."JMC Cost Type" = jmcResource."JMC Cost Type"::Variable then
-                                jmcVariablePayroll[1] += jmcEntry.Amount;
+                if jmcEntry."JMC Payroll Import No." <> 0 then
+                    CheckPayrollImport(jmcEntry."JMC Payroll Import No.");
+                if not JMCPayrollAccounts.ContainsKey(jmcEntry."G/L Account No.") then begin
+                    jmcAccount.Get(jmcEntry."G/L Account No.");
+                    if (jmcEntry."Posting Date" = NormalDate(jmcEntry."Posting Date")) and
+                       (jmcAccount."Income/Balance" = jmcAccount."Income/Balance"::"Income Statement")
+                    then begin
+                        jmcResource.Get(jmcEntry."JMC Resource No.");
+                        if jmcResource.Type = jmcResource.Type::Person then begin
+                            jmcResource.TestField("JMC Cost Type");
+                            jmcAmount := RoundAmount(jmcEntry.Amount);
+                            if jmcResource."JMC Cost Type" = jmcResource."JMC Cost Type"::Fixed then begin
+                                jmcFixed += jmcAmount;
+                                JMCDetail.AddPersonnelSource(Database::"G/L Entry", jmcEntry."Entry No.", jmcEntry."Posting Date", jmcEntry."Document No.", jmcResource."No.", jmcEntry.Description, '', jmcAmount, 0, jmcEntry."Posting Date");
+                            end else
+                                if jmcResource."JMC Cost Type" = jmcResource."JMC Cost Type"::Variable then
+                                    jmcVariablePayroll[1] += jmcAmount;
+                        end;
                     end;
                 end;
             until jmcEntry.Next() = 0;
-        jmcPayrollHistory.SetRange("JMC Posting Date", jmcStartingDate, jmcEndingDate);
-        jmcPayrollHistory.SetFilter("JMC Resource No.", '<>%1', '');
+        jmcPayrollPostingDetail.SetRange("JMC Posting Date", jmcStartingDate, jmcEndingDate);
+        jmcPayrollPostingDetail.SetFilter("JMC Resource No.", '<>%1', '');
         if jmcAccountFilter <> '' then
-            jmcPayrollHistory.SetFilter("JMC G/L Account No.", jmcAccountFilter);
-        if jmcPayrollHistory.FindSet() then
+            jmcPayrollPostingDetail.SetFilter("JMC G/L Account No.", jmcAccountFilter);
+        if jmcPayrollPostingDetail.FindSet() then
             repeat
-                jmcAccount.Get(jmcPayrollHistory."JMC G/L Account No.");
-                if (jmcPayrollHistory."JMC Posting Date" = NormalDate(jmcPayrollHistory."JMC Posting Date")) and
+                jmcPayrollHeader.Get(jmcPayrollPostingDetail."JMC Import No.");
+                if jmcPayrollHeader."JMC Historical" then
+                    jmcPayrollHeader.TestField("JMC Status", jmcPayrollHeader."JMC Status"::"History Archived")
+                else
+                    jmcPayrollHeader.TestField("JMC Status", jmcPayrollHeader."JMC Status"::Processed);
+                CheckPayrollImport(jmcPayrollPostingDetail."JMC Import No.");
+                jmcAccount.Get(jmcPayrollPostingDetail."JMC G/L Account No.");
+                if (jmcPayrollPostingDetail."JMC Posting Date" = NormalDate(jmcPayrollPostingDetail."JMC Posting Date")) and
                    (jmcAccount."Income/Balance" = jmcAccount."Income/Balance"::"Income Statement")
                 then begin
-                    jmcResource.Get(jmcPayrollHistory."JMC Resource No.");
+                    jmcResource.Get(jmcPayrollPostingDetail."JMC Resource No.");
                     if jmcResource.Type = jmcResource.Type::Person then begin
                         jmcResource.TestField("JMC Cost Type");
+                        jmcAmount := RoundAmount(jmcPayrollPostingDetail."JMC Amount");
                         if jmcResource."JMC Cost Type" = jmcResource."JMC Cost Type"::Fixed then begin
-                            jmcFixed += jmcPayrollHistory."JMC Amount";
-                            JMCDetail.AddPayrollHistory(jmcPayrollHistory);
+                            jmcFixed += jmcAmount;
+                            JMCDetail.AddPayrollPostingDetail(jmcPayrollPostingDetail);
                         end else
                             if jmcResource."JMC Cost Type" = jmcResource."JMC Cost Type"::Variable then
-                                jmcVariablePayroll[2] += jmcPayrollHistory."JMC Amount";
+                                if jmcPayrollHeader."JMC Historical" then
+                                    jmcVariablePayroll[2] += jmcAmount
+                                else
+                                    jmcVariablePayroll[1] += jmcAmount;
                     end;
                 end;
-            until jmcPayrollHistory.Next() = 0;
+            until jmcPayrollPostingDetail.Next() = 0;
         ReadAssemblyPersonnel(jmcStartingDate, jmcEndingDate, jmcDirect);
         ReadEventResources(jmcCostModel, jmcStartingDate, jmcEndingDate, jmcDirect);
         if jmcFixed < 0 then
@@ -394,8 +517,9 @@ codeunit 53104 "JMC Cost Model Calculation"
                     if jmcDeduction."JMC Annual Amount" < 0 then
                         jmcDeduction.FieldError("JMC Annual Amount");
                     if jmcDeduction."JMC Annual Amount" <> 0 then begin
-                        jmcDeductionTotal += jmcDeduction."JMC Annual Amount";
-                        JMCDetail.AddPersonnelSource(0, 0, 0D, '', jmcDeduction."JMC Resource No.", jmcDeductionLbl, '', -jmcDeduction."JMC Annual Amount", 0, 0D);
+                        jmcAmount := RoundAmount(jmcDeduction."JMC Annual Amount");
+                        jmcDeductionTotal += jmcAmount;
+                        JMCDetail.AddPersonnelSource(0, 0, 0D, '', jmcDeduction."JMC Resource No.", jmcDeductionLbl, '', -jmcAmount, 0, 0D);
                     end;
                 end;
             until jmcDeduction.Next() = 0;
@@ -442,6 +566,7 @@ codeunit 53104 "JMC Cost Model Calculation"
         jmcBusiness: Code[20];
         jmcItemNo: Code[20];
         jmcEffectiveDate: Date;
+        jmcAmount: Decimal;
     begin
         if not JMCSelectedAssemblies.ContainsKey(jmcPostedHeader."No.") then
             exit;
@@ -455,12 +580,13 @@ codeunit 53104 "JMC Cost Model Calculation"
                 jmcResource.Get(jmcPostedLine."No.");
                 if jmcResource.Type = jmcResource.Type::Person then
                     if jmcPostedLine."Cost Amount" <> 0 then begin
-                        jmcDirect[BusinessIndex(jmcBusiness)] += jmcPostedLine."Cost Amount";
+                        jmcAmount := RoundAmount(jmcPostedLine."Cost Amount");
+                        jmcDirect[BusinessIndex(jmcBusiness)] += jmcAmount;
                         if JMCItemDirectPersonnel.ContainsKey(jmcItemNo) then
-                            JMCItemDirectPersonnel.Set(jmcItemNo, JMCItemDirectPersonnel.Get(jmcItemNo) + jmcPostedLine."Cost Amount")
+                            JMCItemDirectPersonnel.Set(jmcItemNo, JMCItemDirectPersonnel.Get(jmcItemNo) + jmcAmount)
                         else
-                            JMCItemDirectPersonnel.Add(jmcItemNo, jmcPostedLine."Cost Amount");
-                        JMCDetail.AddPersonnelSource(Database::"Posted Assembly Line", jmcPostedLine."Line No.", jmcPostedHeader."Posting Date", jmcPostedHeader."No.", jmcResource."No.", jmcPostedLine.Description, jmcBusiness, jmcPostedLine."Cost Amount", jmcPostedLine.Quantity, jmcEffectiveDate);
+                            JMCItemDirectPersonnel.Add(jmcItemNo, jmcAmount);
+                        JMCDetail.AddPersonnelSource(Database::"Posted Assembly Line", jmcPostedLine."Line No.", jmcPostedHeader."Posting Date", jmcPostedHeader."No.", jmcResource."No.", jmcPostedLine.Description, jmcBusiness, jmcAmount, jmcPostedLine.Quantity, jmcEffectiveDate);
                     end;
             until jmcPostedLine.Next() = 0;
     end;
@@ -481,7 +607,7 @@ codeunit 53104 "JMC Cost Model Calculation"
                 if jmcAssignment.FindSet() then
                     repeat
                         jmcResource.Get(jmcAssignment."Codigo Recurso");
-                        jmcAmount := jmcAssignment.Cantidad * jmcAssignment."Coste Unitario";
+                        jmcAmount := RoundAmount(jmcAssignment.Cantidad * jmcAssignment."Coste Unitario");
                         if jmcAmount <> 0 then
                             case jmcResource.Type of
                                 jmcResource.Type::Person:
@@ -649,7 +775,6 @@ codeunit 53104 "JMC Cost Model Calculation"
         jmcItem.Get(JMCTempLines."JMC Item No.");
         JMCTempLines."JMC Item Description" := jmcItem.Description;
         JMCTempLines."JMC Actual Production Qty." := 0;
-        JMCTempLines."JMC Theoretical Production Qty." := 0;
         JMCTempLines."JMC Production Unit Factor" := 1;
         if JMCSalesBaseTotals.ContainsKey(jmcItem."No.") then begin
             JMCTempLines."JMC Net Sales Quantity" := JMCSalesBaseTotals.Get(jmcItem."No.");
@@ -663,7 +788,6 @@ codeunit 53104 "JMC Cost Model Calculation"
             JMCTempLines."JMC Business Line" := JMCProductionBusinesses.Get(jmcItem."No.");
         if JMCItemDirectPersonnel.ContainsKey(jmcItem."No.") then
             JMCTempLines."JMC Direct Assembly Personnel" := JMCItemDirectPersonnel.Get(jmcItem."No.");
-        JMCTempLines."JMC Theoretical Production Qty." := JMCTempLines."JMC Actual Production Qty.";
         if not jmcStructureRecipes.GetStructureCost(jmcItem."No.", jmcStructurePercentage, jmcStructureValue) then begin
             JMCTempLines."JMC Calculation Issue" := jmcMissingC01Lbl;
             exit;
@@ -695,7 +819,7 @@ codeunit 53104 "JMC Cost Model Calculation"
         if jmcStructurePercentage then
             JMCTempLines."JMC Final Cost" := ConvertPercentageToAmount(jmcStructureValue, JMCTempLines."JMC Recipe BOM Cost")
         else
-            JMCTempLines."JMC Final Cost" := jmcStructureValue * JMCTempLines."JMC Production Unit Factor";
+            JMCTempLines."JMC Final Cost" := RoundAmount(jmcStructureValue * JMCTempLines."JMC Production Unit Factor");
         JMCTempLines."JMC Allocation Eligible" := true;
     end;
 
@@ -710,7 +834,7 @@ codeunit 53104 "JMC Cost Model Calculation"
         JMCTempLines."JMC Management Cost" := 0;
         JMCTempLines."JMC Personnel Cost" := 0;
         JMCTempLines."JMC Allocation Eligible" := JMCTempLines."JMC Calculation Issue" = '';
-        if JMCTempLines."JMC Allocation Eligible" and (JMCTempLines."JMC Theoretical Production Qty." <= 0) then begin
+        if JMCTempLines."JMC Allocation Eligible" and (JMCTempLines."JMC Actual Production Qty." <= 0) then begin
             JMCTempLines."JMC Calculation Issue" := jmcNoProductionLbl;
             JMCTempLines."JMC Allocation Eligible" := false;
         end;
@@ -726,7 +850,7 @@ codeunit 53104 "JMC Cost Model Calculation"
             if JMCTempLines."JMC Allocation Eligible" then begin
                 jmcBusiness := BusinessIndex(JMCTempLines."JMC Business Line");
                 JMCBases[jmcBusiness] += JMCTempLines."JMC Actual Production Cost Base";
-                JMCBusinessQuantityBases[jmcBusiness] += JMCTempLines."JMC Theoretical Production Qty." * JMCTempLines."JMC Production Unit Factor";
+                JMCBusinessQuantityBases[jmcBusiness] += JMCTempLines."JMC Actual Production Qty." * JMCTempLines."JMC Production Unit Factor";
             end;
         until JMCTempLines.Next() = 0;
     end;
@@ -788,7 +912,7 @@ codeunit 53104 "JMC Cost Model Calculation"
                         end;
                 end;
             until jmcBOM.Next() = 0;
-        jmcRecipeCost := jmcAssemblyInfo.CalcItemCosteCalculado(jmcItem, true);
+        jmcRecipeCost := RoundAmount(jmcAssemblyInfo.CalcItemCosteCalculado(jmcItem, true));
         if jmcRecipeCost <= 0 then begin
             jmcIssue := StrSubstNo(jmcRecipeErr, jmcItem."No.");
             exit(0);
@@ -801,18 +925,20 @@ codeunit 53104 "JMC Cost Model Calculation"
         jmcFunds: array[2, 2] of Decimal;
         jmcTotalIndustrial: Decimal;
         jmcTotalManagement: Decimal;
+        jmcCateringStructure: Decimal;
         jmcBusiness: Integer;
     begin
         jmcTotalIndustrial := jmcCostModel."JMC Fixed Industrial Fund";
         jmcTotalManagement := jmcCostModel."JMC Fixed Management Fund";
         jmcFunds[1, 1] := RoundAmount(jmcTotalIndustrial * jmcCostModel."JMC Catering Resource Pct." / 100);
         jmcFunds[2, 1] := jmcTotalIndustrial - jmcFunds[1, 1];
-        // Keep the category split consistent with the header's rounded business totals.
-        jmcFunds[1, 2] := jmcCostModel."JMC Catering Allocation" - jmcFunds[1, 1];
+        // Personnel is allocated separately below and must not enter the management fund.
+        jmcCateringStructure := jmcCostModel."JMC Catering Allocation" - jmcCostModel."JMC Catering Resource Allocation";
+        jmcFunds[1, 2] := jmcCateringStructure - jmcFunds[1, 1];
         jmcFunds[2, 2] := jmcTotalManagement - jmcFunds[1, 2];
         JMCDetail.AddBusinessFund(1, 1, jmcTotalIndustrial, jmcCostModel."JMC Catering Resource Pct.", 'A * B / 100', jmcTotalIndustrial * jmcCostModel."JMC Catering Resource Pct." / 100, jmcFunds[1, 1]);
         JMCDetail.AddBusinessFund(2, 1, jmcTotalIndustrial, jmcFunds[1, 1], 'A - B', jmcFunds[2, 1], jmcFunds[2, 1]);
-        JMCDetail.AddBusinessFund(1, 2, jmcCostModel."JMC Catering Allocation", jmcFunds[1, 1], 'A - B', jmcFunds[1, 2], jmcFunds[1, 2]);
+        JMCDetail.AddBusinessFund(1, 2, jmcCateringStructure, jmcFunds[1, 1], 'A - B', jmcFunds[1, 2], jmcFunds[1, 2]);
         JMCDetail.AddBusinessFund(2, 2, jmcTotalManagement, jmcFunds[1, 2], 'A - B', jmcFunds[2, 2], jmcFunds[2, 2]);
         for jmcBusiness := 1 to 2 do begin
             if JMCBases[jmcBusiness] <= 0 then begin
@@ -830,38 +956,14 @@ codeunit 53104 "JMC Cost Model Calculation"
     local procedure AllocateResourceCosts(var jmcCostModel: Record "JMC Cost Model")
     var
         jmcResourceFunds: array[2] of Decimal;
-        jmcAssemblyPersonnel: array[2] of Decimal;
-        jmcEventPersonnel: array[2] of Decimal;
-        jmcFixedPersonnel: array[2] of Decimal;
         jmcBusiness: Integer;
         jmcPending: Decimal;
-        jmcItemBusiness: Integer;
-        jmcDirectAmount: Decimal;
-        jmcDirectQuantityErr: Label 'Direct assembly personnel for item %1 cannot be assigned because its production quantity is not positive.', Comment = 'ESP="No se puede asignar el personal directo de ensamblado del producto %1 porque su cantidad de fabricación no es positiva."';
     begin
-        JMCTempLines.Reset();
-        if JMCTempLines.FindSet() then
-            repeat
-                jmcDirectAmount := JMCTempLines."JMC Direct Assembly Personnel";
-                if jmcDirectAmount <> 0 then begin
-                    if JMCTempLines."JMC Theoretical Production Qty." <= 0 then
-                        Error(jmcDirectQuantityErr, JMCTempLines."JMC Item No.");
-                    jmcItemBusiness := BusinessIndex(JMCTempLines."JMC Business Line");
-                    jmcAssemblyPersonnel[jmcItemBusiness] += jmcDirectAmount;
-                end;
-            until JMCTempLines.Next() = 0;
-        jmcFixedPersonnel[1] := RoundAmount(jmcCostModel."JMC Fixed Resource Cost" * jmcCostModel."JMC Catering Resource Pct." / 100);
-        jmcFixedPersonnel[2] := jmcCostModel."JMC Fixed Resource Cost" - jmcFixedPersonnel[1];
-        jmcEventPersonnel[1] := jmcCostModel."JMC Catering Direct Personnel" - jmcAssemblyPersonnel[1];
-        jmcEventPersonnel[2] := jmcCostModel."JMC Industry Direct Personnel" - jmcAssemblyPersonnel[2];
-        jmcResourceFunds[1] := jmcFixedPersonnel[1] + jmcEventPersonnel[1];
-        jmcResourceFunds[2] := jmcFixedPersonnel[2] + jmcEventPersonnel[2];
-        jmcCostModel."JMC Catering Resource Allocation" := jmcResourceFunds[1];
-        jmcCostModel."JMC Catering Resource Allocation" += jmcAssemblyPersonnel[1];
-        jmcCostModel."JMC Industry Resource Allocation" := jmcResourceFunds[2] + jmcAssemblyPersonnel[2];
+        jmcResourceFunds[1] := jmcCostModel."JMC Catering Resource Allocation";
+        jmcResourceFunds[2] := jmcCostModel."JMC Industry Resource Allocation";
         jmcCostModel."JMC Resource Cost Pending" := 0;
-        JMCDetail.AddPersonnelBusinessFund(1, jmcCostModel."JMC Fixed Resource Cost", jmcCostModel."JMC Catering Resource Pct.", jmcCostModel."JMC Catering Direct Personnel", jmcCostModel."JMC Catering Resource Allocation");
-        JMCDetail.AddPersonnelBusinessFund(2, jmcCostModel."JMC Fixed Resource Cost", jmcCostModel."JMC Catering Resource Pct.", jmcCostModel."JMC Industry Direct Personnel", jmcCostModel."JMC Industry Resource Allocation");
+        JMCDetail.AddPersonnelBusinessFund(1, jmcCostModel."JMC Fixed Resource Cost", jmcCostModel."JMC Catering Resource Pct.", jmcCostModel."JMC Catering Resource Allocation");
+        JMCDetail.AddPersonnelBusinessFund(2, jmcCostModel."JMC Fixed Resource Cost", jmcCostModel."JMC Catering Resource Pct.", jmcCostModel."JMC Industry Resource Allocation");
         for jmcBusiness := 1 to 2 do
             if jmcResourceFunds[jmcBusiness] <> 0 then
                 if JMCBusinessQuantityBases[jmcBusiness] > 0 then
@@ -870,19 +972,6 @@ codeunit 53104 "JMC Cost Model Calculation"
                     jmcPending += jmcResourceFunds[jmcBusiness];
                     JMCDetail.AddResourcePending(jmcBusiness, jmcResourceFunds[jmcBusiness]);
                 end;
-        JMCTempLines.Reset();
-        if JMCTempLines.FindSet() then
-            repeat
-                jmcDirectAmount := JMCTempLines."JMC Direct Assembly Personnel";
-                if jmcDirectAmount <> 0 then begin
-                    jmcItemBusiness := BusinessIndex(JMCTempLines."JMC Business Line");
-                    JMCTempLines."JMC Assigned Personnel Cost" += jmcDirectAmount;
-                    JMCTempLines."JMC Personnel Cost" :=
-                        JMCTempLines."JMC Assigned Personnel Cost" / JMCTempLines."JMC Theoretical Production Qty.";
-                    JMCDetail.AddDirectResourceAllocation(JMCTempLines, jmcItemBusiness, jmcDirectAmount);
-                    JMCTempLines.Modify(false);
-                end;
-            until JMCTempLines.Next() = 0;
         jmcCostModel."JMC Resource Cost Pending" := jmcPending;
     end;
 
@@ -901,7 +990,7 @@ codeunit 53104 "JMC Cost Model Calculation"
         jmcRemaining := jmcResourceFund;
         if JMCTempLines.FindSet() then
             repeat
-                jmcWeight := JMCTempLines."JMC Theoretical Production Qty." * JMCTempLines."JMC Production Unit Factor";
+                jmcWeight := JMCTempLines."JMC Actual Production Qty." * JMCTempLines."JMC Production Unit Factor";
                 if jmcCount = 1 then
                     jmcAssigned := jmcRemaining
                 else begin
@@ -909,7 +998,7 @@ codeunit 53104 "JMC Cost Model Calculation"
                     jmcAssigned := Minimum(jmcAssigned, jmcRemaining);
                 end;
                 JMCTempLines."JMC Assigned Personnel Cost" := jmcAssigned;
-                JMCTempLines."JMC Personnel Cost" := jmcAssigned / JMCTempLines."JMC Theoretical Production Qty.";
+                JMCTempLines."JMC Personnel Cost" := RoundAmount(jmcAssigned / JMCTempLines."JMC Actual Production Qty.");
                 JMCDetail.AddResourceAllocation(JMCTempLines, jmcBusiness, jmcWeight, JMCBusinessQuantityBases[jmcBusiness], jmcResourceFund, jmcAssigned);
                 JMCTempLines.Modify(false);
                 jmcRemaining -= jmcAssigned;
@@ -957,8 +1046,8 @@ codeunit 53104 "JMC Cost Model Calculation"
                 end;
                 JMCTempLines."JMC Assigned Industrial Cost" := jmcIndustrial;
                 JMCTempLines."JMC Assigned Management Cost" := jmcManagement;
-                JMCTempLines."JMC Industrial Cost" := jmcIndustrial / JMCTempLines."JMC Theoretical Production Qty.";
-                JMCTempLines."JMC Management Cost" := jmcManagement / JMCTempLines."JMC Theoretical Production Qty.";
+                JMCTempLines."JMC Industrial Cost" := RoundAmount(jmcIndustrial / JMCTempLines."JMC Actual Production Qty.");
+                JMCTempLines."JMC Management Cost" := RoundAmount(jmcManagement / JMCTempLines."JMC Actual Production Qty.");
                 JMCDetail.AddAllocation(
                     JMCTempLines, jmcBusiness, jmcWeight, JMCBases[jmcBusiness],
                     jmcIndustrialFund, jmcManagementFund, JMCRecipeCosts.Get(JMCTempLines."JMC Item No."));
@@ -1054,6 +1143,8 @@ codeunit 53104 "JMC Cost Model Calculation"
         JMCSelectedAssemblyItems: Dictionary of [Code[20], Code[20]];
         JMCEventDates: Dictionary of [Code[20], Date];
         JMCInvoiceServiceDates: Dictionary of [Code[20], Date];
+        JMCCheckedPayrollImports: Dictionary of [Integer, Boolean];
+        JMCPayrollAccounts: Dictionary of [Code[20], Boolean];
         JMCPositiveFixedPersonnelBeforeDeduction: Boolean;
         JMCItemDirectPersonnel: Dictionary of [Code[20], Decimal];
         JMCSalesBaseTotals: Dictionary of [Code[20], Decimal];

@@ -1,6 +1,24 @@
 # Importación de nóminas
 
-La importación de nóminas carga el Excel de la asesoría en una pantalla de revisión, genera una propuesta de asiento por trabajador y, cuando se confirma, crea las líneas en el diario general. **La aplicación no registra el diario**: el usuario lo revisa y lo registra con el proceso estándar de Business Central.
+La importación de nóminas carga el Excel de la asesoría en una pantalla de revisión. La **propuesta de asiento global** muestra el importe neto por cuenta de todas las nóminas; el **detalle de asiento por nómina** conserva las líneas editables por trabajador. Al confirmar, se crean las líneas globales en el diario general. **La aplicación no registra el diario**: el usuario lo revisa y lo registra con el proceso estándar de Business Central.
+
+La propuesta global es de solo lectura y usa las mismas sumas que la creación del diario. Tras modificar o dividir un detalle, guarde la línea y use **Actualizar propuesta** si necesita refrescarla. Se muestran las cuentas con importe neto distinto de cero; para corregirlas, modifique el detalle por nómina y vuelva a validar la importación. Si todas las cuentas tienen importe neto cero, no se crea un diario vacío.
+
+## Permisos de nóminas y estructura
+
+Además de los permisos generales y estándar de Business Central que correspondan a cada usuario y empresa, asigne estos conjuntos de forma independiente:
+
+| Conjunto | Acceso previsto |
+|---|---|
+| `JMC PAYROLL IMPORT` | Configuración, importación y detalle individual de nóminas, incluidas las vinculaciones con contabilidad. |
+| `JMC COST STRUCTURE` | Modelo de costes, cálculo, reparto y sus resultados. Sin el permiso de nóminas, oculta las fuentes individuales de personal fijo en el desglose. |
+| Ambos | Las dos funciones y el desglose completo de personal. |
+
+El permiso general `JMC CP BASE MGT` no concede acceso directo a esos datos. El cálculo de estructura dispone de lectura indirecta del detalle de nóminas y sus vinculaciones contables. Los usuarios de nóminas solo disponen de acceso indirecto al modelo para invalidar su cálculo al cambiar vinculaciones o consolidar una importación histórica. La sincronización del histórico C01 y la invalidación del modelo tras cambiar recursos usan permisos indirectos sin habilitar la lectura directa del modelo. El permiso de estructura permite eliminar factores de prioridad para poder cambiarlos de nivel mediante su eliminación y creación.
+
+Los permisos de Business Central son **aditivos**: `SUPER` u otros conjuntos pueden conceder acceso adicional. Revise las asignaciones efectivas por empresa y los permisos a diarios, movimientos contables, recursos y otras extensiones, que pueden contener información de personal y no quedan protegidos por estos conjuntos. Los costes C01 aplicados a recetas se consultan mediante sus permisos habituales. El acceso al desglose individual comprueba el permiso de lectura de la tabla de cabeceras de nóminas, no filtros de seguridad por trabajador; no use esta separación para restringir el detalle a determinados empleados.
+
+**Antes de usar esta separación en producción**, compruebe en un entorno de pruebas los accesos con usuarios general, solo nóminas, solo estructura y ambos permisos, incluyendo acceso directo a tablas, cálculo, desglose, análisis y apertura de recetas. La compilación no valida los permisos efectivos ni su comportamiento en ejecución.
 
 ## Configuración inicial
 
@@ -46,9 +64,9 @@ La importación normal y la histórica reconocen cualquiera de los ID separados 
 
 1. En **Importaciones de nóminas**, seleccione **Importar Excel**.
 2. Elija el fichero `.xlsx` de la asesoría. La aplicación crea una importación, lee las nóminas y muestra sus líneas.
-3. Revise el **Estado**, el nombre y el código de gestoría, el recurso relacionado, las fechas y los importes.
+3. Rellene **Mes** y **Año** en la cabecera con el periodo de las nóminas. Son obligatorios para crear el diario; no se deducen automáticamente de las fechas de cobro ni cambian la fecha contable. Revise el **Estado**, el nombre y el código de gestoría, el recurso relacionado, las fechas y los importes.
 4. Si falta un recurso o el código coincide con varios recursos, corrija el ID en la ficha del recurso o seleccione el recurso correcto manualmente en la línea.
-5. Revise la propuesta de asiento de la nómina seleccionada en la subpágina inferior. Las líneas de propuesta se pueden modificar antes de crear el diario.
+5. Pulse **Asientos por recursos** en **Revisar** para ver todas las propuestas generadas para la importación, sin depender de la nómina seleccionada ni del filtro **Ver errores**. Desde el listado, use **Abrir asiento del recurso** para corregir una nómina. En las acciones de cada nómina se mantiene **Asiento por recurso**, que abre directamente esa nómina. También puede usar la subpágina inferior. Las líneas de propuesta se pueden modificar antes de crear el diario.
 6. Use **Regenerar todos los asientos** en la cabecera para reconstruir las propuestas de todas las nóminas de la importación con los importes del Excel y la configuración actual. Se perderán los cambios manuales de todas las propuestas; después, vuelva a validar.
 
 Si vuelve a importar un fichero en una importación que ya tiene líneas, se pedirá confirmación: las líneas actuales se eliminarán y se sustituirán por las del nuevo fichero.
@@ -67,6 +85,21 @@ Pulse **Validar**. Para las nóminas que todavía no tienen propuesta, la aplica
 
 Use **Ver errores** para filtrar las nóminas con errores o avisos y **Ver todas** para volver a mostrar el conjunto completo. Los errores impiden crear el diario. Los avisos, como una diferencia de totales, requieren confirmación al continuar.
 
+### Corregir el asiento de un recurso
+
+1. Seleccione la nómina que necesita corregir y pulse **Asiento por recurso**. La ventana solo muestra el asiento de esa nómina, aunque el mismo recurso tenga otras nóminas en la importación.
+2. Corrija el recurso o la fecha si procede. En el detalle puede modificar conceptos, cuentas, descripciones e importes al debe o al haber, añadir o eliminar líneas y usar **Dividir línea**.
+3. Cierre la ventana. Los cambios se guardan en la propuesta individual y la propuesta global se vuelve a cargar; no se edita directamente el detalle ya contabilizado.
+4. Pulse **Validar** para actualizar los errores y comprobar el cuadre y las sumas por columna del Excel. Los cambios manuales se mantienen al validar; **Regenerar asiento** los sustituye.
+
+Esta propuesta individual es la que se copia al detalle común por recurso al marcar la importación como procesada o al consolidar una importación histórica. Después de crear el diario o cerrar la importación, **Asiento por recurso** permite consultar el asiento, pero no modificarlo.
+
+### Consulta completa de asientos por recursos
+
+Busque **Nóminas - Asientos por recursos** para consultar el detalle guardado de las importaciones normales procesadas y de las históricas consolidadas, sin filtros iniciales de importación, recurso o periodo. Las propuestas aún no procesadas se revisan y corrigen desde la importación, no en esta lista.
+
+Esta página solo se concede mediante **JMC PAYROLL IMPORT** y exige lectura directa de las cabeceras de nóminas. No se añade al permiso general ni al de estructura; la lectura indirecta utilizada por el cálculo no habilita esta consulta. Siguen aplicándose los permisos adicionales y filtros de seguridad de Business Central.
+
 ### Corregir mapeos después de validar
 
 Si aparece un mensaje como «La columna `RTOS ESPEC` tiene importe pero no tiene concepto asignado en el mapeo»:
@@ -83,28 +116,39 @@ La validación conserva las propuestas que ya existen; por eso cambiar el mapeo,
 
 Cuando la importación esté validada y no tenga errores:
 
-1. Pulse **Crear diario** y confirme.
-2. La sección configurada debe estar vacía. La aplicación crea un documento por nómina en el diario general y guarda la plantilla, sección y números de documento en la importación.
+1. Rellene **Mes** y **Año**, pulse **Crear diario** y confirme. Por ejemplo, con **Diciembre** y **2026**, la descripción de las líneas del diario será **Importación de nóminas Diciembre 2026** en la interfaz española y se trasladará al movimiento contable al registrar. Esta descripción se aplica a los nuevos diarios; no modifica diarios ni movimientos ya existentes.
+2. La sección configurada debe estar vacía. La aplicación suma los importes por cuenta contable y crea una línea por cuenta para toda la importación, con un único número de documento y la fecha de cobro más reciente de las nóminas. Guarda la plantilla, sección y número de documento en la importación.
+   Las cuentas cuyo importe neto sea cero no generan línea; si todas quedan a cero, se debe revisar la propuesta antes de crear el diario.
 3. Pulse **Abrir diario** para revisar las líneas creadas. Los asientos todavía no están registrados.
 4. Registre el diario con el proceso estándar de Business Central.
-5. Cuando el diario se haya registrado, vuelva a la importación y pulse **Marcar como procesado**.
+5. Cuando el diario se haya registrado, vuelva a la importación y pulse **Marcar como procesado**. En ese momento se guarda el desglose original por nómina, recurso, cuenta y fecha de cobro. Antes de finalizar, se comprueba que las cuentas, los importes netos y la fecha de los movimientos contabilizados coincidan con la propuesta y que no queden líneas del diario de la importación. Si no coinciden, no se marca como procesada.
 
 Una importación en estado **Diario creado** o **Procesado** ya no se puede modificar ni volver a importar.
 
-Cada línea de diario de nómina guarda el **Código recurso** interno de BC. Al registrar el diario, ese código se copia al campo `JMC Resource No.` de los movimientos de contabilidad (campo 53100 de la extensión 53121, igual que en la rama `Modulo_Estructura`). Esto se aplica a los diarios creados con esta versión; no actualiza movimientos ya registrados.
+Las líneas consolidadas del diario no llevan un recurso individual. El detalle se conserva en `JMC Payroll Posting Detail` (tabla 53159), y el cálculo de estructura lo lee indirectamente cuando la importación está procesada. Los nuevos movimientos globales se identifican con el número de importación y se excluyen del gasto general para no sumarlos de nuevo; las demás entradas de la misma cuenta se siguen considerando. El cálculo vuelve a comprobar la conciliación y se detiene ante un diario registrado sin procesar o un movimiento revertido. Las fechas individuales del detalle pueden diferir de la fecha contable global: el cálculo de personal selecciona cada detalle por su fecha original.
 
-## Importar el histórico sin duplicar la contabilidad
+Los diarios individuales anteriores a la consolidación siguen usando `JMC Resource No.` en los movimientos contables. Las importaciones globales creadas con la versión intermedia anterior a esta trazabilidad no se identifican con seguridad: no deben marcarse como procesadas con este procedimiento y el cálculo del periodo afectado se detiene para su revisión. No se asigna trazabilidad automáticamente a movimientos ya existentes.
 
-1. En **Importaciones de nóminas**, seleccione **Importar histórico de nóminas** y elija el Excel y su hoja. La cabecera queda identificada como **Importación histórica**; el tipo no se puede cambiar desde la página.
+## Importar nóminas ya contabilizadas
+
+1. En **Importaciones de nóminas**, seleccione **Importar histórico de nóminas** y elija el Excel y su hoja. La cabecera queda identificada como **Importación histórica**; el tipo no se puede cambiar después de crearla.
 2. Revise las cuentas, el debe/haber y el mapeo de columnas. La columna **VEHÍCULOS** también se importa: asígnele un concepto o márquela como informativa si no debe generar asiento.
 3. Pulse **Validar**, corrija los errores y revise las propuestas por trabajador. Se exige un recurso válido y un asiento cuadrado por nómina. Las fechas históricas no tienen que estar dentro del período contable abierto y las cuentas auxiliares históricas pueden estar actualmente bloqueadas o no admitir registro directo, porque no se va a contabilizar.
 4. Si cambia el mapeo o la configuración, pulse **Regenerar todos los asientos** y vuelva a validar. En las propuestas históricas se conservan las regularizaciones de signo del Excel: un bruto o una SS empresa negativos invierten el lado habitual configurado. IRPF, retenciones, descuentos, anticipos y deducciones en especie tienen normalmente signo negativo en este formato.
-5. Pulse **Consolidar histórico de nóminas**. Se validan nuevamente las líneas y se copian sus asientos a **Movimientos históricos de nóminas**, con fecha, cuenta, concepto, debe, haber, importe firmado, código interno de recurso, columnas de origen y referencias a la importación y nómina. Los avisos y diferencias de totales requieren confirmación.
-6. La importación queda en **Histórico consolidado**, cerrada para edición y regeneración. Puede consultar sus movimientos desde la cabecera o abrir el histórico completo desde la lista o el buscador.
+5. Pulse **Consolidar histórico de nóminas**. Se valida de nuevo la importación y se copia el detalle a la tabla común, sin vincular movimientos contables. Los avisos y diferencias de totales requieren confirmación.
+6. La importación queda en **Histórico consolidado**, cerrada para edición y regeneración. Consulte su detalle en **Nóminas - Asientos por recursos**.
 
 **El histórico no crea diarios ni inserta, modifica o elimina movimientos de contabilidad.** Crear diario, abrir diario y marcar como procesado no están disponibles para importaciones históricas. Las nóminas ya consolidadas también se tienen en cuenta al detectar duplicados en importaciones posteriores, tanto normales como históricas.
 
-El detalle consolidado está en la tabla `JMC Payroll History Entry` (53158), con índices por recurso/fecha/cuenta y cuenta/fecha/recurso. Su campo `JMC Resource No.` contiene el mismo código interno que los movimientos contables normales. La integración con el cálculo de estructura deberá consumir este detalle en lugar de sumar de nuevo el gasto de nómina ya contabilizado; no se ha modificado el cálculo en esta rama.
+Las importaciones normales e históricas consolidadas se guardan en la tabla común `JMC Payroll Posting Detail` (53159). El cálculo exige que los históricos que afectan al periodo estén consolidados y tengan detalle, pero no exige ni utiliza vínculos contables históricos. Las importaciones mensuales mantienen la comprobación de sus asientos globales y su detalle. El detalle se asigna al periodo por su fecha original.
+
+**Exclusión de cuentas acordada:** si una cuenta aparece en cualquier asiento por recurso, de cualquier fecha y de cualquier importación, se excluyen todos sus movimientos de la búsqueda de contabilidad del cálculo de estructura y de personal, también los que no sean de nóminas. Solo se toma de esa cuenta el detalle por recurso del periodo calculado. Cronus mantiene sus reglas propias. Esta exclusión puede omitir otros gastos de cuentas compartidas y se aplica incluso a periodos anteriores o posteriores al detalle; revisar la configuración de cuentas y los resultados antes de aplicar costes. La tabla de vinculaciones antiguas se conserva por compatibilidad, pero el cálculo ya no la utiliza. Tras actualizar, ejecutar **Calcular todos los costes**; los cálculos antiguos no se pueden simular, recalcular parcialmente ni aplicar con la nueva regla.
+
+### Actualización desde una versión anterior
+
+La actualización de la extensión copia por empresa los movimientos existentes de la antigua tabla `JMC Payroll History Entry` al detalle común, conservando sus claves, importes, recurso y datos de origen. Si detecta un registro de destino incompatible, detiene la actualización. La tabla antigua se conserva temporalmente para la migración y para abrir desgloses de cálculos guardados anteriormente; ya no recibe nuevas nóminas ni se utiliza como fuente del cálculo. Su retirada física requiere una versión posterior una vez verificada la migración.
+
+Las importaciones históricas ya consolidadas no necesitan vinculación contable. Antes de actualizar, haga y compruebe una copia de seguridad de cada empresa, conserve el paquete anterior y pruebe la actualización, las importaciones mensuales, los permisos y los cálculos en una copia de los datos. Si es necesario deshacer la migración, restaure la copia de seguridad junto con la versión anterior; reinstalar el paquete anterior no revierte automáticamente los datos.
 
 El fichero **NOMINAS COMIDAS POPULARES - RN 2015-2026 Diciembre.xlsx** proporcionado contiene 499 nóminas con fechas entre el 02/01/2026 y el 30/11/2026, no todo el período indicado en su nombre. Comparado con **Recursos_Produccion.xlsx**, 440 nóminas tienen coincidencia única, 45 usan ID no presentes en ese Excel y 14 usan ID repetidos (`000299` y `000306`). Estos resultados son una comprobación entre ficheros, no del estado actual de los recursos de BC.
 

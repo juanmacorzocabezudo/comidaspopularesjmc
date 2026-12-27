@@ -7,10 +7,47 @@ table 53154 "JMC Payroll Import Header"
 
     fields
     {
+        field(27; "JMC Month"; Option)
+        {
+            Caption = 'Month', Comment = 'ESP="Mes"';
+            ToolTip = 'Specifies the payroll month used in the consolidated journal description.', Comment = 'ESP="Especifica el mes de las nóminas que se utiliza en la descripción del diario consolidado."';
+            OptionMembers = " ",January,February,March,April,May,June,July,August,September,October,November,December;
+            OptionCaption = ' ,January,February,March,April,May,June,July,August,September,October,November,December', Comment = 'ESP=" ,Enero,Febrero,Marzo,Abril,Mayo,Junio,Julio,Agosto,Septiembre,Octubre,Noviembre,Diciembre"';
+
+            trigger OnValidate()
+            begin
+                TestEditable();
+            end;
+        }
+        field(28; "JMC Year"; Integer)
+        {
+            Caption = 'Year', Comment = 'ESP="Año"';
+            ToolTip = 'Specifies the payroll year used in the consolidated journal description.', Comment = 'ESP="Especifica el año de las nóminas que se utiliza en la descripción del diario consolidado."';
+            MinValue = 0;
+            MaxValue = 9999;
+            BlankZero = true;
+
+            trigger OnValidate()
+            begin
+                TestEditable();
+            end;
+        }
         field(24; "JMC Historical"; Boolean)
         {
             Caption = 'Historical Import', Comment = 'ESP="Importación histórica"';
             ToolTip = 'Specifies that payrolls are archived as auxiliary entries without creating a journal or changing G/L balances.', Comment = 'ESP="Indica que las nóminas se guardan como movimientos auxiliares sin crear diario ni modificar los saldos contables."';
+            Editable = false;
+        }
+        field(25; "JMC Consolidated Journal"; Boolean)
+        {
+            Caption = 'Consolidated Journal', Comment = 'ESP="Diario consolidado"';
+            ToolTip = 'Specifies that the journal was consolidated by G/L account and its resource-level details must be saved after posting.', Comment = 'ESP="Indica que el diario se consolidó por cuenta contable y que el detalle por recurso debe guardarse tras registrarlo."';
+            Editable = false;
+        }
+        field(26; "JMC Payroll Trace Enabled"; Boolean)
+        {
+            Caption = 'Payroll Posting Trace Enabled', Comment = 'ESP="Trazabilidad contable de nómina activada"';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(1; "JMC No."; Integer)
@@ -186,12 +223,19 @@ table 53154 "JMC Payroll Import Header"
     var
         jmcPayrollLine: Record "JMC Payroll Import Line";
         jmcPayrollEntry: Record "JMC Payroll Import Entry";
+        jmcLedgerLink: Record "JMC Payroll Ledger Link";
+        jmcInvalidation: Codeunit "JMC Payroll Cost Invalidation";
     begin
         TestEditable();
         jmcPayrollEntry.SetRange("JMC Import No.", "JMC No.");
         jmcPayrollEntry.DeleteAll(false);
         jmcPayrollLine.SetRange("JMC Import No.", "JMC No.");
         jmcPayrollLine.DeleteAll(false);
+        jmcLedgerLink.SetRange("JMC Import No.", "JMC No.");
+        if not jmcLedgerLink.IsEmpty() then begin
+            jmcLedgerLink.DeleteAll(false);
+            jmcInvalidation.Invalidate();
+        end;
     end;
 
     procedure IsEditable(): Boolean

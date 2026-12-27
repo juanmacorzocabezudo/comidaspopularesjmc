@@ -5,6 +5,7 @@ page 53129 "JMC Cost Detail Analysis"
     AnalysisModeEnabled = true;
     SourceTable = "JMC Cost Calculation Detail";
     SourceTableTemporary = true;
+    Permissions = tabledata "JMC Cost Calculation Detail" = R;
     DataCaptionExpression = JMCMetricCaption;
     UsageCategory = None;
     Editable = false;

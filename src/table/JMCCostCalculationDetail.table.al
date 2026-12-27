@@ -101,13 +101,13 @@ table 53105 "JMC Cost Calculation Detail"
         {
             Caption = 'Result before Rounding', Comment = 'ESP="Resultado antes de redondeo"';
             ToolTip = 'Shows this row result before rounding or adjusting the final remaining amount. The saved result can differ slightly so that all allocated amounts match the available amount.', Comment = 'ESP="Es el resultado de esta fila antes de redondear o ajustar el importe que queda al final. El resultado guardado puede variar ligeramente para que todo lo repartido coincida con el importe disponible."';
-            DecimalPlaces = 2 : 5;
+            DecimalPlaces = 2 : 2;
         }
         field(20; "JMC Result"; Decimal)
         {
             Caption = 'Result or Contribution', Comment = 'ESP="Resultado o aportación"';
             ToolTip = 'Shows how much this row contributes. In product allocations it is the money assigned to the product. Do not add different levels together, because that would count the same money more than once.', Comment = 'ESP="Muestra cuánto aporta esta fila. En repartos a productos es el dinero asignado al producto. No sume niveles distintos, porque contaría el mismo dinero más de una vez."';
-            DecimalPlaces = 2 : 5;
+            DecimalPlaces = 2 : 2;
         }
         field(21; "JMC Rounding Difference"; Decimal)
         {

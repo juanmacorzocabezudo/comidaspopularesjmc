@@ -17,6 +17,8 @@ page 53155 "JMC Payroll Import"
 
                 field(No; Rec."JMC No.") { }
                 field(Description; Rec."JMC Description") { }
+                field(Month; Rec."JMC Month") { ApplicationArea = All; }
+                field(Year; Rec."JMC Year") { ApplicationArea = All; }
                 field(Historical; Rec."JMC Historical") { }
                 field(Status; Rec."JMC Status")
                 {
@@ -55,6 +57,11 @@ page 53155 "JMC Payroll Import"
                     Style = Unfavorable;
                     StyleExpr = HasTotalsMismatch;
                 }
+            }
+            part(AccountTotals; "JMC Payroll Account Totals")
+            {
+                Caption = 'Global Proposed Entry', Comment = 'ESP="Propuesta de asiento global"';
+                ApplicationArea = All;
             }
             part(PayrollLines; "JMC Payroll Import Lines")
             {
@@ -153,7 +160,7 @@ page 53155 "JMC Payroll Import"
             action(CreateJournal)
             {
                 Caption = 'Create Journal', Comment = 'ESP="Crear diario"';
-                ToolTip = 'Create one entry per payroll in the general journal. The lines are not posted.', Comment = 'ESP="Crea un asiento por nómina en el diario general. Las líneas no se registran."';
+                ToolTip = 'Create one consolidated line per G/L account for this import, dated with its latest payroll payment date. The lines are not posted.', Comment = 'ESP="Crea una línea consolidada por cuenta contable para esta importación, con la fecha de cobro más reciente de sus nóminas. Las líneas no se registran."';
                 Image = GeneralLedger;
                 Enabled = PageEditable and not Rec."JMC Historical";
 
@@ -206,13 +213,23 @@ page 53155 "JMC Payroll Import"
         }
         area(Navigation)
         {
-            action(HistoryEntries)
+            action(ResourceEntry)
             {
-                Caption = 'Payroll History Entries', Comment = 'ESP="Movimientos históricos de nóminas"';
-                ToolTip = 'Open the archived auxiliary entries of this import.', Comment = 'ESP="Abre los movimientos auxiliares consolidados de esta importación."';
-                Image = LedgerEntries;
-                RunObject = page "JMC Payroll History Entries";
-                RunPageLink = "JMC Import No." = field("JMC No.");
+                Caption = 'Resource Entries', Comment = 'ESP="Asientos por recursos"';
+                ToolTip = 'Show all resource entry lines generated for this import. Open a payroll entry from the list to correct it before creating the journal.', Comment = 'ESP="Muestra todas las líneas de asiento por recurso generadas para esta importación. Abra un asiento de nómina desde el listado para corregirlo antes de crear el diario."';
+                ApplicationArea = All;
+                Image = Entries;
+
+                trigger OnAction()
+                var
+                    jmcPayrollEntry: Record "JMC Payroll Import Entry";
+                begin
+                    CurrPage.SaveRecord();
+                    jmcPayrollEntry.SetRange("JMC Import No.", Rec."JMC No.");
+                    Page.RunModal(Page::"JMC Payroll Resource Entries", jmcPayrollEntry);
+                    Rec.Get(Rec."JMC No.");
+                    CurrPage.Update(false);
+                end;
             }
             action(OpenJournal)
             {
@@ -254,9 +271,9 @@ page 53155 "JMC Payroll Import"
             {
                 Caption = 'Review', Comment = 'ESP="Revisar"';
 
+                actionref(ResourceEntry_Promoted; ResourceEntry) { }
                 actionref(ShowIssues_Promoted; ShowIssues) { }
                 actionref(ShowAll_Promoted; ShowAll) { }
-                actionref(HistoryEntries_Promoted; HistoryEntries) { }
             }
         }
     }
@@ -270,6 +287,7 @@ page 53155 "JMC Payroll Import"
 
     trigger OnAfterGetCurrRecord()
     begin
+        CurrPage.AccountTotals.Page.LoadImport(Rec."JMC No.");
         PageEditable := Rec.IsEditable();
         Rec.CalcFields("JMC No. of Errors", "JMC No. of Warnings");
         HasErrors := Rec."JMC No. of Errors" <> 0;

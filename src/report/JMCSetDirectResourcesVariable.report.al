@@ -4,6 +4,7 @@ report 53113 "JMC Set Direct Res. Variable"
     UsageCategory = Tasks;
     ApplicationArea = All;
     ProcessingOnly = true;
+    Permissions = tabledata "JMC Cost Model" = RM;
 
     dataset
     {

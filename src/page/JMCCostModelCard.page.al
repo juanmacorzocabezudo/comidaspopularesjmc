@@ -14,7 +14,7 @@ page 53109 "JMC Cost Model Card"
         {
             group(JMCPersonnelSummary)
             {
-                Caption = 'Personnel Cost Summary', Comment = 'ESP="Resumen de costes de personal"';
+                Caption = 'Payroll Personnel Cost Summary', Comment = 'ESP="Resumen costes personal Nóminas"';
                 Editable = false;
 
                 field(JMCSummaryUnavailable; JMCPayrollUnavailableLbl)
@@ -32,7 +32,7 @@ page 53109 "JMC Cost Model Card"
                     field(JMCSummaryVariable; Rec."JMC Variable Payroll Cost")
                     {
                         ApplicationArea = All;
-                        Caption = 'Variable Personnel Payroll Cost', Comment = 'ESP="Coste de nóminas de personal variable"';
+                        Caption = 'Total Variable Personnel Cost', Comment = 'ESP="Total coste personal variable"';
                         ToolTip = 'Shows variable person resource expenses from accounting and payroll history. Other qualifying accounting expenses may also be included.', Comment = 'ESP="Muestra los gastos de recursos persona variables de contabilidad y del histórico de nóminas. Puede incluir otros gastos contables que cumplan los filtros."';
                         Importance = Promoted;
                         Style = Strong;
@@ -41,7 +41,7 @@ page 53109 "JMC Cost Model Card"
                     field(JMCSummaryPersonnel; Rec."JMC Variable Payroll Cost" + Rec."JMC Fixed Resource Cost")
                     {
                         ApplicationArea = All;
-                        Caption = 'Variable and Fixed Personnel Expenses', Comment = 'ESP="Gastos de personal variable y fijo"';
+                        Caption = 'Total Personnel Cost', Comment = 'ESP="Total coste personal"';
                         ToolTip = 'Shows variable payroll expenses plus fixed personnel expenses after deductions. This accounting comparison is not the personnel cost allocated to activities.', Comment = 'ESP="Muestra los gastos de nóminas variables más los gastos de personal fijo tras descuentos. Esta comparación contable no es el coste de personal repartido entre actividades."';
                         DecimalPlaces = 2 : 2;
                         Importance = Promoted;
@@ -52,7 +52,7 @@ page 53109 "JMC Cost Model Card"
                 field(JMCSummaryFixed; Rec."JMC Fixed Resource Cost")
                 {
                     ApplicationArea = All;
-                    Caption = 'Total Fixed Personnel Cost', Comment = 'ESP="Total coste fijo personal"';
+                    Caption = 'Total Fixed Personnel Cost', Comment = 'ESP="Total coste personal fijo"';
                     ToolTip = 'Shows fixed personnel expenses after the configured deductions.', Comment = 'ESP="Muestra los gastos de personal fijo después de los descuentos configurados."';
                     Importance = Promoted;
                     Style = Strong;
@@ -67,17 +67,6 @@ page 53109 "JMC Cost Model Card"
                 {
                     ShowCaption = false;
 
-                    field("JMC Total Structure Cost"; Rec."JMC Total Structure Cost")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Shows the fixed industrial and management expenses included in the last calculation. Variable expenses and recipe cost are excluded. Select the amount to see its saved breakdown.', Comment = 'ESP="Muestra la suma de los gastos fijos industriales y de gestión incluidos en el último cálculo. No incluye gastos variables ni el coste de receta. Pulse el importe para ver su desglose guardado."';
-                        DrillDown = true;
-
-                        trigger OnDrillDown()
-                        begin
-                            ShowSummaryDetail(Rec.FieldNo("JMC Total Structure Cost"));
-                        end;
-                    }
                     group(JMCAssemblyExpenses)
                     {
                         Caption = 'Production Expenses', Comment = 'ESP="Gastos de producción"';
@@ -121,10 +110,77 @@ page 53109 "JMC Cost Model Card"
                 {
                     Caption = 'Structure Allocation', Comment = 'ESP="Reparto de estructura"';
 
+                    group(JMCStructureComparison)
+                    {
+                        ShowCaption = false;
+                        Visible = JMCPayrollComparisonReady;
+
+                        field(JMCStructureTotalComparison; Rec."JMC Total Structure Cost")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Total Structure Expense', Comment = 'ESP="Gasto de estructura TOTAL"';
+                            ToolTip = 'Shows configured accounting and Cronus structure expenses excluding people, plus fixed personnel and positive unapplied variable payroll. Direct personnel is not added. Select it to see the saved breakdown.', Comment = 'ESP="Muestra los gastos de estructura configurados de contabilidad y Cronus excluyendo personas, más el personal fijo y las nóminas variables positivas no aplicadas. No se añade el personal directo. Púlselo para ver el desglose guardado."';
+                            DecimalPlaces = 2 : 2;
+                            Editable = false;
+                            Style = Strong;
+                            StyleExpr = true;
+                            DrillDown = true;
+
+                            trigger OnDrillDown()
+                            begin
+                                ShowSummaryDetail(Rec.FieldNo("JMC Total Structure Cost"));
+                            end;
+                        }
+                    }
+                    field(JMCStructurePL; Rec."JMC Fixed Industrial Fund" + Rec."JMC Fixed Management Fund" - Rec."JMC Unapplied Payroll Cost")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'P&L Structure Expense', Comment = 'ESP="Gasto de estructura PYG"';
+                        ToolTip = 'Shows the saved structure expense before the unapplied payroll amount. It includes eligible industrial and management accounting and Cronus expenses.', Comment = 'ESP="Muestra el gasto de estructura guardado antes de añadir las nóminas no aplicadas. Incluye los gastos industriales y de gestión aptos de contabilidad y Cronus."';
+                        DecimalPlaces = 2 : 2;
+                        Editable = false;
+                    }
+                    field(JMCStructurePersonnel; Rec."JMC Fixed Resource Cost")
+                    {
+                        Caption = 'Personnel Included in Structure', Comment = 'ESP="Personal incluido en estructura"';
+                        ToolTip = 'Shows fixed personnel after deductions, included once in total structure and the CA/PT allocations. Direct assembly and event personnel is excluded.', Comment = 'ESP="Muestra el personal fijo tras descuentos, incluido una sola vez en el total de estructura y los repartos CA/PT. Se excluye el personal directo de ensamblados y eventos."';
+                        ApplicationArea = All;
+                        DecimalPlaces = 2 : 2;
+                        Editable = false;
+                    }
+                    group(JMCUnappliedPayrollComparison)
+                    {
+                        ShowCaption = false;
+                        Visible = JMCPayrollAllocationAvailable;
+
+                        field(JMCUnappliedPayroll; Rec."JMC Unapplied Payroll Cost")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Unapplied Payroll Expense', Comment = 'ESP="Gasto de nóminas no aplicada"';
+                            ToolTip = 'Shows the positive difference between variable payroll and total direct personnel included in industrial structure. A negative difference contributes zero. Direct personnel includes people of any cost type.', Comment = 'ESP="Muestra la diferencia positiva entre nóminas variables y personal directo total incluida en la estructura industrial. Una diferencia negativa aporta cero. El personal directo incluye personas de cualquier tipo de coste."';
+                            DecimalPlaces = 2 : 2;
+                            Editable = false;
+                            DrillDown = true;
+
+                            trigger OnDrillDown()
+                            begin
+                                ShowSummaryDetail(Rec.FieldNo("JMC Unapplied Payroll Cost"));
+                            end;
+                        }
+                    }
+                    field(JMCPayrollAllocationWarning; JMCPayrollAllocationWarningLbl)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Calculation Update', Comment = 'ESP="Actualización del cálculo"';
+                        ToolTip = 'Calculate all costs again to apply the current structure and payroll account exclusion rules.', Comment = 'ESP="Calcule todos los costes de nuevo para aplicar las reglas actuales de estructura y exclusión de cuentas de nóminas."';
+                        Visible = JMCPayrollAllocationOutdated;
+                        MultiLine = true;
+                        Editable = false;
+                    }
                     field("JMC Catering Allocation"; Rec."JMC Catering Allocation")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Shows the structure expenses assigned to Catering according to its share of production and direct personnel costs, distributed among eligible items according to their production cost bases.', Comment = 'ESP="Muestra los gastos de estructura asignados a Catering según su proporción de los costes de producción y personal directo, repartidos entre los productos aptos según sus bases de coste de producción."';
+                        ToolTip = 'Shows Catering industrial and management structure plus fixed personnel, without adding direct costs. Product totals and the CA application check use this same allocation.', Comment = 'ESP="Muestra la estructura industrial y de gestión de Catering más el personal fijo, sin añadir costes directos. Los totales de producto y el control al aplicar CA utilizan este mismo reparto."';
                         DrillDown = true;
 
                         trigger OnDrillDown()
@@ -135,7 +191,7 @@ page 53109 "JMC Cost Model Card"
                     field("JMC Industry Allocation"; Rec."JMC Industry Allocation")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Shows the structure expenses assigned to Alimentacion according to its share of production and direct personnel costs, distributed among eligible items according to their production cost bases.', Comment = 'ESP="Muestra los gastos de estructura asignados a Alimentación según su proporción de los costes de producción y personal directo, repartidos entre los productos aptos según sus bases de coste de producción."';
+                        ToolTip = 'Shows Industry industrial and management structure plus fixed personnel, without adding direct costs. Product totals and the PT application check use this same allocation.', Comment = 'ESP="Muestra la estructura industrial y de gestión de Alimentación más el personal fijo, sin añadir costes directos. Los totales de producto y el control al aplicar PT utilizan este mismo reparto."';
                         DrillDown = true;
 
                         trigger OnDrillDown()
@@ -222,22 +278,6 @@ page 53109 "JMC Cost Model Card"
                         ShowCaption = false;
                         Visible = JMCPayrollComparisonReady;
 
-                        group(JMCVariableSourceBreakdown)
-                        {
-                            ShowCaption = false;
-                            Visible = JMCPersonnelBreakdownReady;
-
-                            field("JMC Variable Payroll G_L"; Rec."JMC Variable Payroll G_L")
-                            {
-                                ApplicationArea = All;
-                                ToolTip = 'Shows signed G/L expenses for variable person resources using the saved period and account filter. This can include expenses other than payroll.', Comment = 'ESP="Muestra los gastos contables con signo de recursos persona variables, con el periodo y filtro de cuentas guardados. Puede incluir gastos distintos de nóminas."';
-                            }
-                            field("JMC Variable Payroll History"; Rec."JMC Variable Payroll History")
-                            {
-                                ApplicationArea = All;
-                                ToolTip = 'Shows signed payroll history expenses for variable person resources using the saved period and account filter.', Comment = 'ESP="Muestra los gastos con signo del histórico de nóminas de recursos persona variables, con el periodo y filtro de cuentas guardados."';
-                            }
-                        }
                         field("JMC Variable Payroll Cost"; Rec."JMC Variable Payroll Cost")
                         {
                             ApplicationArea = All;
@@ -246,7 +286,7 @@ page 53109 "JMC Cost Model Card"
                         }
                         field(JMCTotalDirectPersonnel; Rec."JMC Catering Direct Personnel" + Rec."JMC Industry Direct Personnel")
                         {
-                            Caption = 'Total Direct Personnel Cost', Comment = 'ESP="Coste directo de personal total"';
+                            Caption = 'Assembly Personnel Cost', Comment = 'ESP="Coste de personal ensamblados"';
                             ToolTip = 'Shows the total direct personnel cost from selected assemblies and eligible events, including people of any cost type.', Comment = 'ESP="Muestra el coste directo total de personal de los ensamblados seleccionados y eventos válidos, incluidas las personas de cualquier tipo de coste."';
                             ApplicationArea = All;
                             DecimalPlaces = 2 : 2;
@@ -314,7 +354,7 @@ page 53109 "JMC Cost Model Card"
                     Caption = 'Fixed Personnel Cost Allocation', Comment = 'ESP="Reparto coste fijo personal"';
                     Editable = false;
 
-                    field(JMCCateringFixedPersonnel; Rec."JMC Catering Resource Allocation" - Rec."JMC Catering Direct Personnel")
+                    field(JMCCateringFixedPersonnel; JMCCateringFixedPersonnelCost)
                     {
                         Caption = 'Catering Personnel Cost', Comment = 'ESP="Coste personal Catering"';
                         ToolTip = 'Shows the Catering share of fixed personnel cost, excluding direct personnel cost. Select the amount to see its calculation and fixed personnel sources.', Comment = 'ESP="Muestra la parte de Catering del coste de personal fijo, sin el coste directo. Pulse el importe para ver su cálculo y los orígenes del personal fijo."';
@@ -327,7 +367,7 @@ page 53109 "JMC Cost Model Card"
                             ShowFixedPersonnelDetail(Rec.FieldNo("JMC Catering Resource Allocation"));
                         end;
                     }
-                    field(JMCIndustryFixedPersonnel; Rec."JMC Industry Resource Allocation" - Rec."JMC Industry Direct Personnel")
+                    field(JMCIndustryFixedPersonnel; JMCIndustryFixedPersonnelCost)
                     {
                         Caption = 'Industry Personnel Cost', Comment = 'ESP="Coste personal Alimentación"';
                         ToolTip = 'Shows the Industry share of fixed personnel cost, excluding direct personnel cost. Select the amount to see its calculation and fixed personnel sources.', Comment = 'ESP="Muestra la parte de Alimentación del coste de personal fijo, sin el coste directo. Pulse el importe para ver su cálculo y los orígenes del personal fijo."';
@@ -389,7 +429,7 @@ page 53109 "JMC Cost Model Card"
             }
             group(JMCPersonnelResult)
             {
-                Caption = 'Personnel Allocation by Activity', Comment = 'ESP="Reparto de personal por actividad"';
+                Caption = 'Personnel Summary by Business Line', Comment = 'ESP="Resumen de personal por línea"';
                 Editable = false;
                 Visible = JMCPersonnelSourcesReady;
 
@@ -403,18 +443,18 @@ page 53109 "JMC Cost Model Card"
                         Caption = 'Direct Personnel', Comment = 'ESP="Personal directo"';
                         ToolTip = 'Shows the direct personnel cost included in Catering production.', Comment = 'ESP="Muestra el coste de personal directo incluido en la producción de Catering."';
                     }
-                    field(JMCCateringResultFixed; Rec."JMC Catering Resource Allocation" - Rec."JMC Catering Direct Personnel")
+                    field(JMCCateringResultFixed; JMCCateringFixedPersonnelCost)
                     {
                         ApplicationArea = All;
                         Caption = 'Fixed Personnel', Comment = 'ESP="Personal fijo"';
                         ToolTip = 'Shows the fixed personnel cost allocated to Catering.', Comment = 'ESP="Muestra el coste de personal fijo repartido a Catering."';
                         DecimalPlaces = 2 : 2;
                     }
-                    field(JMCCateringResultTotal; Rec."JMC Catering Resource Allocation")
+                    field(JMCCateringResultTotal; JMCCateringFixedPersonnelCost + Rec."JMC Catering Direct Personnel")
                     {
                         ApplicationArea = All;
                         Caption = 'Total Personnel', Comment = 'ESP="Total personal"';
-                        ToolTip = 'Shows direct plus fixed personnel for Catering. Some amounts may still be pending allocation to products.', Comment = 'ESP="Muestra el personal directo más el fijo de Catering. Puede haber importes pendientes de reparto a productos."';
+                        ToolTip = 'Shows direct plus fixed personnel for Catering for analysis. Only fixed personnel is allocated as personnel structure; direct personnel is not added to product costs.', Comment = 'ESP="Muestra el personal directo más el fijo de Catering para su análisis. Solo el fijo se reparte como estructura de personal; el directo no se añade a los costes de producto."';
                         Importance = Promoted;
                         Style = Strong;
                         StyleExpr = true;
@@ -430,135 +470,79 @@ page 53109 "JMC Cost Model Card"
                         Caption = 'Direct Personnel', Comment = 'ESP="Personal directo"';
                         ToolTip = 'Shows the direct personnel cost included in Industry production.', Comment = 'ESP="Muestra el coste de personal directo incluido en la producción de Alimentación."';
                     }
-                    field(JMCIndustryResultFixed; Rec."JMC Industry Resource Allocation" - Rec."JMC Industry Direct Personnel")
+                    field(JMCIndustryResultFixed; JMCIndustryFixedPersonnelCost)
                     {
                         ApplicationArea = All;
                         Caption = 'Fixed Personnel', Comment = 'ESP="Personal fijo"';
                         ToolTip = 'Shows the fixed personnel cost allocated to Industry.', Comment = 'ESP="Muestra el coste de personal fijo repartido a Alimentación."';
                         DecimalPlaces = 2 : 2;
                     }
-                    field(JMCIndustryResultTotal; Rec."JMC Industry Resource Allocation")
+                    field(JMCIndustryResultTotal; JMCIndustryFixedPersonnelCost + Rec."JMC Industry Direct Personnel")
                     {
                         ApplicationArea = All;
                         Caption = 'Total Personnel', Comment = 'ESP="Total personal"';
-                        ToolTip = 'Shows direct plus fixed personnel for Industry. Some amounts may still be pending allocation to products.', Comment = 'ESP="Muestra el personal directo más el fijo de Alimentación. Puede haber importes pendientes de reparto a productos."';
+                        ToolTip = 'Shows direct plus fixed personnel for Industry for analysis. Only fixed personnel is allocated as personnel structure; direct personnel is not added to product costs.', Comment = 'ESP="Muestra el personal directo más el fijo de Alimentación para su análisis. Solo el fijo se reparte como estructura de personal; el directo no se añade a los costes de producto."';
                         Importance = Promoted;
                         Style = Strong;
                         StyleExpr = true;
                     }
                 }
             }
-            group(LastCalculation)
+            group(JMCCAProducts)
             {
-                Caption = 'Last Comparative Calculation', Comment = 'ESP="Último cálculo comparativo"';
-                Editable = false;
+                Caption = 'CA Products - Catering', Comment = 'ESP="Productos CA - Catering"';
 
-                grid(JMCLastCalculationSummary)
+                field(JMCCATarget; Rec."JMC Catering Allocation")
                 {
-                    group(JMCCalculationStatus)
-                    {
-                        ShowCaption = false;
-
-                        field("JMC Calculated At"; Rec."JMC Calculated At")
-                        {
-                            ApplicationArea = All;
-                            ToolTip = 'Shows when Calculate All Costs last completed successfully. Opening the model does not update this date or its results.', Comment = 'ESP="Muestra cuándo terminó correctamente la última ejecución de Calcular todos los costes. Abrir el modelo no actualiza esta fecha ni sus resultados."';
-                        }
-                        field("JMC Calculation Current"; Rec."JMC Calculation Current")
-                        {
-                            ApplicationArea = All;
-                            ToolTip = 'A check mark means that model inputs have not changed since calculation. It does not detect later changes to entries or recipes. Run Calculate All Costs to refresh the source data.', Comment = 'ESP="La marca indica que no se han cambiado los datos del modelo desde el cálculo. No detecta cambios posteriores en movimientos o recetas. Ejecute Calcular todos los costes para actualizar las fuentes."';
-                        }
-                    }
-                    group(JMCCalculationParameters)
-                    {
-                        Caption = 'Calculation Parameters', Comment = 'ESP="Parámetros de cálculo"';
-
-                        field("JMC Starting Date"; Rec."JMC Starting Date")
-                        {
-                            ApplicationArea = All;
-                            ToolTip = 'Shows the first posting date included in the saved calculation. Accounting expenses and sales and production entries are read from this date through the ending date.', Comment = 'ESP="Muestra la primera fecha de registro incluida en el cálculo guardado. Se consultan los gastos contables y los movimientos de venta y producción desde esta fecha hasta la fecha final."';
-                        }
-                        field("JMC Ending Date"; Rec."JMC Ending Date")
-                        {
-                            ApplicationArea = All;
-                            ToolTip = 'Shows the last posting date included in the saved calculation. Change the period in Calculate All Costs to calculate different dates.', Comment = 'ESP="Muestra la última fecha de registro incluida en el cálculo guardado. Para calcular otras fechas debe cambiar el periodo en Calcular todos los costes."';
-                        }
-                        field("JMC Account Filter"; Rec."JMC Account Filter")
-                        {
-                            ApplicationArea = All;
-                            ToolTip = 'Shows the mandatory G/L account group used by the calculation. Accounting entries from other account groups are not considered.', Comment = 'ESP="Muestra el grupo obligatorio de cuentas contables que utiliza el cálculo. No se tienen en cuenta movimientos de otros grupos de cuentas."';
-                        }
-                    }
-                    group(JMCFixedCostAllocation)
-                    {
-                        Caption = 'Fixed Cost Allocation (Structure)', Comment = 'ESP="Reparto Coste FIJO (estructura)"';
-
-                        field("JMC Fixed Industrial Fund"; Rec."JMC Fixed Industrial Fund")
-                        {
-                            ApplicationArea = All;
-                            ToolTip = 'Shows the net amount of fixed industrial expenses selected from accounting for the period. Credit entries reduce this amount. It is part of total structure cost. Select the amount to see the included entries.', Comment = 'ESP="Muestra el importe de los gastos industriales fijos seleccionados de contabilidad para el periodo. Los abonos reducen este importe. Forma parte del gasto de estructura total. Pulse el importe para ver los movimientos incluidos."';
-                            DrillDown = true;
-
-                            trigger OnDrillDown()
-                            begin
-                                ShowSummaryDetail(Rec.FieldNo("JMC Fixed Industrial Fund"));
-                            end;
-                        }
-                        field("JMC Variable Industrial Fund"; Rec."JMC Variable Industrial Fund")
-                        {
-                            ApplicationArea = All;
-                            ToolTip = 'This hidden field is retained for compatibility with earlier results. New calculations leave it at zero because variable industrial expenses are not allocated.', Comment = 'ESP="Este campo oculto se conserva por compatibilidad con resultados anteriores. Los nuevos cálculos lo dejan a cero porque no se reparten gastos industriales variables."';
-                            Visible = false;
-                        }
-                        field("JMC Fixed Management Fund"; Rec."JMC Fixed Management Fund")
-                        {
-                            ApplicationArea = All;
-                            ToolTip = 'Shows the net amount of fixed management expenses selected from accounting for the period. Credit entries reduce this amount. It is part of total structure cost. Select the amount to see the included entries.', Comment = 'ESP="Muestra el importe de los gastos de gestión fijos seleccionados de contabilidad para el periodo. Los abonos reducen este importe. Forma parte del gasto de estructura total. Pulse el importe para ver los movimientos incluidos."';
-                            DrillDown = true;
-
-                            trigger OnDrillDown()
-                            begin
-                                ShowSummaryDetail(Rec.FieldNo("JMC Fixed Management Fund"));
-                            end;
-                        }
-                        field("JMC Variable Management Fund"; Rec."JMC Variable Management Fund")
-                        {
-                            ApplicationArea = All;
-                            ToolTip = 'This hidden field is retained for compatibility with earlier results. New calculations leave it at zero because variable management expenses are not allocated.', Comment = 'ESP="Este campo oculto se conserva por compatibilidad con resultados anteriores. Los nuevos cálculos lo dejan a cero porque no se reparten gastos de gestión variables."';
-                            Visible = false;
-                        }
-                        field("JMC Sales Pending Industrial"; Rec."JMC Sales Pending Industrial")
-                        {
-                            ApplicationArea = All;
-                            ToolTip = 'Shows the industrial expenses that could not be distributed in the calculation against products. This amount is not included in product allocations. Select it to see which business has pending expenses and the lines that could not receive an allocation.', Comment = 'ESP="Muestra los gastos industriales que no se han podido repartir en el cálculo contra productos. Este importe no está incluido en lo asignado a los productos. Púlselo para ver qué negocio tiene gastos pendientes y las líneas que no han podido recibir reparto."';
-                            DrillDown = true;
-
-                            trigger OnDrillDown()
-                            begin
-                                ShowSummaryDetail(Rec.FieldNo("JMC Sales Pending Industrial"));
-                            end;
-                        }
-                        field("JMC Sales Pending Management"; Rec."JMC Sales Pending Management")
-                        {
-                            ApplicationArea = All;
-                            ToolTip = 'Shows the management expenses that could not be distributed in the calculation against products. This amount is not included in product allocations. Select it to see which business has pending expenses and the lines that could not receive an allocation.', Comment = 'ESP="Muestra los gastos de gestión que no se han podido repartir en el cálculo contra productos. Este importe no está incluido en lo asignado a los productos. Púlselo para ver qué negocio tiene gastos pendientes y las líneas que no han podido recibir reparto."';
-                            DrillDown = true;
-
-                            trigger OnDrillDown()
-                            begin
-                                ShowSummaryDetail(Rec.FieldNo("JMC Sales Pending Management"));
-                            end;
-                        }
-                    }
+                    Caption = 'Allocated Total', Comment = 'ESP="Total de reparto asignado"';
+                    ToolTip = 'Shows the Catering structure allocation before unit cost rounding.', Comment = 'ESP="Muestra el reparto de estructura de Catering antes de redondear los costes unitarios."';
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field(JMCCAProposed; JMCCAProposed)
+                {
+                    Caption = 'Proposed Total', Comment = 'ESP="Total propuesto"';
+                    ToolTip = 'Shows final manual cost times actual production quantity for all eligible CA products, regardless of list filters.', Comment = 'ESP="Muestra el coste final manual por la cantidad real de fabricación de todos los productos CA aptos, sin depender de los filtros del listado."';
+                    ApplicationArea = All;
+                    DecimalPlaces = 2 : 2;
+                    Editable = false;
                 }
             }
             part(SalesLines; "JMC Cost Model Lines")
             {
-                Caption = 'Calculation Against Products', Comment = 'ESP="Cálculo contra productos"';
+                Caption = 'CA Products', Comment = 'ESP="Productos CA"';
                 ApplicationArea = All;
                 UpdatePropagation = Both;
-                SubPageLink = "JMC Model Code" = field("JMC Code"), "JMC Allocation Method" = const(Sales);
+                SubPageLink = "JMC Model Code" = field("JMC Code"), "JMC Allocation Method" = const(Sales),
+                              "JMC Business Line" = const('CATERING'), "JMC Item No." = filter('CA*');
+            }
+            group(JMCPTProducts)
+            {
+                Caption = 'PT Products - Industry', Comment = 'ESP="Productos PT - Alimentación"';
+
+                field(JMCPTTarget; Rec."JMC Industry Allocation")
+                {
+                    Caption = 'Allocated Total', Comment = 'ESP="Total de reparto asignado"';
+                    ToolTip = 'Shows the Industry structure allocation before unit cost rounding.', Comment = 'ESP="Muestra el reparto de estructura de Alimentación antes de redondear los costes unitarios."';
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field(JMCPTProposed; JMCPTProposed)
+                {
+                    Caption = 'Proposed Total', Comment = 'ESP="Total propuesto"';
+                    ToolTip = 'Shows final manual cost times actual production quantity for all eligible PT products, regardless of list filters.', Comment = 'ESP="Muestra el coste final manual por la cantidad real de fabricación de todos los productos PT aptos, sin depender de los filtros del listado."';
+                    ApplicationArea = All;
+                    DecimalPlaces = 2 : 2;
+                    Editable = false;
+                }
+            }
+            part(PTLines; "JMC Cost Model Lines")
+            {
+                Caption = 'PT Products', Comment = 'ESP="Productos PT"';
+                ApplicationArea = All;
+                UpdatePropagation = Both;
+                SubPageLink = "JMC Model Code" = field("JMC Code"), "JMC Allocation Method" = const(Sales),
+                              "JMC Business Line" = const('ALIMENTACION'), "JMC Item No." = filter('PT*');
             }
         }
     }
@@ -567,6 +551,14 @@ page 53109 "JMC Cost Model Card"
     {
         area(Processing)
         {
+            action(JMCC01CostHistory)
+            {
+                Caption = 'Structure Cost History', Comment = 'ESP="Histórico costes de estructura"';
+                ToolTip = 'Shows the history of structure costs applied to products.', Comment = 'ESP="Muestra el histórico de costes de estructura aplicados a los productos."';
+                ApplicationArea = All;
+                Image = History;
+                RunObject = page "JMC C01 Cost History";
+            }
             action(CalculateAllCosts)
             {
                 Caption = 'Calculate All Costs', Comment = 'ESP="Calcular todos los costes"';
@@ -584,6 +576,7 @@ page 53109 "JMC Cost Model Card"
                     jmcCalculation.SetModel(Rec);
                     jmcCalculation.RunModal();
                     Rec.Get(Rec."JMC Code");
+                    LoadManualPercentages();
                     LoadPayrollComparisonVisibility();
                     CurrPage.Update(false);
                 end;
@@ -591,7 +584,7 @@ page 53109 "JMC Cost Model Card"
             action(JMCCreateMissingStructureCosts)
             {
                 Caption = 'Create C01 in Recipes', Comment = 'ESP="Crear C01 en recetas"';
-                ToolTip = 'Adds structure cost C01 as an amount of 1.00 to all current recipes without C01 in this company, including blocked products. Existing costs, recipe statuses and archived versions are not changed. Calculate all costs afterwards.', Comment = 'ESP="Añade el coste de estructura C01 por importe de 1,00 a todas las recetas actuales sin C01 de esta empresa, incluidos los productos bloqueados. No cambia costes existentes, estados de recetas ni versiones archivadas. Calcule todos los costes después."';
+                ToolTip = 'Adds structure cost C01 as an amount of 1.00 to current recipes without C01 in this company, including blocked products but excluding PI items. Existing costs, recipe statuses and archived versions are not changed. Calculate all costs afterwards.', Comment = 'ESP="Añade el coste de estructura C01 por importe de 1,00 a las recetas actuales sin C01 de esta empresa, incluidos los productos bloqueados pero excluidos los PI. No cambia costes existentes, estados de recetas ni versiones archivadas. Calcule todos los costes después."';
                 ApplicationArea = All;
                 Image = Create;
 
@@ -600,7 +593,7 @@ page 53109 "JMC Cost Model Card"
                     jmcStructureCosts: Codeunit "JMC Structure Recipe Costs";
                     jmcCreated: Integer;
                     jmcExisting: Integer;
-                    jmcConfirmQst: Label 'Create structure cost C01 with an amount of 1.00 in all current recipes without C01 in this company, including blocked products? Existing costs, recipe statuses and archived versions will not change.', Comment = 'ESP="¿Crear el coste de estructura C01 con un importe de 1,00 en todas las recetas actuales sin C01 de esta empresa, incluidos los productos bloqueados? No se cambiarán costes existentes, estados de recetas ni versiones archivadas."';
+                    jmcConfirmQst: Label 'Create structure cost C01 with an amount of 1.00 in current recipes without C01 in this company, including blocked products but excluding PI items? Existing costs, recipe statuses and archived versions will not change.', Comment = 'ESP="¿Crear el coste de estructura C01 con un importe de 1,00 en las recetas actuales sin C01 de esta empresa, incluidos los productos bloqueados pero excluidos los PI? No se cambiarán costes existentes, estados de recetas ni versiones archivadas."';
                     jmcCompletedMsg: Label 'C01 creation completed. Recipes updated: %1. Recipes already containing C01: %2. Calculate all costs again to refresh the model.', Comment = 'ESP="Creación de C01 finalizada. Recetas actualizadas: %1. Recetas que ya tenían C01: %2. Calcule todos los costes de nuevo para actualizar el modelo."';
                 begin
                     if not Confirm(jmcConfirmQst, false) then
@@ -665,6 +658,7 @@ page 53109 "JMC Cost Model Card"
         }
         area(Promoted)
         {
+            actionref(JMCC01CostHistoryPromoted; JMCC01CostHistory) { }
             actionref(CalculateAllCostsPromoted; CalculateAllCosts)
             {
             }
@@ -694,15 +688,44 @@ page 53109 "JMC Cost Model Card"
     begin
         LoadManualPercentages();
         LoadPayrollComparisonVisibility();
+        LoadProductAllocationTotals();
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        LoadManualPercentages();
+        LoadProductAllocationTotals();
+    end;
+
+    local procedure LoadProductAllocationTotals()
+    var
+        jmcRecipeCosts: Codeunit "JMC Structure Recipe Costs";
+        jmcTarget: Decimal;
+    begin
+        jmcRecipeCosts.GetBusinessAllocationTotals(Rec."JMC Code", Enum::"JMC Business Line Filter"::Catering, jmcTarget, JMCCAProposed);
+        jmcRecipeCosts.GetBusinessAllocationTotals(Rec."JMC Code", Enum::"JMC Business Line Filter"::Industry, jmcTarget, JMCPTProposed);
     end;
 
     local procedure LoadPayrollComparisonVisibility()
+    var
+        jmcDetail: Codeunit "JMC Cost Calculation Detail";
     begin
         JMCPayrollComparisonReady := Rec."JMC Payroll Comparison Ready";
         JMCComparisonUnavailable := not JMCPayrollComparisonReady;
         JMCPersonnelBreakdownReady := Rec."JMC Personnel Breakdown Ready";
         JMCFixedBreakdownUnavailable := not JMCPersonnelBreakdownReady;
         JMCPersonnelSourcesReady := Rec."JMC Personnel Sources Ready";
+        JMCStructureOnlyCalculation := jmcDetail.HasPersonnelStructureTotals(Rec."JMC Code");
+        JMCCateringFixedPersonnelCost := Rec."JMC Catering Resource Allocation";
+        JMCIndustryFixedPersonnelCost := Rec."JMC Industry Resource Allocation";
+        if not JMCStructureOnlyCalculation then begin
+            JMCCateringFixedPersonnelCost -= Rec."JMC Catering Direct Personnel";
+            JMCIndustryFixedPersonnelCost -= Rec."JMC Industry Direct Personnel";
+        end;
+        JMCPayrollAllocationAvailable := JMCPayrollComparisonReady and Rec."JMC Payroll Allocation Ready";
+        JMCPayrollAllocationOutdated := (Rec."JMC Calculated At" <> 0DT) and
+            (not Rec."JMC Payroll Allocation Ready" or not JMCStructureOnlyCalculation or not jmcDetail.HasCentPrecision(Rec."JMC Code") or
+             not jmcDetail.HasPayrollAccountExclusion(Rec."JMC Code"));
     end;
 
     local procedure LoadManualPercentages()
@@ -746,6 +769,11 @@ page 53109 "JMC Cost Model Card"
     end;
 
     var
+        JMCCAProposed: Decimal;
+        JMCCateringFixedPersonnelCost: Decimal;
+        JMCIndustryFixedPersonnelCost: Decimal;
+        JMCStructureOnlyCalculation: Boolean;
+        JMCPTProposed: Decimal;
         JMCManualCateringPct: Text[50];
         JMCManualIndustryPct: Text[50];
         JMCPayrollComparisonReady: Boolean;
@@ -753,6 +781,9 @@ page 53109 "JMC Cost Model Card"
         JMCPersonnelBreakdownReady: Boolean;
         JMCPersonnelSourcesReady: Boolean;
         JMCFixedBreakdownUnavailable: Boolean;
+        JMCPayrollAllocationAvailable: Boolean;
+        JMCPayrollAllocationOutdated: Boolean;
+        JMCPayrollAllocationWarningLbl: Label 'The saved calculation uses an earlier method. Calculate all costs again to apply the current structure and payroll account exclusion rules.', Comment = 'ESP="El cálculo guardado utiliza un método anterior. Calcule todos los costes de nuevo para aplicar las reglas actuales de estructura y exclusión de cuentas de nóminas."';
         JMCPayrollUnavailableLbl: Label 'Calculate all costs to see this comparison.', Comment = 'ESP="Calcule todos los costes para ver esta comparación."';
         JMCFixedBreakdownUnavailableLbl: Label 'Calculate all costs to see the fixed personnel breakdown.', Comment = 'ESP="Calcule todos los costes para ver el desglose de personal fijo."';
 }

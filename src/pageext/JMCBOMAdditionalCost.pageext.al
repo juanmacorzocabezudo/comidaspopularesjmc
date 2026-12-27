@@ -10,6 +10,7 @@ pageextension 53132 "JMC BOM Additional Cost" extends "CP BOM Aditional Cost"
                 ToolTip = 'Shows the last calculated model total cost for this product and its base unit. The value is an amount or a percentage according to the model line cost type. It does not include manual final cost changes.', Comment = 'ESP="Muestra el último total coste calculado en el modelo para este producto y su unidad base. El valor es un importe o un porcentaje según el tipo de coste de la línea del modelo. No incluye los cambios del coste final manual."';
                 ApplicationArea = All;
                 Editable = false;
+                Visible = JMCShowModelCost;
             }
         }
     }
@@ -22,7 +23,7 @@ pageextension 53132 "JMC BOM Additional Cost" extends "CP BOM Aditional Cost"
         jmcTotalCost: Decimal;
     begin
         Clear(JMCModelTotalCost);
-        if (Rec."No. Cost" <> 'C01') or (Rec."BOM Version" <> 0) then
+        if not JMCShowModelCost or (Rec."No. Cost" <> 'C01') or (Rec."BOM Version" <> 0) then
             exit;
 
         if jmcModel.Get('GENERAL') then
@@ -38,6 +39,15 @@ pageextension 53132 "JMC BOM Additional Cost" extends "CP BOM Aditional Cost"
         JMCModelTotalCost := Format(jmcTotalCost, 0, '<Precision,2:2><Standard Format,0>');
     end;
 
+    trigger OnOpenPage()
+    var
+        jmcModel: Record "JMC Cost Model";
+        jmcLine: Record "JMC Cost Model Line";
+    begin
+        JMCShowModelCost := jmcModel.ReadPermission() and jmcLine.ReadPermission();
+    end;
+
     var
         JMCModelTotalCost: Text;
+        JMCShowModelCost: Boolean;
 }

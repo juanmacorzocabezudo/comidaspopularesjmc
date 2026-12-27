@@ -170,7 +170,7 @@ page 53126 "JMC Cost Model Simulator"
                         Caption = 'Personnel Cost per Unit', Comment = 'ESP="Coste de personal por unidad"';
                         ApplicationArea = All;
                         DecimalPlaces = 2 : 2;
-                        ToolTip = 'Specifies the fixed and direct personnel cost per unit, kept separately and included in the total.', Comment = 'ESP="Especifica el coste fijo y directo de personal por unidad, como partida independiente incluida en el total."';
+                        ToolTip = 'Shows the final manual expense per unit allocated in the original fixed personnel proportion. Direct personnel is excluded.', Comment = 'ESP="Muestra el gasto final manual por unidad distribuido en la proporción original de personal fijo. Se excluye el personal directo."';
                     }
                     field(JMCSalesIndustrialAmount; JMCSalesIndustrial)
                     {
@@ -191,7 +191,7 @@ page 53126 "JMC Cost Model Simulator"
                         Caption = 'Simulated Personnel Amount', Comment = 'ESP="Importe de personal simulado"';
                         ApplicationArea = All;
                         DecimalPlaces = 2 : 2;
-                        ToolTip = 'Specifies the simulated fixed and direct personnel amount.', Comment = 'ESP="Especifica el importe simulado de personal fijo y directo."';
+                        ToolTip = 'Shows the simulated amount for the fixed personnel proportion, excluding direct personnel.', Comment = 'ESP="Muestra el importe simulado correspondiente a la proporción de personal fijo, sin personal directo."';
                     }
                     field(JMCSalesStructureAmount; JMCSalesStructure)
                     {
@@ -222,10 +222,14 @@ page 53126 "JMC Cost Model Simulator"
     var
         jmcLine: Record "JMC Cost Model Line";
         jmcCheckModel: Record "JMC Cost Model";
+        jmcDetail: Codeunit "JMC Cost Calculation Detail";
         jmcChangedErr: Label 'The model changed while loading the simulator. Open the simulator again to use a consistent saved calculation.', Comment = 'ESP="El modelo cambió mientras se cargaba el simulador. Abra el simulador de nuevo para utilizar un cálculo guardado coherente."';
+        jmcRecalculateErr: Label 'Calculate all costs again before simulating. Calculation reloads final manual costs from C01 and discards unapplied manual changes.', Comment = 'ESP="Calcule todos los costes de nuevo antes de simular. El cálculo vuelve a leer los costes finales manuales de C01 y descarta los cambios manuales no aplicados."';
     begin
         JMCModel.Get(jmcModelCode);
         JMCModel.TestField("JMC Calculated At");
+        if not jmcDetail.HasCentPrecision(jmcModelCode) then
+            Error(jmcRecalculateErr);
         JMCSavedLines.Reset();
         JMCSavedLines.DeleteAll(false);
         JMCPairs.Reset();
@@ -345,8 +349,10 @@ page 53126 "JMC Cost Model Simulator"
             exit(false);
         end;
         if jmcOriginalExpense <> 0 then begin
-            jmcLine."JMC Industrial Cost" := jmcLine.GetFinalExpenseAmount() * jmcLine."JMC Industrial Cost" / jmcOriginalExpense;
-            jmcLine."JMC Management Cost" := jmcLine.GetFinalExpenseAmount() * jmcLine."JMC Management Cost" / jmcOriginalExpense;
+            jmcLine."JMC Industrial Cost" := Round(jmcLine.GetFinalExpenseAmount() * jmcLine."JMC Industrial Cost" / jmcOriginalExpense, 0.01);
+            jmcLine."JMC Management Cost" := Round(jmcLine.GetFinalExpenseAmount() * jmcLine."JMC Management Cost" / jmcOriginalExpense, 0.01);
+            if jmcLine."JMC Management Cost" > jmcLine.GetFinalExpenseAmount() - jmcLine."JMC Industrial Cost" then
+                jmcLine."JMC Management Cost" := jmcLine.GetFinalExpenseAmount() - jmcLine."JMC Industrial Cost";
             jmcLine."JMC Personnel Cost" := jmcLine.GetFinalExpenseAmount() - jmcLine."JMC Industrial Cost" - jmcLine."JMC Management Cost";
         end;
         exit(true);

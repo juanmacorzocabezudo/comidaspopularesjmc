@@ -3,7 +3,7 @@ page 53158 "JMC Payroll History Entries"
     Caption = 'Payroll History Entries', Comment = 'ESP="Movimientos históricos de nóminas"';
     PageType = List;
     SourceTable = "JMC Payroll History Entry";
-    UsageCategory = History;
+    UsageCategory = None;
     ApplicationArea = All;
     Editable = false;
 

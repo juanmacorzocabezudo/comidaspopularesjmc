@@ -1,6 +1,6 @@
 page 53157 "JMC Payroll Import Entries"
 {
-    Caption = 'Proposed Entry', Comment = 'ESP="Propuesta de asiento"';
+    Caption = 'Payroll Entry Detail', Comment = 'ESP="Detalle de asiento por nómina"';
     PageType = ListPart;
     SourceTable = "JMC Payroll Import Entry";
     AutoSplitKey = true;

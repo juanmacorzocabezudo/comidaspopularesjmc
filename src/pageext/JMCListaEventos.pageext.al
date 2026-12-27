@@ -50,6 +50,14 @@ pageextension 53104 "JMC Lista Eventos" extends "Lista de Eventos"
                 RunObject = Page AlxiaMenuCard;
                 RunPageLink = "Codigo Evento" = field("Codigo Evento");
             }
+            action("JMC Update Customer Type")
+            {
+                Caption = 'Update Customer Type', Comment = 'ESP="Actualizar tipo de cliente"';
+                ToolTip = 'Fills the customer type of the events from the customer card.', Comment = 'ESP="Rellena el tipo de cliente de los eventos a partir de la ficha del cliente."';
+                ApplicationArea = All;
+                Image = UpdateDescription;
+                RunObject = report "JMC Update Event Cust. Type";
+            }
         }
     }
 

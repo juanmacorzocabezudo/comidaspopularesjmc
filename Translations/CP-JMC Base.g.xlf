@@ -5478,6 +5478,31 @@
           <note from="Developer" annotates="general" priority="2">ESP="Proceso completado.\Total registros: %1\Actualizados: %2\Omitidos: %3"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Catering Dates - NamedType CompletionMsg</note>
         </trans-unit>
+        <trans-unit id="Report 3558920026 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Event Customer Type</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Actualizar tipo de cliente en eventos"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Event Cust. Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3558920026 - NamedType 4248168359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process completed.\Total events: %1\Updated: %2\Skipped: %3</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Proceso completado.\Total eventos: %1\Actualizados: %2\Omitidos: %3"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Event Cust. Type - NamedType CompletionMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 3558920026 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Opciones"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Event Cust. Type - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3558920026 - Control 2377114814 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether events that already have a customer type are updated with the customer's current type. If not selected, only events with an empty customer type are filled.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica si los eventos que ya tienen tipo de cliente se actualizan con el tipo actual del cliente. Si no se marca, solo se rellenan los eventos con el tipo de cliente vacío."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Event Cust. Type - Control OverwriteExistingField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 3558920026 - Control 2377114814 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Overwrite existing customer type</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Sobrescribir tipo de cliente existente"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Event Cust. Type - Control OverwriteExistingField - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2212978188 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Industry Resource Assignment Dates</source>
           <note from="Developer" annotates="general" priority="2">ESP="Actualizar Fechas Asignación Recursos Industria"</note>
@@ -6162,6 +6187,16 @@
           <source>Event Details</source>
           <note from="Developer" annotates="general" priority="2">ESP="Detalles evento"</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Lista Eventos - Action JMC Detalles evento - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 398337721 - Action 1168678611 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1757999966">
+          <source>Fills the customer type of the events from the customer card.</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Rellena el tipo de cliente de los eventos a partir de la ficha del cliente."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Lista Eventos - Action JMC Update Customer Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 398337721 - Action 1168678611 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1757999966">
+          <source>Update Customer Type</source>
+          <note from="Developer" annotates="general" priority="2">ESP="Actualizar tipo de cliente"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Lista Eventos - Action JMC Update Customer Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 398337721 - Control 2226395308 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1757999966">
           <source>Specifies the customer type.</source>

@@ -107,6 +107,12 @@ page 53164 "JMC Dash Sales Order Lines"
                 field(eventLineNo; Rec.LineaEvento)
                 {
                 }
+                field(businessLineCode; Rec."Shortcut Dimension 1 Code")
+                {
+                }
+                field(businessLineName; BusinessLineName)
+                {
+                }
                 field(lastModifiedDateTime; Rec.SystemModifiedAt)
                 {
                     Caption = 'Last Modified Date Time', Comment = 'ESP="Fecha/hora última modificación"';
@@ -117,10 +123,13 @@ page 53164 "JMC Dash Sales Order Lines"
 
     var
         SalesHeader: Record "Sales Header";
+        BusinessLineMgt: Codeunit "JMC Dash Business Line";
+        BusinessLineName: Text[50];
         OutstandingAmountExclVatLcy: Decimal;
 
     trigger OnAfterGetRecord()
     begin
+        BusinessLineName := BusinessLineMgt.GetName(Rec."Shortcut Dimension 1 Code");
         LoadHeader();
         if Rec."VAT Calculation Type" = Rec."VAT Calculation Type"::"Full VAT" then
             OutstandingAmountExclVatLcy := 0

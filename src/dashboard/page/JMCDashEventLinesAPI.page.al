@@ -82,6 +82,12 @@ page 53180 "JMC Dash Event Lines"
                 field(comments; Rec.Comentarios)
                 {
                 }
+                field(businessLineCode; BusinessLineCode)
+                {
+                }
+                field(businessLineName; BusinessLineName)
+                {
+                }
                 field(lastModifiedDateTime; Rec.SystemModifiedAt)
                 {
                     Caption = 'Last Modified Date Time', Comment = 'ESP="Fecha/hora última modificación"';
@@ -92,9 +98,14 @@ page 53180 "JMC Dash Event Lines"
 
     var
         Evento: Record Evento;
+        BusinessLineMgt: Codeunit "JMC Dash Business Line";
+        BusinessLineCode: Code[20];
+        BusinessLineName: Text[50];
 
     trigger OnAfterGetRecord()
     begin
+        BusinessLineCode := BusinessLineMgt.EventBusinessLineCode();
+        BusinessLineName := BusinessLineMgt.GetName(BusinessLineCode);
         if Evento."Codigo Evento" = Rec."Codigo Evento" then
             exit;
         Evento.SetLoadFields("Fecha Evento", Estado);

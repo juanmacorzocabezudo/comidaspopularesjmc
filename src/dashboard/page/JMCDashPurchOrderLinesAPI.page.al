@@ -101,6 +101,12 @@ page 53170 "JMC Dash Purch. Order Lines"
                 field(receivedNotInvoicedAmountExclVatLcy; Rec."A. Rcd. Not Inv. Ex. VAT (LCY)")
                 {
                 }
+                field(businessLineCode; Rec."Shortcut Dimension 1 Code")
+                {
+                }
+                field(businessLineName; BusinessLineName)
+                {
+                }
                 field(lastModifiedDateTime; Rec.SystemModifiedAt)
                 {
                     Caption = 'Last Modified Date Time', Comment = 'ESP="Fecha/hora última modificación"';
@@ -111,9 +117,12 @@ page 53170 "JMC Dash Purch. Order Lines"
 
     var
         PurchaseHeader: Record "Purchase Header";
+        BusinessLineMgt: Codeunit "JMC Dash Business Line";
+        BusinessLineName: Text[50];
 
     trigger OnAfterGetRecord()
     begin
+        BusinessLineName := BusinessLineMgt.GetName(Rec."Shortcut Dimension 1 Code");
         if (PurchaseHeader."Document Type" = Rec."Document Type") and (PurchaseHeader."No." = Rec."Document No.") then
             exit;
         PurchaseHeader.SetLoadFields("Buy-from Vendor Name", Status, "Vendor Order No.");

@@ -76,6 +76,21 @@ page 53178 "JMC Dash Posted Asm. Orders"
                 field(eventNo; Rec.NoEvento)
                 {
                 }
+                field(associatedOrder; Rec."Associated Order")
+                {
+                }
+                field(associatedOrderNo; Rec."Associated Order No.")
+                {
+                }
+                field(associatedOrderLineNo; Rec."Associated Order Line")
+                {
+                }
+                field(businessLineCode; Rec."Shortcut Dimension 1 Code")
+                {
+                }
+                field(businessLineName; BusinessLineName)
+                {
+                }
                 field(lastModifiedDateTime; Rec.SystemModifiedAt)
                 {
                     Caption = 'Last Modified Date Time', Comment = 'ESP="Fecha/hora última modificación"';
@@ -83,4 +98,13 @@ page 53178 "JMC Dash Posted Asm. Orders"
             }
         }
     }
+
+    var
+        BusinessLineMgt: Codeunit "JMC Dash Business Line";
+        BusinessLineName: Text[50];
+
+    trigger OnAfterGetRecord()
+    begin
+        BusinessLineName := BusinessLineMgt.GetName(Rec."Shortcut Dimension 1 Code");
+    end;
 }

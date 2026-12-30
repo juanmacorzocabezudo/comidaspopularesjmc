@@ -77,6 +77,12 @@ page 53173 "JMC Dash Purch. Cr. Memo Lines"
                 field(amountExclVatLcy; AmountExclVatLcy)
                 {
                 }
+                field(businessLineCode; Rec."Shortcut Dimension 1 Code")
+                {
+                }
+                field(businessLineName; BusinessLineName)
+                {
+                }
                 field(lastModifiedDateTime; Rec.SystemModifiedAt)
                 {
                     Caption = 'Last Modified Date Time', Comment = 'ESP="Fecha/hora última modificación"';
@@ -87,11 +93,14 @@ page 53173 "JMC Dash Purch. Cr. Memo Lines"
 
     var
         PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr.";
+        BusinessLineMgt: Codeunit "JMC Dash Business Line";
+        BusinessLineName: Text[50];
         AmountExclVatLcy: Decimal;
         SignedQuantity: Decimal;
 
     trigger OnAfterGetRecord()
     begin
+        BusinessLineName := BusinessLineMgt.GetName(Rec."Shortcut Dimension 1 Code");
         LoadHeader();
         AmountExclVatLcy := Rec.Amount;
         if PurchCrMemoHdr."Currency Factor" <> 0 then

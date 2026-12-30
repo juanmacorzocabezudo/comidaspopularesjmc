@@ -125,6 +125,206 @@ Authorization: Bearer {{token}}
 GET {{api}}/eventLines?$filter=eventNo eq 'EV-000123'
 Authorization: Bearer {{token}}
 
+############################################################
+# MAESTROS, RECETAS Y SUMINISTROS
+############################################################
+
+### items - productos modificados en el rango (los maestros no tienen fecha de movimiento)
+GET {{api}}/items?$filter=lastDateModified ge {{dateFrom}} and lastDateModified le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### items - solo línea ALIMENTACION
+GET {{api}}/items?$filter=businessLineCode eq 'ALIMENTACION'&$top=500
+Authorization: Bearer {{token}}
+
+### customers - clientes modificados en el rango
+GET {{api}}/customers?$filter=lastDateModified ge {{dateFrom}} and lastDateModified le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### vendors - proveedores modificados en el rango
+GET {{api}}/vendors?$filter=lastDateModified ge {{dateFrom}} and lastDateModified le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### resources - recursos
+GET {{api}}/resources?$top=500
+Authorization: Bearer {{token}}
+
+### recipes - cabeceras de receta modificadas en el rango
+GET {{api}}/recipes?$filter=lastDateModified ge {{dateFrom}} and lastDateModified le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### recipeLines - líneas de una receta concreta
+GET {{api}}/recipeLines?$filter=recipeNo eq 'P0100'
+Authorization: Bearer {{token}}
+
+### supplies - suministros
+GET {{api}}/supplies
+Authorization: Bearer {{token}}
+
+### suppliesByResource - suministros de un recurso
+GET {{api}}/suppliesByResource?$filter=resourceNo eq 'R-COCINERO'
+Authorization: Bearer {{token}}
+
+### workCenters - centros de trabajo (Alxia)
+GET {{api}}/workCenters
+Authorization: Bearer {{token}}
+
+### workCenterLines - líneas de un centro de trabajo
+GET {{api}}/workCenterLines?$filter=workCenterNo eq 'CT-COCINA'
+Authorization: Bearer {{token}}
+
+### standardWorkCenters - centros de trabajo estándar de BC (puede estar vacío)
+GET {{api}}/standardWorkCenters
+Authorization: Bearer {{token}}
+
+############################################################
+# PRESUPUESTOS, OFERTAS, ALMACÉN, DEMANDA Y MOVIMIENTOS
+############################################################
+
+### salesQuoteLines - presupuestos de venta con fecha de envío en el rango
+GET {{api}}/salesQuoteLines?$filter=shipmentDate ge {{dateFrom}} and shipmentDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### purchaseQuoteLines - ofertas de compra con recepción prevista en el rango
+GET {{api}}/purchaseQuoteLines?$filter=expectedReceiptDate ge {{dateFrom}} and expectedReceiptDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### inventoryStock - existencias actuales por producto y almacén (sin fecha)
+GET {{api}}/inventoryStock?$filter=locationCode eq 'CENTRAL'
+Authorization: Bearer {{token}}
+
+### requisitionLines - hoja de demanda con fecha de vencimiento en el rango
+GET {{api}}/requisitionLines?$filter=dueDate ge {{dateFrom}} and dueDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### productionMovements - salidas y consumos de ensamblado por fecha
+GET {{api}}/productionMovements?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+############################################################
+# CATERING AMPLIADO
+############################################################
+
+### eventProductLines - pan, menaje, suplementos... de un evento
+GET {{api}}/eventProductLines?$filter=eventNo eq 'EV-000123'
+Authorization: Bearer {{token}}
+
+### eventProductLines - solo pan
+GET {{api}}/eventProductLines?$filter=productType eq 'Pan'
+Authorization: Bearer {{token}}
+
+### eventResourceLines - recursos de un evento
+GET {{api}}/eventResourceLines?$filter=eventNo eq 'EV-000123'
+Authorization: Bearer {{token}}
+
+### eventResourceAssignments - asignación de recursos de un evento
+GET {{api}}/eventResourceAssignments?$filter=eventNo eq 'EV-000123'
+Authorization: Bearer {{token}}
+
+### eventReceivables - facturas de eventos por fecha de factura
+GET {{api}}/eventReceivables?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### eventReceivables - pendientes de cobro de eventos con vencimiento en el rango
+GET {{api}}/eventReceivables?$filter=open eq true and dueDate ge {{dateFrom}} and dueDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
 ### Paginación: BC devuelve @odata.nextLink cuando hay más de 20000 registros (o usa $top y $skiptoken)
 GET {{api}}/salesInvoiceLines?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}&$top=1000
+Authorization: Bearer {{token}}
+
+############################################################
+# LINEA DE NEGOCIO (businessLineCode / businessLineName)
+############################################################
+
+### Filtrar por línea de negocio (solo businessLineCode admite $filter)
+GET {{api}}/salesInvoiceLines?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}} and businessLineCode eq 'CATERING'
+Authorization: Bearer {{token}}
+
+### Documentos sin línea informada
+GET {{api}}/salesEntries?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}} and businessLineCode eq ''
+Authorization: Bearer {{token}}
+
+############################################################
+# COMPROBACIÓN ANTES / DESPUÉS DEL CAMBIO DE LINEA
+# Mes cerrado: cambia closedFrom / closedTo. Ejecuta este bloque ANTES de publicar la versión
+# con LINEA (27.5.0.67) y DESPUÉS (27.5.0.68) y compara: el nº de registros (@odata.count) de cada
+# página y de salesEntries, y la suma de los campos indicados en las tres queries, deben ser idénticos.
+############################################################
+
+@closedFrom = 2025-12-01
+@closedTo = 2025-12-31
+
+### [páginas] nº de registros: salesOrderLines (fecha de envío)
+GET {{api}}/salesOrderLines?$filter=shipmentDate ge {{closedFrom}} and shipmentDate le {{closedTo}}&$count=true&$top=1&$select=orderNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: salesShipmentLines
+GET {{api}}/salesShipmentLines?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$count=true&$top=1&$select=shipmentNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: salesInvoiceLines
+GET {{api}}/salesInvoiceLines?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$count=true&$top=1&$select=invoiceNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: salesCreditMemoLines
+GET {{api}}/salesCreditMemoLines?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$count=true&$top=1&$select=creditMemoNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: purchaseOrderLines (fecha de recepción prevista)
+GET {{api}}/purchaseOrderLines?$filter=expectedReceiptDate ge {{closedFrom}} and expectedReceiptDate le {{closedTo}}&$count=true&$top=1&$select=orderNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: purchaseReceiptLines
+GET {{api}}/purchaseReceiptLines?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$count=true&$top=1&$select=receiptNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: purchaseInvoiceLines
+GET {{api}}/purchaseInvoiceLines?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$count=true&$top=1&$select=invoiceNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: purchaseCreditMemoLines
+GET {{api}}/purchaseCreditMemoLines?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$count=true&$top=1&$select=creditMemoNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: purchaseEntries
+GET {{api}}/purchaseEntries?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$count=true&$top=1&$select=documentNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: assemblyOrders (fecha de inicio)
+GET {{api}}/assemblyOrders?$filter=startingDate ge {{closedFrom}} and startingDate le {{closedTo}}&$count=true&$top=1&$select=orderNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: assemblyOrderLines (fecha de vencimiento)
+GET {{api}}/assemblyOrderLines?$filter=dueDate ge {{closedFrom}} and dueDate le {{closedTo}}&$count=true&$top=1&$select=orderNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: postedAssemblyOrders
+GET {{api}}/postedAssemblyOrders?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$count=true&$top=1&$select=postedOrderNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: events
+GET {{api}}/events?$filter=eventDate ge {{closedFrom}} and eventDate le {{closedTo}}&$count=true&$top=1&$select=eventNo
+Authorization: Bearer {{token}}
+
+### [páginas] nº de registros: eventLines (sin fecha filtrable: todas las líneas)
+GET {{api}}/eventLines?$count=true&$top=1&$select=eventNo
+Authorization: Bearer {{token}}
+
+### [query] nº de registros de salesEntries
+GET {{api}}/salesEntries?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$count=true&$top=1&$select=documentNo
+Authorization: Bearer {{token}}
+
+### [query] salesEntries: descarga el mes y suma salesLcy y remainingAmountInclVatLcy (deben ser idénticos antes y después)
+GET {{api}}/salesEntries?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$select=salesLcy,remainingAmountInclVatLcy
+Authorization: Bearer {{token}}
+
+### [query] itemSales: descarga el mes y suma invoicedQuantity, salesAmountActual y costAmountActual
+# El nº de filas puede aumentar solo si un mismo producto/cliente/día tenía varias líneas de negocio (ahora se agrupa por línea);
+# las SUMAS TOTALES deben ser idénticas.
+GET {{api}}/itemSales?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$select=invoicedQuantity,salesAmountActual,costAmountActual
+Authorization: Bearer {{token}}
+
+### [query] itemPurchases: descarga el mes y suma invoicedQuantity, purchaseAmountActual y costAmountActual
+GET {{api}}/itemPurchases?$filter=postingDate ge {{closedFrom}} and postingDate le {{closedTo}}&$select=invoicedQuantity,purchaseAmountActual,costAmountActual
 Authorization: Bearer {{token}}

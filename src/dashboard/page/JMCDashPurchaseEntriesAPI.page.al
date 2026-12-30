@@ -80,6 +80,12 @@ page 53174 "JMC Dash Purchase Entries"
                 field(reversed; Rec.Reversed)
                 {
                 }
+                field(businessLineCode; Rec."Global Dimension 1 Code")
+                {
+                }
+                field(businessLineName; BusinessLineName)
+                {
+                }
                 field(lastModifiedDateTime; Rec.SystemModifiedAt)
                 {
                     Caption = 'Last Modified Date Time', Comment = 'ESP="Fecha/hora última modificación"';
@@ -89,11 +95,14 @@ page 53174 "JMC Dash Purchase Entries"
     }
 
     var
+        BusinessLineMgt: Codeunit "JMC Dash Business Line";
+        BusinessLineName: Text[50];
         PurchaseLcy: Decimal;
         RemainingAmountInclVatLcy: Decimal;
 
     trigger OnAfterGetRecord()
     begin
+        BusinessLineName := BusinessLineMgt.GetName(Rec."Global Dimension 1 Code");
         Rec.CalcFields("Remaining Amt. (LCY)");
         // Vendor ledger amounts are negative for invoices; reversed so purchases are positive and credit memos negative
         PurchaseLcy := -Rec."Purchase (LCY)";

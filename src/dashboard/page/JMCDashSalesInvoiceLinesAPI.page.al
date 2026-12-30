@@ -92,6 +92,12 @@ page 53166 "JMC Dash Sales Invoice Lines"
                 field(eventLineNo; Rec.LineaEvento)
                 {
                 }
+                field(businessLineCode; Rec."Shortcut Dimension 1 Code")
+                {
+                }
+                field(businessLineName; BusinessLineName)
+                {
+                }
                 field(lastModifiedDateTime; Rec.SystemModifiedAt)
                 {
                     Caption = 'Last Modified Date Time', Comment = 'ESP="Fecha/hora última modificación"';
@@ -102,10 +108,13 @@ page 53166 "JMC Dash Sales Invoice Lines"
 
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
+        BusinessLineMgt: Codeunit "JMC Dash Business Line";
+        BusinessLineName: Text[50];
         AmountExclVatLcy: Decimal;
 
     trigger OnAfterGetRecord()
     begin
+        BusinessLineName := BusinessLineMgt.GetName(Rec."Shortcut Dimension 1 Code");
         LoadHeader();
         AmountExclVatLcy := Rec.Amount;
         if SalesInvoiceHeader."Currency Factor" <> 0 then

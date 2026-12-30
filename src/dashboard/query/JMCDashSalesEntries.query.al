@@ -60,14 +60,28 @@ query 53168 "JMC Dash Sales Entries"
             column(reversed; Reversed)
             {
             }
-            dataitem(DetailedCustLedgEntry; "Detailed Cust. Ledg. Entry")
+            column(businessLineCode; "Global Dimension 1 Code")
             {
-                DataItemLink = "Cust. Ledger Entry No." = CustLedgerEntry."Entry No.";
+            }
+            // LINEA is the global dimension 1; the unique key of Dimension Value avoids duplicated rows
+            dataitem(BusinessLineValue; "Dimension Value")
+            {
+                DataItemLink = Code = CustLedgerEntry."Global Dimension 1 Code";
+                DataItemTableFilter = "Global Dimension No." = const(1);
                 SqlJoinType = LeftOuterJoin;
 
-                column(remainingAmountInclVatLcy; "Amount (LCY)")
+                column(businessLineName; Name)
                 {
-                    Method = Sum;
+                }
+                dataitem(DetailedCustLedgEntry; "Detailed Cust. Ledg. Entry")
+                {
+                    DataItemLink = "Cust. Ledger Entry No." = CustLedgerEntry."Entry No.";
+                    SqlJoinType = LeftOuterJoin;
+
+                    column(remainingAmountInclVatLcy; "Amount (LCY)")
+                    {
+                        Method = Sum;
+                    }
                 }
             }
         }

@@ -100,6 +100,12 @@ page 53179 "JMC Dash Events"
                 field(totalCostLcy; Rec."Coste Total")
                 {
                 }
+                field(businessLineCode; BusinessLineCode)
+                {
+                }
+                field(businessLineName; BusinessLineName)
+                {
+                }
                 field(lastModifiedDateTime; Rec.SystemModifiedAt)
                 {
                     Caption = 'Last Modified Date Time', Comment = 'ESP="Fecha/hora última modificación"';
@@ -110,11 +116,16 @@ page 53179 "JMC Dash Events"
 
     var
         Customer: Record Customer;
+        BusinessLineMgt: Codeunit "JMC Dash Business Line";
+        BusinessLineCode: Code[20];
+        BusinessLineName: Text[50];
         Attendees: Integer;
         ContractedAmount: Decimal;
 
     trigger OnAfterGetRecord()
     begin
+        BusinessLineCode := BusinessLineMgt.EventBusinessLineCode();
+        BusinessLineName := BusinessLineMgt.GetName(BusinessLineCode);
         Attendees := Rec."Total Adultos" + Rec."Total Ninos";
         ContractedAmount := Rec."Importe Total Evento" - Rec."Importe Rechazado";
         if Customer."No." = Rec."Codigo Cliente" then

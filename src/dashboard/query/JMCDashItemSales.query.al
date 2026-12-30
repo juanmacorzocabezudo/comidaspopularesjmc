@@ -36,6 +36,9 @@ query 53169 "JMC Dash Item Sales"
             {
                 Method = Sum;
             }
+            column(businessLineCode; "Global Dimension 1 Code")
+            {
+            }
             dataitem(Customer; Customer)
             {
                 DataItemLink = "No." = ValueEntry."Source No.";
@@ -62,6 +65,17 @@ query 53169 "JMC Dash Item Sales"
 
                         column(itemCategoryName; Description)
                         {
+                        }
+                        // LINEA is the global dimension 1; the unique key of Dimension Value avoids duplicated rows
+                        dataitem(BusinessLineValue; "Dimension Value")
+                        {
+                            DataItemLink = Code = ValueEntry."Global Dimension 1 Code";
+                            DataItemTableFilter = "Global Dimension No." = const(1);
+                            SqlJoinType = LeftOuterJoin;
+
+                            column(businessLineName; Name)
+                            {
+                            }
                         }
                     }
                 }

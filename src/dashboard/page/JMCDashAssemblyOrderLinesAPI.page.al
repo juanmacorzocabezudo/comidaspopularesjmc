@@ -83,6 +83,12 @@ page 53177 "JMC Dash Assembly Order Lines"
                 field(costAmount; Rec."Cost Amount")
                 {
                 }
+                field(businessLineCode; Rec."Shortcut Dimension 1 Code")
+                {
+                }
+                field(businessLineName; BusinessLineName)
+                {
+                }
                 field(lastModifiedDateTime; Rec.SystemModifiedAt)
                 {
                     Caption = 'Last Modified Date Time', Comment = 'ESP="Fecha/hora última modificación"';
@@ -93,9 +99,12 @@ page 53177 "JMC Dash Assembly Order Lines"
 
     var
         AssemblyHeader: Record "Assembly Header";
+        BusinessLineMgt: Codeunit "JMC Dash Business Line";
+        BusinessLineName: Text[50];
 
     trigger OnAfterGetRecord()
     begin
+        BusinessLineName := BusinessLineMgt.GetName(Rec."Shortcut Dimension 1 Code");
         if (AssemblyHeader."Document Type" = Rec."Document Type") and (AssemblyHeader."No." = Rec."Document No.") then
             exit;
         AssemblyHeader.SetLoadFields("Item No.", Description, NoEvento);

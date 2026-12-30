@@ -1,0 +1,130 @@
+# Dashboard API - CP-JMC Base (juanMariaCorzo/dashboard/v1.0)
+# Cliente: extensión "REST Client" de VS Code. Solo lectura (GET).
+#
+# Variables de entorno del sistema (no se guardan secretos en el fichero):
+#   BC_TENANT        -> Id del tenant de Microsoft Entra
+#   BC_ENVIRONMENT   -> Nombre del entorno de Business Central (p. ej. Production)
+#   BC_TOKEN         -> Token OAuth2 (scope https://api.businesscentral.dynamics.com/.default)
+#   BC_COMPANY_ID    -> GUID de la empresa (GET {{baseUrl}}/v2.0/{{tenant}}/{{environment}}/api/v2.0/companies)
+
+@tenant = {{$processEnv BC_TENANT}}
+@environment = {{$processEnv BC_ENVIRONMENT}}
+@token = {{$processEnv BC_TOKEN}}
+@companyId = {{$processEnv BC_COMPANY_ID}}
+@host = https://api.businesscentral.dynamics.com/v2.0/{{tenant}}/{{environment}}
+@api = {{host}}/api/juanMariaCorzo/dashboard/v1.0/companies({{companyId}})
+
+@dateFrom = 2026-01-01
+@dateTo = 2026-01-31
+
+### Lista de empresas (para obtener companyId)
+GET {{host}}/api/v2.0/companies
+Authorization: Bearer {{token}}
+
+############################################################
+# VENTAS
+############################################################
+
+### salesOrderLines - pedidos abiertos, filtrados por fecha de envío
+GET {{api}}/salesOrderLines?$filter=shipmentDate ge {{dateFrom}} and shipmentDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### salesShipmentLines - albaranes registrados. Las anulaciones llevan correction=true y cantidad negativa
+GET {{api}}/salesShipmentLines?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### salesShipmentLines - solo las anulaciones (undo shipment)
+GET {{api}}/salesShipmentLines?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}} and correction eq true
+Authorization: Bearer {{token}}
+
+### salesInvoiceLines - líneas de factura por fecha de registro
+GET {{api}}/salesInvoiceLines?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### salesCreditMemoLines - líneas de abono por fecha de registro
+GET {{api}}/salesCreditMemoLines?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### salesEntries - movimientos de cliente (facturas y abonos) por fecha de registro
+GET {{api}}/salesEntries?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### salesEntries - deuda pendiente: movimientos abiertos con vencimiento en el rango
+GET {{api}}/salesEntries?$filter=open eq true and dueDate ge {{dateFrom}} and dueDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### itemSales - ventas de producto agregadas por fecha, producto y cliente
+GET {{api}}/itemSales?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+############################################################
+# COMPRAS
+############################################################
+
+### purchaseOrderLines - pedidos abiertos, filtrados por fecha de recepción prevista
+GET {{api}}/purchaseOrderLines?$filter=expectedReceiptDate ge {{dateFrom}} and expectedReceiptDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### purchaseReceiptLines - albaranes registrados. Las anulaciones llevan correction=true y cantidad negativa
+GET {{api}}/purchaseReceiptLines?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### purchaseReceiptLines - solo las anulaciones (undo receipt)
+GET {{api}}/purchaseReceiptLines?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}} and correction eq true
+Authorization: Bearer {{token}}
+
+### purchaseInvoiceLines - líneas de factura por fecha de registro
+GET {{api}}/purchaseInvoiceLines?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### purchaseCreditMemoLines - líneas de abono por fecha de registro
+GET {{api}}/purchaseCreditMemoLines?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### purchaseEntries - movimientos de proveedor (facturas y abonos) por fecha de registro
+GET {{api}}/purchaseEntries?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### purchaseEntries - deuda pendiente: movimientos abiertos con vencimiento en el rango
+GET {{api}}/purchaseEntries?$filter=open eq true and dueDate ge {{dateFrom}} and dueDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### itemPurchases - compras de producto agregadas por fecha, producto y proveedor
+GET {{api}}/itemPurchases?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+############################################################
+# ENSAMBLADO
+############################################################
+
+### assemblyOrders - pedidos de ensamblado por fecha de inicio
+GET {{api}}/assemblyOrders?$filter=startingDate ge {{dateFrom}} and startingDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### assemblyOrderLines - componentes por fecha de vencimiento
+GET {{api}}/assemblyOrderLines?$filter=dueDate ge {{dateFrom}} and dueDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### postedAssemblyOrders - ensamblados registrados, sin revertidos
+GET {{api}}/postedAssemblyOrders?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}} and reversed eq false
+Authorization: Bearer {{token}}
+
+############################################################
+# EVENTOS
+############################################################
+
+### events - eventos por fecha del evento
+GET {{api}}/events?$filter=eventDate ge {{dateFrom}} and eventDate le {{dateTo}}
+Authorization: Bearer {{token}}
+
+### events - solo eventos aceptados o realizados
+GET {{api}}/events?$filter=eventDate ge {{dateFrom}} and eventDate le {{dateTo}} and (status eq 'Aceptado' or status eq 'Realizado')
+Authorization: Bearer {{token}}
+
+### eventLines - líneas de un evento concreto
+GET {{api}}/eventLines?$filter=eventNo eq 'EV-000123'
+Authorization: Bearer {{token}}
+
+### Paginación: BC devuelve @odata.nextLink cuando hay más de 20000 registros (o usa $top y $skiptoken)
+GET {{api}}/salesInvoiceLines?$filter=postingDate ge {{dateFrom}} and postingDate le {{dateTo}}&$top=1000
+Authorization: Bearer {{token}}

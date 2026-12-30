@@ -2535,6 +2535,426 @@
           <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Customer Ledger Entry API - Control versionFilaSistema - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1676534785 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Assembly Order Lines</source>
+          <target>Dashboard líneas de pedido de ensamblado</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard líneas de pedido de ensamblado"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Assembly Order Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1676534785 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assembly Order Line</source>
+          <target>Línea de pedido de ensamblado</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Línea de pedido de ensamblado"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Assembly Order Lines - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 1676534785 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assembly Order Lines</source>
+          <target>Líneas de pedido de ensamblado</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Líneas de pedido de ensamblado"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Assembly Order Lines - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 1676534785 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Assembly Order Lines - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1676534785 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Assembly Order Lines - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 554925939 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Assembly Orders</source>
+          <target>Dashboard pedidos de ensamblado</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard pedidos de ensamblado"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Assembly Orders - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 554925939 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assembly Order</source>
+          <target>Pedido de ensamblado</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Pedido de ensamblado"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Assembly Orders - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 554925939 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assembly Orders</source>
+          <target>Pedidos de ensamblado</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Pedidos de ensamblado"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Assembly Orders - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 554925939 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Assembly Orders - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 554925939 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Assembly Orders - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 673329957 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Event Lines</source>
+          <target>Dashboard líneas de evento</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard líneas de evento"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Event Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 673329957 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event Line</source>
+          <target>Línea de evento</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Línea de evento"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Event Lines - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 673329957 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event Lines</source>
+          <target>Líneas de evento</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Líneas de evento"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Event Lines - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 673329957 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Event Lines - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 673329957 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Event Lines - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2339721007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Events</source>
+          <target>Dashboard eventos</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard eventos"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Events - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2339721007 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event</source>
+          <target>Evento</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Evento"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Events - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 2339721007 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Events</source>
+          <target>Eventos</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Eventos"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Events - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 2339721007 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Events - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2339721007 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Events - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2782908217 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Posted Assembly Orders</source>
+          <target>Dashboard pedidos de ensamblado registrados</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard pedidos de ensamblado registrados"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Posted Asm. Orders - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2782908217 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Assembly Order</source>
+          <target>Pedido de ensamblado registrado</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Pedido de ensamblado registrado"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Posted Asm. Orders - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 2782908217 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Assembly Orders</source>
+          <target>Pedidos de ensamblado registrados</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Pedidos de ensamblado registrados"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Posted Asm. Orders - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 2782908217 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Posted Asm. Orders - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2782908217 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Posted Asm. Orders - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2580092428 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Purchase Credit Memo Lines</source>
+          <target>Dashboard líneas de abono de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard líneas de abono de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Cr. Memo Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2580092428 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Credit Memo Line</source>
+          <target>Línea de abono de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Línea de abono de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Cr. Memo Lines - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 2580092428 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Credit Memo Lines</source>
+          <target>Líneas de abono de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Líneas de abono de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Cr. Memo Lines - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 2580092428 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Cr. Memo Lines - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2580092428 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Cr. Memo Lines - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1779302328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Purchase Invoice Lines</source>
+          <target>Dashboard líneas de factura de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard líneas de factura de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Invoice Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1779302328 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Invoice Line</source>
+          <target>Línea de factura de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Línea de factura de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Invoice Lines - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 1779302328 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Invoice Lines</source>
+          <target>Líneas de factura de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Líneas de factura de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Invoice Lines - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 1779302328 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Invoice Lines - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1779302328 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Invoice Lines - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 604674933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Purchase Order Lines</source>
+          <target>Dashboard líneas de pedido de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard líneas de pedido de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Order Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 604674933 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Order Line</source>
+          <target>Línea de pedido de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Línea de pedido de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Order Lines - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 604674933 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Order Lines</source>
+          <target>Líneas de pedido de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Líneas de pedido de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Order Lines - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 604674933 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Order Lines - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 604674933 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Order Lines - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1323110251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Purchase Receipt Lines</source>
+          <target>Dashboard líneas de albarán de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard líneas de albarán de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Receipt Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1323110251 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Receipt Line</source>
+          <target>Línea de albarán de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Línea de albarán de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Receipt Lines - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 1323110251 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Receipt Lines</source>
+          <target>Líneas de albarán de compra</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Líneas de albarán de compra"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Receipt Lines - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 1323110251 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Receipt Lines - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1323110251 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purch. Receipt Lines - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4140935829 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Purchase Entries</source>
+          <target>Dashboard movimientos de compras</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard movimientos de compras"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purchase Entries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4140935829 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Entry</source>
+          <target>Movimiento de compras</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Movimiento de compras"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purchase Entries - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 4140935829 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Entries</source>
+          <target>Movimientos de compras</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Movimientos de compras"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purchase Entries - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 4140935829 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purchase Entries - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4140935829 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Purchase Entries - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2734108990 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Sales Credit Memo Lines</source>
+          <target>Dashboard líneas de abono de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard líneas de abono de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Cr. Memo Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2734108990 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Credit Memo Line</source>
+          <target>Línea de abono de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Línea de abono de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Cr. Memo Lines - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 2734108990 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Credit Memo Lines</source>
+          <target>Líneas de abono de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Líneas de abono de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Cr. Memo Lines - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 2734108990 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Cr. Memo Lines - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2734108990 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Cr. Memo Lines - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1240985658 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Sales Invoice Lines</source>
+          <target>Dashboard líneas de factura de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard líneas de factura de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Invoice Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1240985658 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Invoice Line</source>
+          <target>Línea de factura de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Línea de factura de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Invoice Lines - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 1240985658 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Invoice Lines</source>
+          <target>Líneas de factura de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Líneas de factura de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Invoice Lines - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 1240985658 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Invoice Lines - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1240985658 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Invoice Lines - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2280266675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Sales Order Lines</source>
+          <target>Dashboard líneas de pedido de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard líneas de pedido de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Order Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2280266675 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Order Line</source>
+          <target>Línea de pedido de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Línea de pedido de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Order Lines - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 2280266675 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Order Lines</source>
+          <target>Líneas de pedido de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Líneas de pedido de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Order Lines - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 2280266675 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Order Lines - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2280266675 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Order Lines - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 528825377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Sales Shipment Lines</source>
+          <target>Dashboard líneas de albarán de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard líneas de albarán de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Shipment Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 528825377 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Shipment Line</source>
+          <target>Línea de albarán de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Línea de albarán de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Shipment Lines - Property EntityCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 528825377 - Property 631549417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Shipment Lines</source>
+          <target>Líneas de albarán de venta</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Líneas de albarán de venta"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Shipment Lines - Property EntitySetCaption</note>
+        </trans-unit>
+        <trans-unit id="Page 528825377 - Control 2686962215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <target>Id</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Shipment Lines - Control id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 528825377 - Control 2245436958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date Time</source>
+          <target>Fecha/hora última modificación</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha/hora última modificación"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Dash Sales Shipment Lines - Control lastModifiedDateTime - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 346927495 - Property 3446740159" size-unit="char" translate="yes" xml:space="preserve">
           <source>Detailed Customer Ledger Entry</source>
           <target>[NAB: NOT TRANSLATED]</target>
@@ -3291,11 +3711,25 @@
           <note from="Developer" annotates="general" priority="2">ESP="Código Evento"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control codigoEvento - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 2159335624 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event Post Code</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Código Postal Evento"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control codigoPostal - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2664101872 - Control 1798147036 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Comments</source>
           <target>Comentarios</target>
           <note from="Developer" annotates="general" priority="2">ESP="Comentario"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control comentarios - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 2927123677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contracted</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Contratado"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control contratado - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2664101872 - Control 2246125003 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Description</source>
@@ -3309,11 +3743,25 @@
           <note from="Developer" annotates="general" priority="2">ESP="Descripción Variedad Evento"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control descripcionVariedadEvento - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 2581225891 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event Address</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dirección Evento"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control direccionEvento - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2664101872 - Control 1820811674 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>E-Mail 2</source>
           <target>E-Mail 2</target>
           <note from="Developer" annotates="general" priority="2">ESP="E-Mail 2"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control email2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 2062458700 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer E-Mail</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="E-Mail Cliente"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control emailCliente - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2664101872 - Control 4135883780 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status</source>
@@ -3326,6 +3774,13 @@
           <target>Estado Semáforo</target>
           <note from="Developer" annotates="general" priority="2">ESP="Estado Semáforo"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control estadoSemaforo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 368582339 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creation Date</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Fecha de Alta"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control fechaAlta - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2664101872 - Control 173343758 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Event Date</source>
@@ -3357,17 +3812,95 @@
           <note from="Developer" annotates="general" priority="2">ESP="Id"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control id - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 1772099487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rejected Amount</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Importe Rechazado"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control importeRechazado - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 3653963279 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deposit Amount</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Importe Señal"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control importeSenal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 809704462 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Amount</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Importe Total"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control importeTotal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 3198445637 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Amount Including VAT</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Importe Total IVA Incluido"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control importeTotalIvaIncluido - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 551181086 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancellation Reason</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Motivo Anulación"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control motivoAnulacion - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2664101872 - Control 3635695883 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contact Person 2</source>
           <target>Persona de Contacto 2</target>
           <note from="Developer" annotates="general" priority="2">ESP="Persona de Contacto 2"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control personaContacto2 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 2302532469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event City</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Población Evento"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control poblacion - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 153199625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event County</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Provincia Evento"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control provincia - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 398611648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deposit Paid</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Señalizado"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control senalizado - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2664101872 - Control 1680898686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Phone 2</source>
           <target>Teléfono 2</target>
           <note from="Developer" annotates="general" priority="2">ESP="Teléfono 2"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control telefono2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 3090487592 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Phone</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Teléfono Cliente"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control telefonoCliente - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 674889674 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Type</source>
+          <target>[NAB: SUGGESTION]Tipo cliente</target>
+          <target>[NAB: SUGGESTION]Tipo Cliente</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Tipo Cliente"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control tipoCliente - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2664101872 - Control 1353568843 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Event Type</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Tipo Evento"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page JMC Eventos API - Control tipoEvento - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2664101872 - Control 2438347130 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Adults</source>
@@ -6821,6 +7354,41 @@
           <note from="Developer" annotates="general" priority="2">ESP="Proceso completado.\Total registros: %1\Actualizados: %2\Omitidos: %3"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Catering Dates - NamedType CompletionMsg</note>
         </trans-unit>
+        <trans-unit id="Report 3558920026 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Event Customer Type</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Actualizar tipo de cliente en eventos"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Event Cust. Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3558920026 - NamedType 4248168359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process completed.\Total events: %1\Updated: %2\Skipped: %3</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Proceso completado.\Total eventos: %1\Actualizados: %2\Omitidos: %3"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Event Cust. Type - NamedType CompletionMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 3558920026 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <target>[NAB: SUGGESTION]Opciones</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Opciones"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Event Cust. Type - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3558920026 - Control 2377114814 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether events that already have a customer type are updated with the customer's current type. If not selected, only events with an empty customer type are filled.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Especifica si los eventos que ya tienen tipo de cliente se actualizan con el tipo actual del cliente. Si no se marca, solo se rellenan los eventos con el tipo de cliente vacío."</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Event Cust. Type - Control OverwriteExistingField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 3558920026 - Control 2377114814 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Overwrite existing customer type</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Sobrescribir tipo de cliente existente"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report JMC Update Event Cust. Type - Control OverwriteExistingField - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2212978188 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Industry Resource Assignment Dates</source>
           <target>Actualizar Fechas Asignación Recursos Industria</target>
@@ -6940,6 +7508,24 @@
           <target>Opciones</target>
           <note from="Developer" annotates="general" priority="2">ESP="Opciones"</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Sales Invoice Industry Report - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 1092585409 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Item Purchases</source>
+          <target>Dashboard compras de productos</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard compras de productos"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query JMC Dash Item Purchases - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 3235515073 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Item Sales</source>
+          <target>Dashboard ventas de productos</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard ventas de productos"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query JMC Dash Item Sales - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 3627480124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard Sales Entries</source>
+          <target>Dashboard movimientos de ventas</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard movimientos de ventas"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query JMC Dash Sales Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Query 3749665593 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Eventos con Líneas</source>
@@ -7642,6 +8228,20 @@
           <target>Detalles evento</target>
           <note from="Developer" annotates="general" priority="2">ESP="Detalles evento"</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Lista Eventos - Action JMC Detalles evento - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 398337721 - Action 1168678611 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1757999966">
+          <source>Fills the customer type of the events from the customer card.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Rellena el tipo de cliente de los eventos a partir de la ficha del cliente."</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Lista Eventos - Action JMC Update Customer Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 398337721 - Action 1168678611 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1757999966">
+          <source>Update Customer Type</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Actualizar tipo de cliente"</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension JMC Lista Eventos - Action JMC Update Customer Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 398337721 - Control 2226395308 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1757999966">
           <source>Specifies the customer type.</source>
@@ -8849,6 +9449,12 @@
           <target>JMC CP Base - Gestión</target>
           <note from="Developer" annotates="general" priority="2">ESP="JMC CP Base - Gestión"</note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet JMC CP BASE MGT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 623175926 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dashboard API Read</source>
+          <target>Dashboard API solo lectura</target>
+          <note from="Developer" annotates="general" priority="2">ESP="Dashboard API solo lectura"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet JMC DASHBOARD READ - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3118563034 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Operation Record Maintenance</source>
